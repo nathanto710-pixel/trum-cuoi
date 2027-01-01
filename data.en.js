@@ -204,7 +204,7 @@ const SKILLS=[
  {n:'Holy Ray',at:68,cd:15,ticks:3,z:'light',k:'beam',d:'Light strikes down 3 times'},
  {n:'Gold Trap',at:47,cd:24,loot:[2,8],k:'gold',d:'Triple gold for 8 seconds'}];
 const bossOf=b=>{for(let n=1;n<=10*REGIONS.length;n++)if(REGIONS[Math.floor((n-1)/10)].b[(n-1)%10+1]===b)return n;return 1e9};
-const SLOT_AT=[1,4,8,14,25,40];   // stages that open the six skill slots
+const SLOT7=[1,4,8,14,25,40],SLOT_AT=[1,4,12,21,33,48];   // stages that open the six skill slots
 const UPS={
  atk:{n:'Attack',c:8,g:1.12,v:l=>5*1.055**l*(1+.12*l)},
  hp:{n:'HP',c:8,g:1.12,v:l=>60*1.055**l*(1+.1*l)},
@@ -216,7 +216,7 @@ const UPS={
 // weapon kinds: same rarity and level whichever is held, the way of fighting changes. spd x dmg, full = foes hit at full strength, max = foes hit at all, cl = strength on the rest
 const WEAPONS=[
  {k:'gay',n:'Dry Stick',at:0,spd:1,dmg:1,full:2,max:7,cl:.5,z:'smash',d:'Balanced, easy to use',w:'Anything',bar:[3,3,3]},
- {k:'dao',n:'Twin Blades',at:5,spd:2.3,dmg:.62,full:1,max:3,cl:.5,crit:.12,z:'bite',d:'Fast stabs, many crits, hits few',w:'Bosses',bar:[5,2,1]},
+ {k:'dao',n:'Twin Blades',at:7,a7:5,spd:2.3,dmg:.62,full:1,max:3,cl:.5,crit:.12,z:'bite',d:'Fast stabs, many crits, hits few',w:'Bosses',bar:[5,2,1]},
  {k:'riu',n:'Whirl Axe',at:12,spd:.72,dmg:1.3,full:7,max:16,cl:.8,push:12,z:'slash',d:'Spins around, knocks the pack back',w:'Big packs',bar:[2,3,5]},
  {k:'cung',n:'Demon Crossbow',at:22,spd:1.15,dmg:1,range:110,line:1,max:12,cl:1,z:'bolt',d:'Shoots through the line, safer',w:'Staying alive',bar:[3,3,3]},
  {k:'hai',n:'Scythe',at:34,spd:.85,dmg:1.15,reach:16,full:4,max:11,cl:.7,exec:.15,leech:.004,z:'slash',d:'Kills enemies under 15% HP, drains HP',w:'Tanky enemies',bar:[2,4,4]},
@@ -249,16 +249,81 @@ const DUNGEONS=[
  {k:'dice',n:'Goblin Casino',i:'c_dice',t:'dice',r:8,w:['quylun14','quylun12 daulau6','quylun18 daulau4'],d:'These goblins cheat'}];
 const cnt=o=>sum({a:0,...o}),top_=(n,t)=>({t,p:s=>s.top,m:n,top:1});
 const QUESTS=[
- {t:'Raise Attack to 5',p:s=>s.up.atk,m:5,go:'stat',a:'up:atk'},{t:'Raise HP to 5',p:s=>s.up.hp,m:5,go:'stat',a:'up:hp'},top_(2,'Clear stage 1-2'),{t:'Use Shuriken 2 times',p:s=>s.n.sk,m:2,el:'#sk [data-s="0"]',gem:20},{...top_(3,'Beat Chicken King at 1-3'),gem:30,it:{book:12}},{t:'Upgrade skill slots 2 times',p:s=>s.n.sup,m:2,go:'skill',a:'sup',gem:20},
- {t:'Reach Lv.10, take a new form',p:s=>s.form,m:1,go:'evo',a:'trial',gem:50},top_(5,'Clear stage 1-5'),{t:'Equip Twin Blades',p:s=>s.wpn.includes('dao')||cnt(s.wm)>(s.wm.gay||0)?1:0,m:1,go:'wp',a:'wield:dao',gem:20},{...top_(6,'Beat Mad Bull at 1-6'),gem:40},{t:'Upgrade Souls 3 times',p:s=>cnt(s.soul),m:3,go:'soul',a:'soul:atk',gem:20},
- {t:'Open a chest once',p:s=>s.n.pull,m:1,go:'chest',a:'open',gem:60},{t:'Enhance a weapon 3 times',p:s=>s.n.enh,m:3,go:'wp',a:'enh',gem:20,it:{stone:20}},{t:'Spend 5 Potential points',p:s=>cnt(s.pt),m:5,go:'pt',a:'pt:str',gem:20},{t:'Trigger 3 combos',p:s=>s.n.combo,m:3,go:'skill',a:'best',gem:40},{...top_(10,'Beat the Knight at 1-10'),gem:80},
- {t:'Clear 1 dungeon floor',p:s=>s.n.dun,m:1,go:'dun',a:'dun:',gem:50},{t:'Reach floor 2 of the Endless Tower',p:s=>s.tower,m:1,go:'tower',a:'climb',gem:60},{t:'Use Demon Form once',p:s=>s.n.rage,m:1,el:'#rage',gem:30},{t:'Recruit 1 minion',p:s=>recruits(s),m:1,go:'pet',gem:40},{t:'Learn 3 talents',p:s=>cnt(s.tree),m:3,go:'tree',a:'node',gem:20},{t:'Counter a boss 3 times',p:s=>s.n.guard,m:3,how:'guard',gem:30},
- {t:'Buy 1 costume',p:s=>s.cos.length,m:1,go:'cos',a:'cos:0',gem:60},{t:'Hatch 1 spirit',p:s=>Object.keys(s.sp).length,m:1,go:'spirit',a:'hatch:1',gem:50,it:{egg:2}},{...top_(15,'Beat Bear King at 2-5'),gem:80},{t:'Merge gear 3 times',p:s=>s.n.merge,m:3,go:'wp',a:'mergeall',gem:60},{t:'Roll bonus stats once',p:s=>Object.keys(s.opt).length,m:1,go:'opt',a:'roll',gem:50,it:{dice:5}},
- {t:'Fight the World Boss',p:s=>s.raid.best,m:1,go:'raid',a:'raid',gem:50},{...top_(20,'Beat Tree God at 2-10'),gem:100},{t:'Send 1 general to battle',p:s=>s.genOn.length,m:1,go:'gen',a:'setgen',gem:60},{t:'Socket 1 rune in gear',p:s=>Object.keys(s.sock).length,m:1,go:'rune',a:'putr',gem:50,it:{rune:2}},{...top_(25,'Beat Spider Queen at 3-5'),gem:100},{t:'Trigger 50 combos',p:s=>s.n.combo,m:50,go:'skill',gem:80},{t:'Clear 5 Maze rooms',p:s=>s.mzBest,m:5,go:'maze',a:'maze',gem:80},{t:'Beat 1 wanted boss',p:s=>s.n.hunt,m:1,go:'hunt',a:'hunt:0',gem:60},
- {...top_(30,'Beat Crystal Giant at 3-10'),gem:120},{t:'Rebirth for the first time',p:s=>s.reb,m:1,go:'reb',a:'reb',gem:200},{t:'Drink 3 demon potions',p:s=>s.brew,m:3,go:'shop',a:'drink',gem:100},{t:'Place 3 seals',p:s=>s.grid.filter(a=>a).length,m:3,go:'seal',a:'fills',gem:80},{...top_(40,'Beat God Anubis at 4-10'),gem:200},{t:'Build Throne level 2',p:s=>s.cas.throne||0,m:2,go:'castle',a:'build:throne',gem:100},{t:'Clear 12 Maze rooms',p:s=>s.mzBest,m:12,go:'maze',a:'maze',gem:120},
- {...top_(50,'Beat Human King at 5-10'),gem:250},{t:'Get a 3 star general',p:s=>Math.max(0,...Object.values(s.gen).map(genStar)),m:3,go:'gen',gem:150},{t:'Clear 10 Nightmares',p:s=>cnt(s.nm),m:10,go:'castle',a:'night:',gem:200},{...top_(60,'Beat Mammoth at 6-10'),gem:300},{t:'Beat 20 wanted bosses',p:s=>s.n.hunt,m:20,go:'hunt',gem:250},{...top_(70,'Beat Sun God at 7-10'),gem:400},{t:'Clear 20 Maze rooms',p:s=>s.mzBest,m:20,go:'maze',gem:250},{...top_(80,'Beat Sea King at 8-10'),gem:400},
- {...top_(90,'Beat Old Demon Lord at 9-10'),gem:600},{t:'Trigger 2000 combos',p:s=>s.n.combo,m:2000,go:'skill',gem:400},{...top_(100,'Beat the Hydra at 10-10'),gem:800},{...top_(110,'Beat Machine Emperor at 11-10'),gem:800},{...top_(120,'Beat Black Hole at 12-10'),gem:800},{...top_(130,'Beat The Game Maker at 13-10'),gem:1000},{...top_(140,'Beat Volcano Lord at 14-10'),gem:1000},{...top_(150,'Beat Candy Queen at 15-10'),gem:2000},...Array.from({length:30},(_,i)=>({...top_(160+i*10,'Clear stage '+((15+i)%15+1)+'-10 '+'★'.repeat(1+Math.floor(i/15))),gem:1000}))];
-const QV=7;   // the path was rewritten here: an old save starts at the first quest it has not done
+ {t:'Raise Attack to 5',p:s=>s.up.atk,m:5,go:'stat',a:'up:atk'},
+ {t:'Raise HP to 5',p:s=>s.up.hp,m:5,go:'stat',a:'up:hp'},
+ top_(2,'Clear stage 1-2'),
+ {t:'Use Shuriken 2 times',p:s=>s.n.sk,m:2,el:'#sk [data-s="0"]',gem:20},
+ {...top_(3,'Beat Chicken King at 1-3'),gem:30,it:{book:12}},
+ {t:'Upgrade skill slots 2 times',p:s=>s.n.sup,m:2,go:'skill',a:'sup',gem:20},
+ {...top_(6,'Beat Mad Bull at 1-6'),gem:40},
+ {t:'Reach Lv.10, take a new form',p:s=>s.form,m:1,go:'evo',a:'trial',gem:50},
+ {t:'Equip Twin Blades',p:s=>s.wpn.includes('dao')||cnt(s.wm)>(s.wm.gay||0)?1:0,m:1,go:'wp',a:'wield:dao',gem:20},
+ top_(9,'Clear stage 1-9'),
+ {t:'Equip 1 inner skill',p:s=>s.pas.length,m:1,go:'pas',a:'pas:',gem:20},
+ {...top_(10,'Beat the Knight at 1-10'),gem:80},
+ top_(11,'Clear stage 2-1'),
+ {t:'Open a chest once',p:s=>s.n.pull,m:1,go:'chest',a:'open',gem:60},
+ {t:'Enhance a weapon 3 times',p:s=>s.n.enh,m:3,go:'wp',a:'enh',gem:20,it:{stone:20}},
+ {t:'Use Demon Form once',p:s=>s.n.rage,m:1,el:'#rage',gem:30},
+ {...top_(15,'Beat Bear King at 2-5'),gem:80},
+ {t:'Recruit 1 minion',p:s=>recruits(s),m:1,go:'pet',gem:40},
+ top_(17,'Clear stage 2-7'),
+ {t:'Trigger 3 combos',p:s=>s.n.combo,m:3,go:'combo',a:'pair:',gem:40},
+ {...top_(20,'Beat Tree God at 2-10'),gem:100},
+ {t:'Upgrade Souls 3 times',p:s=>cnt(s.soul),m:3,go:'soul',a:'soul:atk',gem:20},
+ top_(23,'Clear stage 3-3'),
+ {t:'Spend 5 Potential points',p:s=>cnt(s.pt),m:5,go:'pt',a:'pt:str',gem:20},
+ {...top_(25,'Beat Spider Queen at 3-5'),gem:100},
+ top_(26,'Clear stage 3-6'),
+ {t:'Clear 1 dungeon floor',p:s=>s.n.dun,m:1,go:'dun',a:'dun:',gem:50},
+ top_(29,'Clear stage 3-9'),
+ {t:'Buy 1 costume',p:s=>s.cos.length,m:1,go:'cos',a:'cos:0',gem:60},
+ {...top_(30,'Beat Crystal Giant at 3-10'),gem:120},
+ {t:'Counter a boss 3 times',p:s=>s.n.guard,m:3,how:'guard',gem:30},
+ top_(32,'Clear stage 4-2'),
+ {t:'Reach floor 2 of the Endless Tower',p:s=>s.tower,m:1,go:'tower',a:'climb',gem:60},
+ {t:'Merge gear 3 times',p:s=>s.n.merge,m:3,go:'wp',a:'mergeall',gem:60},
+ top_(37,'Clear stage 4-7'),
+ {t:'Learn 3 talents',p:s=>cnt(s.tree),m:3,go:'tree',a:'node',gem:20},
+ {...top_(40,'Beat God Anubis at 4-10'),gem:200},
+ top_(41,'Clear stage 5-1'),
+ {t:'Hatch 1 spirit',p:s=>Object.keys(s.sp).length,m:1,go:'spirit',a:'hatch:1',gem:50,it:{egg:2}},
+ top_(45,'Clear stage 5-5'),
+ {t:'Send 1 general to battle',p:s=>s.genOn.length,m:1,go:'gen',a:'setgen',gem:60},
+ {...top_(50,'Beat Human King at 5-10'),gem:250},
+ {t:'Roll bonus stats once',p:s=>Object.keys(s.opt).length,m:1,go:'opt',a:'roll',gem:50,it:{dice:5}},
+ top_(53,'Clear stage 6-3'),
+ {t:'Fight the World Boss',p:s=>s.raid.best,m:1,go:'raid',a:'raid',gem:50},
+ top_(57,'Clear stage 6-7'),
+ {t:'Socket 1 rune in gear',p:s=>Object.keys(s.sock).length,m:1,go:'rune',a:'putr',gem:50,it:{rune:2}},
+ {...top_(60,'Beat Mammoth at 6-10'),gem:300},
+ {t:'Trigger 50 combos',p:s=>s.n.combo,m:50,go:'combo',gem:80},
+ top_(62,'Clear stage 7-2'),
+ {t:'Clear 5 Maze rooms',p:s=>s.mzBest,m:5,go:'maze',a:'maze',gem:80},
+ top_(67,'Clear stage 7-7'),
+ {t:'Beat 1 wanted boss',p:s=>s.n.hunt,m:1,go:'hunt',a:'hunt:0',gem:60},
+ {t:'Drink 3 demon potions',p:s=>s.brew,m:3,go:'shop',a:'drink',gem:100},
+ {...top_(70,'Beat Sun God at 7-10'),gem:400},
+ top_(72,'Clear stage 8-2'),
+ {t:'Place 3 seals',p:s=>s.grid.filter(a=>a).length,m:3,go:'seal',a:'fills',gem:80},
+ {t:'Rebirth for the first time',p:s=>s.reb,m:1,go:'reb',a:'reb',gem:200},
+ {t:'Clear 12 Maze rooms',p:s=>s.mzBest,m:12,go:'maze',a:'maze',gem:120},
+ {t:'Get a 3 star general',p:s=>Math.max(0,...Object.values(s.gen).map(genStar)),m:3,go:'gen',gem:150},
+ {...top_(80,'Beat Sea King at 8-10'),gem:400},
+ {t:'Build Throne level 2',p:s=>s.cas.throne||0,m:2,go:'castle',a:'build:throne',gem:100},
+ {t:'Clear 10 Nightmares',p:s=>cnt(s.nm),m:10,go:'castle',a:'night:',gem:200},
+ {t:'Beat 20 wanted bosses',p:s=>s.n.hunt,m:20,go:'hunt',gem:250},
+ {t:'Clear 20 Maze rooms',p:s=>s.mzBest,m:20,go:'maze',gem:250},
+ {...top_(90,'Beat Old Demon Lord at 9-10'),gem:600},
+ {t:'Trigger 2000 combos',p:s=>s.n.combo,m:2000,go:'combo',gem:400},
+ {...top_(100,'Beat the Hydra at 10-10'),gem:800},
+ {...top_(110,'Beat Machine Emperor at 11-10'),gem:800},
+ {...top_(120,'Beat Black Hole at 12-10'),gem:800},
+ {...top_(130,'Beat The Game Maker at 13-10'),gem:1000},
+ {...top_(140,'Beat Volcano Lord at 14-10'),gem:1000},
+ {...top_(150,'Beat Candy Queen at 15-10'),gem:2000},
+ ...Array.from({length:30},(_,i)=>({...top_(160+i*10,'Clear stage '+((15+i)%15+1)+'-10 '+'★'.repeat(1+Math.floor(i/15))),gem:1000}))];
+const QV=8;   // the path was rewritten here: an old save starts at the first quest it has not done
 const DAILY=[{k:'kill',t:'Beat 400 enemies',m:400,gem:20},{k:'boss',t:'Beat 8 bosses',m:8,gem:20},{k:'up',t:'Upgrade stats 30 times',m:30,gem:15},{k:'guard',t:'Counter 20 times',m:20,gem:25},{k:'dun',t:'Play dungeons 3 times',m:3,gem:25}];
 const ACHIEVE=[
  {k:'kill',t:'Enemies beaten',v:s=>s.n.kill,s:[100,1000,5000,20000,1e5,5e5]},{k:'boss',t:'Bosses beaten',v:s=>s.n.boss,s:[5,25,100,400,1500]},{k:'top',t:'Highest stage',v:s=>s.top,s:[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,175,200,225,250,275,300,350,400,450]},
@@ -322,7 +387,10 @@ const STK={max:10,atk:.05,def:.03,pay:.06},BLK=.45;
 // three medals a boss, kept for good: beaten, no trick missed, under 30 seconds
 const MEDAL=[{b:1,t:'Beat it'},{b:2,t:'Above half HP'},{b:4,t:'Done in 30 seconds'}],MEDV=2,medN=m=>(m&1)+(m>>1&1)+(m>>2&1);
 // when each page of the menu opens (farthest stage reached)
-const OPEN={skill:1,pet:2,store:3,daily:3,ach:3,gear:4,arm:4,acc:4,book:4,wp:4,soul:6,chest:7,pt:8,dun:9,tower:10,chal:10,relic:10,tree:12,cos:13,spirit:14,opt:16,raid:18,gen:20,rune:22,maze:26,hunt:28,shop:28,reb:30,core:30,seal:34,castle:40};
+// what opens after which stage: one new thing at a time, a few minutes apart
+const OPEN={skill:3,evo:4,gear:6,wp:6,pas:9,chest:11,arm:11,rage:12,book:13,map:13,pet:14,daily:16,ach:16,store:16,combo:17,acc:18,soul:20,pt:23,dun:26,cos:29,tower:32,chal:32,relic:33,tree:37,spirit:41,gen:45,reb:48,core:48,opt:50,raid:53,rune:57,maze:62,hunt:67,shop:67,seal:72,castle:80};
+// the older, faster table: a save made under it keeps everything it already had
+const OPEN7={skill:1,pet:2,store:3,daily:3,ach:3,gear:4,arm:4,acc:4,book:4,wp:4,soul:6,chest:7,pt:8,dun:9,tower:10,chal:10,relic:10,tree:12,cos:13,spirit:14,opt:16,raid:18,gen:20,rune:22,maze:26,hunt:28,shop:28,reb:30,core:30,seal:34,castle:40,combo:0,evo:0,map:0,rage:0};
 // where things used to open: someone who already had a page keeps it
 const WAS={soul:3,pt:4,tree:5,relic:10,rune:10,core:30,spirit:13,dun:8,tower:10,raid:12,reb:20,pet:2,chest:3,skill:3,gear:3,arm:3,acc:3,chal:10,cos:3,book:2,store:6,gen:20,maze:24,seal:34,hunt:15,shop:15,castle:40,opt:16,wp:3,daily:0,ach:0};
 const TOWER=['vuaga','bo','gau','hiepsi','saucat','nhenchua','cay','yeti','rong','phale','anubis','mamut','vua','daithiensu','mattroi','bachtuoc','vuabien','chobadau','quyvuong','echtinh','mangxa','comay','hoangdemay','mengoai','hoden','manxanh','nguoiviet','trex','nuilua','banhkem','nuhoang'];
@@ -330,15 +398,30 @@ const PET_AT=[120,600,3000,12000,50000];   // kills of one kind for each star
 const HERO_X=70,EDGE=320,LANES=[-28,-15,-3,10,24,38],RST=10*REGIONS.length;
 // hit = seconds of one blow, hpK and atkK = powers of ten of health and blows at stages 1, 11, 21... (found by sim.js, see calib.js)
 const CROWD={hp:1,atk:.1,rw:.085,run:130,walk:66};
-const BAL={hit:.72,hpK:[0.362,1.576,2.28,2.92,3.676,4.742,5.874,6.729,7.287,9.009,9.869,12.12,14.39,16.654,19.48,22.004,24.163,25.947,27.999,29.966,31.751,33.297,34.484,35.657,36.887,37.999,39.103,40.198,41.285,42.364,43.435,44.501,45.563,46.62,47.674,48.723,49.768,50.808,51.847,52.883,53.917,54.95,55.98,57.009,58.035,59.06,60.082,61.103],atkK:[-0.387,0.51,0.974,1.4,1.928,2.638,3.34,3.99,4.624,5.968,6.673,8.554,10.551,12.439,14.462,16.423,18.482,20.004,21.697,23.352,24.857,26.155,27.168,28.16,29.216,30.163,31.106,32.043,32.976,33.903,34.826,35.747,36.666,37.584,38.501,39.416,40.33,41.243,42.154,43.065,43.974,44.883,45.79,46.696,47.602,48.506,49.41,50.312],gold0:4.4,goldG:1.47,exp0:6,expG:1.33,need0:22,needG:1.105,bossHp:55,chiefHp:24,bossAtk:3.1,bossTime:60,rageTime:10};
+const BAL={hit:.72,hpK:[0.362,1.568,2.264,2.889,3.629,4.672,5.454,6.109,6.487,8.159,9.149,11.5,13.77,16.184,19.12,21.754,23.996,25.864,27.999,29.966,31.751,33.297,34.484,35.657,36.887,37.999,39.103,40.198,41.285,42.364,43.435,44.501,45.563,46.62,47.674,48.723,49.768,50.808,51.847,52.883,53.917,54.95,55.98,57.009,58.035,59.06,60.082,61.103],atkK:[-0.387,0.499,0.952,1.356,1.861,2.538,3.115,3.64,4.207,5.468,6.223,8.119,10.131,12.069,14.142,16.183,18.322,19.924,21.697,23.352,24.857,26.155,27.168,28.16,29.216,30.163,31.106,32.043,32.976,33.903,34.826,35.747,36.666,37.584,38.501,39.416,40.33,41.243,42.154,43.065,43.974,44.883,45.79,46.696,47.602,48.506,49.41,50.312],gold0:4.4,goldG:1.47,exp0:6,expG:1.33,need0:22,needG:1.105,bossHp:55,chiefHp:24,bossAtk:3.1,bossTime:60,rageTime:10};
 const KN=[1,2,3,5,7,10,13,16,20,25,30,...Array.from({length:60},(_,i)=>40+i*10)];
 // between two knots the powers of ten grow in a straight line, past the last one they keep the last slope
 const knot=(K,n)=>{let i=0;while(i<K.length-2&&n>KN[i+1])i++;const x=(n-KN[i])/(KN[i+1]-KN[i]);return 10**(K[i]+(K[i+1]-K[i])*x)};
 const sum=a=>Object.values(a).reduce((x,y)=>x+y,0),stars=k=>PET_AT.filter(x=>k>=x).length,recruits=s=>Object.values(s.kills).filter(k=>k>=PET_AT[0]).length;
 
 // the guide: what a page gives, then what to do there. Shown the first time a page is opened and in the handbook
-const TIP={stat:['Turn gold into power, do this often',['Tap the gold price to upgrade, hold for more','Enemies die slowly: raise Attack','You die often: raise HP']],
- skill:['51 skills, carry up to 6, pair them for combos',['PRIME skills put a mark on enemies','The matching BURST skill deals over double damage','Levels belong to the Slot: swapping skills loses nothing','Feeling lazy? Tap Auto fill']],
+// inner skills: nothing to press, they work by themselves. l = level from 1
+const cm_=x=>String(x).replace('.','.');
+const PAS=[{k:'leech',n:'Lifesteal',i:'s7',at:10,d:l=>`Every blow heals ${cm_((.4+.1*l).toFixed(1))}% HP`},
+ {k:'boomc',n:'Corpse Blast',i:'s9',at:14,d:l=>`A slain foe has a ${13+2*l}% chance to explode and hit everyone around it`},
+ {k:'fifth',n:'Fifth Blow',i:'s3',at:19,d:l=>`Every 5th blow hits times ${cm_((2.5+.25*l).toFixed(2))}`},
+ {k:'frenzy',n:'Bloodthirst',i:'i_spd',at:24,d:l=>`Each kill makes you 3% faster, up to ${3*(7+l)}%`},
+ {k:'stone',n:'Stone Skin',i:'g_a3',at:29,d:l=>`Below 40% health, take less damage: ${Math.min(60,25+2*l)}%`},
+ {k:'hunter',n:'Boss Hunter',i:'s10',at:35,d:l=>`When a boss is at half health you hit harder by ${18+3*l}%`},
+ {k:'quick',n:'Fast Hands',i:'s2',at:41,d:l=>`Each kill cools every skill by ${cm_((.1+.02*l).toFixed(2))} seconds`},
+ {k:'thorn',n:'Thorns',i:'s4',at:46,d:l=>`When hit, strike back for ${100+20*l}% attack`},
+ {k:'storm',n:'Storm Steps',i:'s18',at:52,d:l=>`Every 5 seconds lightning hits the 2 strongest foes for ${250+40*l}% attack`},
+ {k:'shield',n:'Opening Shield',i:'g_r3',at:59,d:l=>`Meeting a boss gives a shield for ${cm_((2+.3*l).toFixed(1))} seconds`},
+ {k:'twin',n:'Shadow Twin',i:'cdmg',at:66,d:l=>`${8+l}% of blows are repeated by your shadow`},
+ {k:'blood',n:'Hot Blood',i:'i_rage',at:78,d:l=>`Rage fills faster by ${25+5*l}%`}];
+const PSLOT=[10,28,60],PASMAX=20,pasCost=l=>Math.round(5*1.28**l);
+const TIP={pas:['Nothing to press, they always work',['Press Equip to carry one','3 places, opened along the way','Use books to upgrade']],combo:['Two skills that match explode for double',['The first skill poisons, freezes, bleeds...','The matching second skill sets it off']],stat:['Turn gold into power, do this often',['Tap the gold price to upgrade, hold for more','Enemies die slowly: raise Attack','You die often: raise HP']],
+ skill:['Skills fire by themselves when ready',['Touch a skill, then press Use','Levels belong to the Slot: swapping skills loses nothing','Feeling lazy? Tap Auto fill']],
  wp:['Rarity gives damage, type gives fighting style',['Use stones to enhance your weapon','Got 5 of the same? Tap Merge all','Scroll down for types: one for packs, one for bosses']],
  evo:['New form: double power and a new ability',['Train to the needed level','Tap Challenge and beat your shadow']],
  pet:['Beat enough enemies and they join you',['Beat 120 of a kind and it follows you','Tap its picture to bring it along']],
@@ -362,4 +445,6 @@ const TIP={stat:['Turn gold into power, do this often',['Tap the gold price to u
  seal:['A 3x3 board, good layouts double the power',['Three of a kind in a line: double','Feeling lazy? Tap Auto fill']],
  castle:['The castle makes goods every hour, even offline',['Play Nightmares for dream stones','Build rooms with them, remember to collect']],
  map:['Pick a stage and region',['Tap a cleared stage to farm it again','Each boss has 3 stars, each star adds 2% power']],daily:['Daily tasks that pay diamonds',['Finish all for a bonus']],ach:['Long-term goals that pay diamonds',['Just play, then come collect']],book:['Creatures you have met',['Each star of a kind adds 4% power']],store:['Everything you own',['Tap one to see where to get it']]};
-SKILLS.forEach(s=>{s.at??=bossOf(s.b);const t=s.near?s.near<2?2.6:s.near<4?1.7:s.near<7?1.15:.85:.5;s.help=!s.m&&!s.z;s.mul=s.help?0:Math.round(10*t*s.cd*(1+s.at/150)*(s.m?.72:1)*(s.exec||s.ward||s.heal>.1?.8:1)*(s.stun>2?.8:1)/(s.ticks||1))/10;if(s.k==='roar')s.mul=Math.round(4*s.cd)/10});
+// small skills come one by one, never two new things on the same stage
+const SKAT={32:8,36:17,43:12,39:22,35:27,33:32,34:34,40:36,37:39,38:42,42:44,47:47,41:49,50:51,44:54,46:57,48:63,49:68,45:74};
+SKILLS.forEach((s,i)=>{s.at??=bossOf(s.b);s.a7=s.b?s.at:1;if(SKAT[i])s.at=SKAT[i];const t=s.near?s.near<2?2.6:s.near<4?1.7:s.near<7?1.15:.85:.5;s.help=!s.m&&!s.z;s.mul=s.help?0:Math.round(10*t*s.cd*(1+s.at/150)*(s.m?.72:1)*(s.exec||s.ward||s.heal>.1?.8:1)*(s.stun>2?.8:1)/(s.ticks||1))/10;if(s.k==='roar')s.mul=Math.round(4*s.cd)/10});
