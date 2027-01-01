@@ -19,11 +19,13 @@ h1,h2,p{margin:0;font-weight:400}
 #purse{margin-left:auto;display:flex;align-items:center;gap:5px;background:#2a1a3ae8;border:2px solid var(--line);padding:4px 7px;font-size:22px;line-height:1}
 #gold{color:var(--gold);margin-right:4px}#gem{color:#ff9ad4}
 #snd{position:absolute;right:6px;bottom:6px;background:#2a1a3ae8;border:2px solid var(--line);width:36px;height:36px;display:grid;place-items:center}
+#fast{position:absolute;right:46px;bottom:6px;width:42px;height:36px;background:#2a1a3ae8;border:2px solid var(--line);font-size:23px}#fast.on{background:var(--gold);color:#241830}
+#el{display:flex;align-items:center;gap:4px;font-size:19px;margin-top:3px}#el b{font-weight:400}
 #snd svg{width:20px;height:20px}
 #st{position:absolute;top:70px;left:8px;pointer-events:none;font-size:23px;line-height:1;text-shadow:2px 2px 0 var(--line),-1px -1px 0 var(--line),1px -1px 0 var(--line),-1px 1px 0 var(--line)}
 #pips{display:inline-flex;gap:3px;margin-left:7px;vertical-align:2px}
 #pips i{width:9px;height:9px;background:#45203a;border:2px solid var(--line)}#pips i.on{background:var(--gold)}#pips i.bo{width:15px;background:#7a1830}#pips i.bo.on{background:var(--red)}
-#boss{position:absolute;top:97px;left:9px;width:min(46%,196px);pointer-events:none}
+#boss{position:absolute;top:116px;left:9px;width:min(46%,196px);pointer-events:none}
 #boss .bar{height:20px;box-shadow:0 0 0 2px var(--gold)}#boss .bar b{line-height:16px;font-size:18px}
 #boss .tm{height:6px;border:0;margin-top:3px}#boss .tm i{background:var(--gold)}
 #again{position:absolute;right:6px;top:42px;background:var(--red);border:3px solid var(--line);padding:7px 11px;font-size:22px}
@@ -44,7 +46,7 @@ h1,h2,p{margin:0;font-weight:400}
 #quest span:first-child{flex:1}#quest.done{background:var(--gold);color:#241830}
 #quest .r{display:flex;align-items:center;gap:4px;white-space:nowrap}
 #subs{display:flex;background:var(--line);gap:2px;padding-bottom:2px}
-#subs button{position:relative;flex:1;height:40px;background:#33204a;font-size:21px}#subs button.on{background:var(--panel);color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
+#subs button{position:relative;flex:1 1 auto;height:40px;background:#33204a;font-size:20px;white-space:nowrap}#subs button.on{background:var(--panel);color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
 #panel{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:7px;touch-action:pan-y}
 #panel>*+*{margin-top:6px}
 .hint{padding:2px 4px;font-size:20px;flex:1 1 0}
