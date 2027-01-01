@@ -193,3 +193,4 @@ nav button.hid{visibility:hidden}nav button.lk{color:#fff}
 .spk i{position:absolute;width:4px;height:17px;margin:-8px -2px;border-radius:2px;background:linear-gradient(#fff8d8,#ffb52e 55%,#ff6a1000);transform:rotate(var(--a));animation:spi .46s cubic-bezier(.2,.6,.5,1) both}
 @keyframes spu{from{opacity:1}to{opacity:0;transform:scale(1.14,1.3)}}
 @keyframes spi{55%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--a)) scaleY(.5)}}
+@media(max-height:430px){.chs{zoom:.36}.cht{margin:0;font-size:16px}.chs~.grid .cell{min-height:58px!important;padding:3px 2px}}
