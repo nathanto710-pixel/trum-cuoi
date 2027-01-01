@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102063814',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102064103',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -289,6 +289,7 @@ const on={
  steal(v){pop(SKILLS[v.i].b?'Cướp được chiêu!':'Học được chiêu mới!',`${SKILLS[v.i].n}: ${SKILLS[v.i].d.toLowerCase()}.`,icon('s'+v.i,3,60),2.6);skills()},
  recruit(v){pop('Thu nhận đệ tử!',`${MOBS[v.k].n} giờ đi theo và đánh giúp.`,icon(v.k,2.4,110),2.6);tune([523,659,784],.08)},star(v){num(`${MOBS[v.k].n} lên ${v.z} sao`,V/2,GY-58,'#ffd23e',13,1.4)},
  gear(v){const it=v.it,G=GEAR.find(x=>x.k===it.k);num(`${G.n} ${RARE[it.r]}`,V/2,GY-50,['#fff','#8df07a','#7fd0ff','#e6a0ff','#ffc531','#ff8a80','#ffb0f4'][it.r],13,1.3);parts.push({coin:'chest',gy:GY,x:HX()+70,y:GY-20,vx:0,vy:-90,t:0,d:1.2,z:0,zz:.9});beep(980,.1,.03,'triangle',1400)},
+ omen(v){const t=v.k==='star'?['Sao rơi!','#bfe4ff']:v.k==='herd'?['Bầy quái tháo chạy!','#ffb45a']:[['Đền quỷ: +40% sức đánh','#ff8a6a'],['Đền quỷ: đánh nhanh +40%','#9af0ff'],['Đền quỷ: hồi 40% máu','#a6ff9a']][v.r];num(t[0],V/2,GY-58,t[1],16,1.7);tune(v.k==='herd'?[196,196,247]:[523,784,1047],.09);if(typeof OMEN_==='function')OMEN_(v)},starhit(v){num('+'+v.gem+' kim cương',HX()+112,GY-44,'#ffb0f0',13,1.3)},
  thief(){num('Kẻ trộm vàng!',V/2,GY-58,'#ffe45a',16,1.5);tune([988,784,988,784],.07)},fled(){num('Nó chạy mất rồi',V-50,GY-50,'#fff',12,1.2)},caught(v){num('Tóm được!',V/2,GY-62,'#ffe45a',18,1.3);for(let i=0;i<22;i++)parts.push({coin:'coin',gy:GY,x:v.x,y:GY-16,vx:(Math.random()-.5)*150,vy:-110-Math.random()*110,t:0,d:1.1+i*.02,z:i});tune([784,988,1175,1568],.06)},
  rune(v){parts.push({coin:'e_'+v.e,gy:GY+v.y,x:v.x,y:GY+v.y-18,vx:8,vy:-110,t:0,d:1.3,z:0,zz:1.1});beep(1100,.12,.03,'triangle',1600)},egg(v){num('x5 vàng',v.x,GY+v.y-34,'#ffe45a',10,.7)},phoenix(){flashT=.4;num('SỐNG LẠI!',V/2,GY-66,'#ffb060',22,1.3);puff(HX(),GY-24,30,['#ffe45a','#ff7a2a','#fff'],110);tune([392,523,659,784],.08)},
  raid(v){bossSheet(v.k);intro={t:0,d:1.9,n:BOSSES[v.k].n,s:'60 giây, đánh càng đau thưởng càng nhiều'}},raidend(v){pop(v.t?`Hạng ${v.t}!`:'Chưa đủ đau',`Tổng sát thương ${fmt(v.d)}. Nhận ${v.p.gem} kim cương, ${v.p.dust} bụi cổ vật, ${v.p.stone} đá${v.p.rune?` và ${v.p.rune} ngọc nguyên tố`:''}.`,icon('chest',5,90),0,'Nhận');tune([523,659,784,1046,1318],.08)},

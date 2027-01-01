@@ -217,17 +217,23 @@ class Game{
  buyCore(k){const q=CORES.find(q=>q.k===k),l=this.s.cores[k]||0;if(this.s.core<1||q.max&&l>=q.max)return false;this.s.core--;this.s.cores[k]=l+1;this.stale();return true}
  // ---- stages
  enter(n){this.mode='stage';this.s.st=n;this.lvl=n;this.begin([...wavesOf(n),[bossAt(n)||'chief']]);this.emit('stage',{n})}
- begin(w){this.stream=[];this.sbT=this.haT=this.loT=0;this.waves=w;this.mod=this.mode==='stage'?modOf(this.lvl):null;this.wave=0;this.cm=this.counter();this.saved=false;if(this.s.form>=12)this.s.rage=Math.max(this.s.rage,50);if(this.rel(7)&&this.mode!=='dun')this.s.rage=Math.max(this.s.rage,8*this.rel(7));this.hp=this.maxhp();this.state='run';this.runT=.8;this.foes=[];this.shots=[];this.anim='run';this.at=0;this.hurtT=this.timer=this.ward=this.poison=0;this.dots=[];this.hitDone=true;this.late=0}
+ begin(w){this.om=null;this.omT=0;this.stream=[];this.sbT=this.haT=this.loT=0;this.waves=w;this.mod=this.mode==='stage'?modOf(this.lvl):null;this.wave=0;this.cm=this.counter();this.saved=false;if(this.s.form>=12)this.s.rage=Math.max(this.s.rage,50);if(this.rel(7)&&this.mode!=='dun')this.s.rage=Math.max(this.s.rage,8*this.rel(7));this.hp=this.maxhp();this.state='run';this.runT=.8;this.foes=[];this.shots=[];this.anim='run';this.at=0;this.hurtT=this.timer=this.ward=this.poison=0;this.dots=[];this.hitDone=true;this.late=0}
  opened(k){return !OPEN[k]||this.s.top>=OPEN[k]||!!this.s.op[k]||(k==='reb'||k==='core')&&this.s.reb>0}
  isBossWave(){const k=this.waves?.[this.wave]?.[0];return k==='chief'||!!BOSSES[k]}
  rf(f){return this.mod?.sp||1}
  foe(k,i,ln,x,o={}){const m=this.mob(k),d=MOBS[k];return{k,d,...m,max:m.hp,ln,y:LANES[ln]+Math.round(this.rnd()*4-2),x,cd:.3+this.rnd()*1.2,anim:'idle',at:0,stun:0,fl:0,sh:d.shield?1:0,hit:true,id:++Game.ids,...o}}
  spawn(){let w=[...this.waves[this.wave]];this.state='fight';this.waveT=0;if(this.isBossWave())return this.spawnBoss(w[0]);const cn=this.mod?.cnt;if(cn<1)w=w.filter((_,i)=>i%2===0);else if(cn>1)w=w.concat(w.filter((_,i)=>i%2));
   if(this.mode==='stage'){const E=this.lvl<4?1:2;for(let i=1;i<=E;i++)w.splice(Math.floor(w.length*i/(E+1)),0,'*'+w[0]);if(this.rnd()<this.node('g5')/100)w.splice(Math.floor(w.length*.8),0,'*'+w[0]);if(this.s.top>=4&&this.rnd()<.12)w.splice(Math.floor(w.length*(.2+this.rnd()*.5)),0,'$')}
-  this.stream=w;this.total0=w.length;this.foes=[];this.spT=0;for(let i=0;i<7;i++)this.pour(i*9)}
+  this.stream=w;this.total0=w.length;this.foes=[];this.spT=0;this.omT=0;this.om=this.mode==='stage'&&this.lvl>=7&&this.rnd()<.34?{k:['star','den','herd'][Math.floor(this.rnd()*3)],at:.3+this.rnd()*.3}:null;for(let i=0;i<7;i++)this.pour(i*9)}
+ // something happens halfway through a stage: a star falls, a shrine rises, or a whole herd bolts
+ omen(){const o=this.om;this.om=null;if(o.k==='den'){const r=Math.floor(this.rnd()*3);if(r===0){this.sbV=Math.max(this.sbT>0?this.sbV:0,.4);this.sbT=Math.max(this.sbT,10)}else if(r===1){this.haV=Math.max(this.haT>0?this.haV:0,.4);this.haT=Math.max(this.haT,10)}else this.hp=Math.min(this.maxhp(),this.hp+this.maxhp()*.4);return this.emit('omen',{k:'den',r})}
+  if(o.k==='star'){this.omT=1;return this.emit('omen',{k:'star'})}
+  const k=(this.stream.find(k=>k!=='$'&&k[0]!=='*')||this.waves[0][0]).replace('*','');for(let i=0;i<22;i++)this.stream.unshift('!'+k);this.total0+=22;this.emit('omen',{k:'herd'})}
+ starFall(){this.s.gem+=3;const x=this.atk()*7;for(const f of this.live())if(f.x<EDGE)this.hit(f,x,false,true);this.emit('starhit',{gem:3})}
  // one more foe runs in from the right
  pour(dx=0){let k=this.stream.shift();if(!k)return;const ln=this.lane=((this.lane??0)+1+Math.floor(this.rnd()*2)*2)%LANES.length,x=EDGE+dx+this.rnd()*16;
   if(k==='$'){const m=this.mob('cuop');this.foes.push(this.foe('cuop',0,2,EDGE+10,{thief:1,left:8,hp:m.hp*7,max:m.hp*7,atk:0,gold:m.gold*45,exp:m.exp*4}));return this.emit('thief',{})}
+  if(k[0]==='!'){k=k.slice(1);const m=this.mob(k);return this.foes.push(this.foe(k,0,ln,x,{hp:m.hp*.3,max:m.hp*.3,atk:m.atk*.5,sp:m.sp*1.8,sh:0}))}
   if(k[0]==='*'){k=k.slice(1);const m=this.mob(k);return this.foes.push(this.foe(k,0,2,x,{el:1,hp:m.hp*9,max:m.hp*9,atk:m.atk*2.4,gold:m.gold*9,exp:m.exp*8,sh:0}))}
   this.foes.push(this.foe(k,0,ln,x))}
  // share of the stream already beaten
@@ -316,6 +322,7 @@ class Game{
   for(const q of this.dots){q.t-=dt;if(q.t<=0&&q.n>0){q.n--;q.t=.4;q.fn();this.emit('tick',{i:q.i})}}this.dots=this.dots.filter(q=>q.n>0);
   if(this.state==='run'){this.anim='run';this.scroll+=this.run*dt;this.runT-=dt;if(this.runT<=0)this.spawn();return}
   if(this.stream.length){this.spT-=dt;const n=this.live().length;if(this.spT<=0&&n<CAP){this.pour();this.spT=n<9?.05:n<16?.1:.2}}
+  if(this.om&&this.state==='fight'&&!this.isBossWave()&&this.way()>=this.om.at)this.omen();if(this.omT>0&&(this.omT-=dt)<=0)this.starFall();
   const L=this.live();if(!L.length&&this.stream.length){this.anim='run';this.scroll+=this.run*dt;return}const W=this.wp(),big=this.form>0||s.form>=5&&this.lookId()[0]==='h'&&+this.lookId().slice(1)>=5,hx=HERO_X+(this.form>0?12:big?6:0),reach=(this.form>0?80:big?44:36)+(W.reach||0)+(W.range||0);this.hx=hx;
   if(!L.length){this.wave++;if(this.wave>=this.waves.length){this.win();return}this.state='run';this.runT=.6;return}
   if(this.timer>0&&!this.foes.some(f=>f.come&&f.hp>0)){this.timer-=dt;if(this.mode==='raid'){const b=this.boss();if(b)b.hp=b.max*Math.max(.01,this.timer/this.tmax)}if(this.timer<=0){if(this.mode==='raid')return this.raidEnd();this.lose('gio');return}}
