@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102061407',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102062444',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -43,7 +43,7 @@ const bossSheet=k=>k&&BOSSES[k]&&SPR.ents[k]&&sheet(SPR.ents[k].f);
 // ---------- canvas: GY is the line the hero stands on
 const GY=158,cv=$('cv'),c=cv.getContext('2d'),V=290,TZ=1.3;
 let k=1,vh=200,oy=0,lo=62,shake=0,T=0,corpses=[],parts=[],nums=[],fx=[],flashT=0,intro=null,lunge=0,hop=[0,0,0];
-let lite_=false;const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(lite_?1.5:3,devicePixelRatio||1);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);k=cv.width/V;vh=cv.height/k;lo=Math.max(80,Math.min(122,vh*.28));oy=Math.round(vh-lo-GY);c.imageSmoothingEnabled=false;S3.size(r.width,r.height,Math.min(lite_?1.3:2,devicePixelRatio||1),lite_,lo)};
+let lite_=false;const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(lite_?1.5:3,devicePixelRatio||1);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);k=cv.width/V;vh=cv.height/k;lo=vh<230?64:Math.max(80,Math.min(122,vh*.28));oy=Math.round(vh-lo-GY);c.imageSmoothingEnabled=false;S3.size(r.width,r.height,Math.min(lite_?1.3:2,devicePixelRatio||1),lite_,lo)};
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const R=Math.round;
 const Z=2; // dots in the drawings for each map unit
@@ -104,7 +104,7 @@ function draw(dt){
   if(f.stun>0)for(let q=0;q<3;q++)spr('star','i',0,x+Math.cos(T*6+q*2.1)*(f.boss?18:11),fy-ht+4+Math.sin(T*6+q*2.1)*3,{sc:f.boss?.55:.35});
   if(!f.boss&&f.hp<f.max&&(f.el||f.chief||f.thief||x<HX()+62&&f.fl>0&&barN++<3)){rect(x-9,fy-ht-7,18,3.4,'#0c0d11');rect(x-8.4,fy-ht-6.4,16.8*Math.max(0,f.hp/f.max),2.2,'#ff5a6a')}
   if(f.mk&&SPR.ents['m_'+f.mk])spr('m_'+f.mk,'i',0,x+(f.boss?20:0),fy-ht-(f.boss?0:12),{sc:f.boss?1.2:.75});
-  if(f.sd>0){FX3.ball(x,f.y,Math.min(44,ht*.5),40+Math.sin(T*9)*1.5,FX3.PAL.ice,{md:0,al:.95})}};
+  if(f.sd>0){const e_=R3.insts.get('f'+f.id),H_=e_?e_.q.hi[1]*e_.grp.scale.y:80,R_=Math.max(40,Math.min(88,Math.max(H_*.51,e_?e_.q.hi[2]*e_.grp.scale.y*.62:0)));FX3.ball((e_?e_.grp.position.x+145:x)+R_*.24,f.y,H_*.47,R_+Math.sin(T*9)*1.5,FX3.PAL.ice,{md:0,al:.9})}};
  // helpers stand behind the hero
  g.s.spOn.slice(0,g.spSlots()).forEach((n,i)=>{const a=T*1.5+i*2.1;spr('t'+n,'i',0,HX()-20-i*9+Math.cos(a)*7,GY-46-(i%2)*13+Math.sin(a*1.3)*5,{sc:.62})});
  g.s.genOn.slice(0,g.genSlots()).forEach((n,i)=>{const cd=Math.max(0,g.genT[i]);if(cd>0&&cd<.01)return;bossSheet(n);const x=12+i*20,y=GY-22-(i%2)*7;sh(x,y-GY,6);S3.ally('g'+i,n,x,y-GY,0,.3,T,-1)});
@@ -136,9 +136,9 @@ let shown=0,ouch=0,ouchT=0,nq=0,bd_=0,bdT=0,hitfx_=v=>on.hitfx(v),pot=0,potT=0,c
 const big=(h,v,p,img)=>pop(h,`<span class="r1">Power ${fmt(v.a)} → ${fmt(v.b)} (x${(v.b/v.a).toFixed(1).replace('.','.')})</span><br>${p}`,img,0,'Awesome!');
 // words never pile up: news has two fixed lines in the middle (loud and quiet), one line over the demon's head, and every damage number looks for a free spot
 const LANE=[{q:[]},{q:[]}];const say=(s,c,z,d)=>{const L=LANE[z>=15?0:1];if(L.n&&L.n.s===s){L.n.t=Math.min(L.n.t,.2);return}if(L.q.length>1)L.q.shift();L.q.push({s,c,z:z>=15?Math.min(z,18):12,d:Math.min(d,1.5),t:0})};
-const lanes=dt=>{LANE.forEach((L,i)=>{if(L.n){L.n.t+=dt;if(L.n.t>=L.n.d||L.q.length&&L.n.t>.45)L.n=null}if(!L.n&&L.q.length)L.n=L.q.shift();const q=L.n;if(!q||intro)return;const u=q.t/q.d;text(q.s,V/2,GY-(i?86:101),q.z*(q.t<.12?1.35-q.t*2.9:u>.85?1-(u-.85)*3:1),q.c)})};
+const lanes=dt=>{LANE.forEach((L,i)=>{if(L.n){L.n.t+=dt;if(L.n.t>=L.n.d||L.q.length&&L.n.t>.45)L.n=null}if(!L.n&&L.q.length)L.n=L.q.shift();const q=L.n;if(!q||intro)return;const u=q.t/q.d;text(q.s,V/2,Math.max(GY-(i?86:101),(vh<230?i?64:50:0)-oy),q.z*(q.t<.12?1.35-q.t*2.9:u>.85?1-(u-.85)*3:1),q.c)})};
 const NSPOT=[[0,0],[.5,-.6],[-.5,-.6],[1,0],[-1,0],[0,-1.1],[0,1.1],[1,-1.1],[-1,-1.1],[1,1.1],[-1,1.1],[1.6,-.5],[-1.6,-.5]];
-const num=(s,x,y,c,z=13,d=.75)=>{s=String(s);if(x===V/2)return say(s,c,z,d);const D=/^[\d.]/.test(s);if(D){const W=s.length*z*.31+3,y0=Math.max(y,GY-58),live=nums.filter(q=>q.t<q.d*.86);let b=null,bo=1e9,hit=null;for(const[dx,dy]of NSPOT){const X1=Math.max(W,Math.min(V-W,x+dx*W*2)),Y1=Math.max(GY-64,y0+dy*(z+1));let o=0;const H=[];for(const q of live){const w=W+q.s.length*q.z*.31+1,h=(z+q.z)*.5,u=q.t/q.d,now=q.y-18*(1-(1-u)**2),ox=1-Math.abs(q.x-X1)/w,oy=Math.max(1-Math.abs(q.y-Y1)/h,1-Math.abs(now-Y1)/h);if(ox>0&&oy>0){o+=ox*oy*(!q.D?6:q.z>=z?3:1);H.push(q)}}if(o<bo){bo=o;b=[X1,Y1];hit=H}if(!o)break}if(bo>.05){if(z<12||hit.some(q=>!q.D||q.z>=z))return;for(const q of hit)q.t=q.d}x=b[0];y=b[1]}else if(Math.abs(x-HX())<32){const G=s[0]==='-'?'-':s[0]==='+'?'+':'n';{const X=HX()+(G==='-'?-16:G==='+'?4:2),Y=GY-(G==='n'?58:G==='+'?46:34);nums=nums.filter(q=>q.G!==G&&!(q.D&&Math.abs(q.x-X)<(s.length*12+q.s.length*q.z)*.31+2&&Math.abs(q.y-Y)<13))}nums.push({s,x:HX()+(G==='-'?-16:G==='+'?4:2),y:GY-(G==='n'?58:G==='+'?46:34),c,z:Math.min(z,12),d,t:0,G});return}nums.push({s,x,y,c,z,d,t:0,D});if(nums.length>22)nums.shift()};
+const num=(s,x,y,c,z=13,d=.75)=>{s=String(s);if(x===V/2)return say(s,c,z,d);const D=/^[\d.]/.test(s);if(D){const W=s.length*z*.31+3,y0=Math.max(y,GY-58),live=nums.filter(q=>q.t<q.d*.86);let b=null,bo=1e9,hit=null;for(const[dx,dy]of NSPOT){const X1=Math.max(W,Math.min(V-W,x+dx*W*2)),Y1=Math.max(vh<230?Math.max(GY-64,54-oy):GY-64,y0+dy*(z+1));let o=0;const H=[];for(const q of live){const w=W+q.s.length*q.z*.31+1,h=(z+q.z)*.5,u=q.t/q.d,now=q.y-18*(1-(1-u)**2),ox=1-Math.abs(q.x-X1)/w,oy=Math.max(1-Math.abs(q.y-Y1)/h,1-Math.abs(now-Y1)/h);if(ox>0&&oy>0){o+=ox*oy*(!q.D?6:q.z>=z?3:1);H.push(q)}}if(o<bo){bo=o;b=[X1,Y1];hit=H}if(!o)break}if(bo>.05){if(z<12||hit.some(q=>!q.D||q.z>=z))return;for(const q of hit)q.t=q.d}x=b[0];y=b[1]}else if(Math.abs(x-HX())<32){const G=s[0]==='-'?'-':s[0]==='+'?'+':'n';{const X=HX()+(G==='-'?-16:G==='+'?4:2),Y=GY-(G==='n'?58:G==='+'?46:34);nums=nums.filter(q=>q.G!==G&&!(q.D&&Math.abs(q.x-X)<(s.length*12+q.s.length*q.z)*.31+2&&Math.abs(q.y-Y)<13))}nums.push({s,x:HX()+(G==='-'?-16:G==='+'?4:2),y:GY-(G==='n'?58:G==='+'?46:34),c,z:Math.min(z,12),d,t:0,G});return}nums.push({s,x,y,c,z,d,t:0,D});if(nums.length>22)nums.shift()};
 // quietT: until then notices wait their turn (a big title is on screen)
 let quietT=0,cur_=null;const quiet_=s=>{quietT=T+s;if(popT>0&&cur_){wait.unshift(cur_);popT=0;$('pop').hidden=true}};
 const wait=[],pop=(...a)=>{if(popT>0||T<quietT){if(wait.length<6)wait.push(a)}else show(...a)},next=()=>{popT=0;$('pop').hidden=true;if(wait.length&&T>=quietT)show(...wait.shift())};

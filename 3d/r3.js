@@ -2,7 +2,7 @@
 const R3=(()=>{
 const T3=THREE,F=461,PITCH=.295,cp=Math.cos(PITCH),sp=Math.sin(PITCH),HC=61.5*cp+F*sp,ZC=F*cp-61.5*sp,V=290;
 T3.ColorManagement.enabled=true;
-let post,key,back,over,gl,scene,cam,meta=null,sun,hemi,pl,W=0,H=0,vh=247,lite=false,now=0,ready=false;const packs={},geos={},insts=new Map(),pools={},LOADS=[];
+let room=200,post,key,back,over,gl,scene,cam,meta=null,sun,hemi,pl,W=0,H=0,vh=247,lite=false,now=0,ready=false;const packs={},geos={},insts=new Map(),pools={},LOADS=[];
 const lin=h=>new T3.Color(h);
 // a place on the old flat screen (x, lane) -> the spot on the ground seen there
 const g2w=(x,y,o=new T3.Vector3())=>{const sx=x-145,sy=-61.5-y,Y=sy*cp-F*sp,Z=-sy*sp-F*cp,t=-HC/Y;return o.set(sx*t,0,ZC+Z*t)};
@@ -51,6 +51,6 @@ const init=async cv=>{gl=new T3.WebGLRenderer({canvas:cv,antialias:false,powerPr
  hemi=new T3.HemisphereLight('#6a78c0','#3a2020',.4);scene.add(hemi);key=new T3.DirectionalLight('#aab4ff',1);key.position.set(-90,150,210);scene.add(key);sun=new T3.DirectionalLight('#ff8a4a',3);sun.position.set(-150,230,-170);sun.target.position.set(0,0,0);scene.add(sun,sun.target);sun.castShadow=true;const sc=sun.shadow;sc.mapSize.set(1280,1280);sc.camera.left=-215;sc.camera.right=215;sc.camera.top=170;sc.camera.bottom=-150;sc.camera.near=40;sc.camera.far=640;sc.bias=-.0006;sc.normalBias=.9;sc.radius=3;
  pl=new T3.PointLight('#ffb060',0,190,1.4);scene.add(pl);
  post=VFX.post();back=VFX.layer(true);back.mesh.renderOrder=5;scene.add(back.mesh);over=new T3.Scene();const r=await got('models.json');meta=await r.json();CB=new Int16Array(await(await got('m/clips.bin')).arrayBuffer());await Promise.all([load('props'),load('land'),load('arms')]);return true};
-const size=(w,h,d,lo=62)=>{const B=61.5+lo;W=w;H=h;gl.setPixelRatio(d);gl.setSize(w,h,false);post.size(gl,Math.round(w*d),Math.round(h*d),d<1.3?4:5,d<1.3?2:4);vh=h/w*V;const n=20,s=n/F;cam.projectionMatrix.makePerspective(-145*s,145*s,(vh-B)*s,-B*s,n,1900);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()};
+const size=(w,h,d,lo=62)=>{const B=61.5+lo;W=w;H=h;gl.setPixelRatio(d);gl.setSize(w,h,false);post.size(gl,Math.round(w*d),Math.round(h*d),d<1.3?4:5,d<1.3?2:4);vh=h/w*V;room=vh-lo;const n=20,s=n/F;cam.projectionMatrix.makePerspective(-145*s,145*s,(vh-B)*s,-B*s,n,1900);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()};
 const sweep=()=>{for(const[k,e]of insts)if(e.seen!==now)drop(k)};
-return{clip,samp,apply,T3,load,has,make,stat,take,drop,init,size,sweep,g2w,mat,geos,insts,LOADS,get scene(){return scene},get cam(){return cam},get gl(){return gl},get meta(){return meta},get pl(){return pl},get sun(){return sun},get hemi(){return hemi},get key(){return key},get post(){return post},get back(){return back},get over(){return over},draw(){gl.info.reset();post.draw(gl,scene,cam,over)},shared,get vh(){return vh},tick(){now++},F,HC,ZC,V,cp,sp,lin}})();
+return{clip,samp,apply,T3,load,has,make,stat,take,drop,init,size,sweep,g2w,mat,geos,insts,LOADS,get scene(){return scene},get cam(){return cam},get gl(){return gl},get meta(){return meta},get pl(){return pl},get sun(){return sun},get hemi(){return hemi},get key(){return key},get post(){return post},get back(){return back},get over(){return over},draw(){gl.info.reset();post.draw(gl,scene,cam,over)},shared,get vh(){return vh},get room(){return room},tick(){now++},F,HC,ZC,V,cp,sp,lin}})();
