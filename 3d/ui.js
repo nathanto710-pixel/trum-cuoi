@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102061112',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102061407',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -696,6 +696,10 @@ on.gen=v=>{bossSheet(v.k);const R=ROLE[v.r],p=EP(GEN[v.k][0]),far=['all','one','
  act(1.1,(u,t)=>{const x=Math.min(HX()+8,-50+t*330),h=t>.22&&t<.5?Math.sin((t-.22)/.28*3.14)*16:0;S3.beast('gen'+v.k,v.k,x,-16,h,sc*(u>.85?(1-u)/.15:1),T*(t<.3?13:3));F3.mark(x,-16,34,6,P3[p],{al:.7})});
  if(far){const A=v.r==='one'?v.at.slice(0,1):v.at.slice(0,lite?4:8);A.forEach((e,i)=>v.r==='stun'?(act(.4,u=>{F3.bolt([e.x+10,e.y-8,120],[e.x,e.y,0],2.4*(1-u)+.4,P3.bolt,{sd:i,j:.1,fork:2})},.42+i*.03),hit3(e,'bolt',1,.42+i*.03)):blast3(e.x,e.y,v.r==='one'?52:26,p,{dl:.42+i*.03,sh:v.r==='one'?.5:.1,n:6,d:.7,ring:0,pw:v.r==='one'?1.1:.4,cd:1.2,toss:120}))}
  else{act(1,u=>{const a=fade(u,.1,.5);F3.tube(HX(),0,0,24,18,74,P3[hp_],{md:2,al:a*.55});F3.mark(HX(),0,46,1,P3[hp_],{u:Math.min(1.1,u*4),al:a})},.42)}};
+
+// the pictures of the skills you carry and of the next boss are made ready while nothing is happening
+const needOf={},needs=k=>needOf[k]||=[...(FX[k]?.toString()||'').matchAll(/'([a-z]+)'/g)].map(m=>m[1]).concat(k==='fire'||k==='triple'?['jet','flame']:k==='meteor'?['flame']:[]);
+setInterval(()=>{if(!g||document.hidden||!F3.ok)return;const L=['slash','claw','burst','boom','puff','cross','nova'];for(const i of g.s.slots)if(SKILLS[i])L.push(...needs(SKILLS[i].k));const b=g.boss()?.k||BOSSES[bossAt(g.s.st)]&&bossAt(g.s.st);if(PHAN[b])L.push(PHAN[b][0]);if(g.s.rage>60&&g.opened('rage'))L.push('ghost','howl','pillar');F3.want(L)},1500);
 
 for(const e of['pointerdown','pointerup','click','keydown'])addEventListener(e,()=>{if(!ac||ac.state!=='running')wake()},{capture:true,passive:true});SND.off=()=>!g.s.snd;R3.ver=VER;S3.init($('gl')).then(()=>{const re=()=>{for(const k in html)delete html[k];skills();draw_(true);S3.fill()};size();re();R3.LOADS.push(re)});
 window.trum={get g(){return g},calm_(){fx=[];ps=[];parts=[];nums=[];decals=[];dim=flashT=shake=0;intro=null},play,open_,ACT,skills,lead};
