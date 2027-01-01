@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102073341',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102073745',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -568,7 +568,7 @@ const out_=u=>1-(1-u)**3,in_=u=>u*u*u,hump=u=>Math.sin(Math.min(1,Math.max(0,u))
 // monsters react: thrown up, and coloured for a moment
 const near_=(x,y,r)=>g.live().filter(f=>!f.hide&&Math.hypot(f.x-x,(f.y-y)*1.6)<r);
 const toss=(f,v,sp=0)=>{if(f.boss)v*=.25;if((f.hh||0)<4){f.hv=v*(.8+Math.random()*.4);f.hs=sp||(Math.random()-.5)*5;f.hh=f.hh||.01}};
-const tone=(f,c,d=.8,a=.5)=>{f.tn={c,a:f.boss?a*.4:a,t:T+d,d}};
+const tone=(f,c,d=.8,a=.5)=>{f.tn={c,a:Math.min(.42,f.boss?a*.4:a*.62),t:T+d,d}};
 const airborne=dt=>{for(const f of g.foes)if(f.hh>0){f.hv-=520*dt;f.hh+=f.hv*dt;f.hr=(f.hr||0)+f.hs*dt;if(f.hh<=0){if(f.hv<-90){dust(f.x,GY+f.y,2,.8);f.hh=.01;f.hv*=-.25;f.hs*=.3}else f.hh=f.hr=0}}else if(f.hr)f.hr=0};
 const tint3={fire:'#ff6a1a',lava:'#ff6a1a',ice:'#5ac8ff',bolt:'#b8a8ff',poison:'#7ae02a',dark:'#8a3aff',water:'#4ab8ff',light:'#ffe49a',gold:'#ffd24a',blood:'#ff3a2a',pink:'#ff7acc'};
 const sparks=(x,y,h,n,c,sp=150)=>burst(x,GY+y-h,lite?n*.5:n,c,{sp,g:240,up:40,d:.5,r:1.3});

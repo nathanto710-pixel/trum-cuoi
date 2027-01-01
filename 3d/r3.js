@@ -15,15 +15,15 @@ const mat=(o={})=>{const m=new T3.MeshStandardMaterial({roughness:.6,metalness:0
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=vC.a;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vM.x;')
    .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=cc*vM.y*uGl+uDc*dE*3.2;diffuseColor.rgb*=1.-dE;')
    .replace('#include <output_fragment>',`{float nv=clamp(dot(normal,normalize(vViewPosition)),0.,1.),fr=smoothstep(.45,.95,1.-nv);vec3 wn=inverseTransformDirection(normal,viewMatrix);float sd=max(0.,-wn.x*.75+wn.y*.45+.1);outgoingLight+=(cc*.8+.12)*fr*(uRim*sd*.75+uSky*max(0.,wn.x*.8)*.3)*uEd;outgoingLight*=mix(1.,.55,smoothstep(.55,.0,nv)*(1.-min(1.,sd*1.6)));if(!(outgoingLight.r+outgoingLight.g+outgoingLight.b<1e3))outgoingLight=cc*.08;float oL=dot(outgoingLight,vec3(.3,.59,.11));outgoingLight/=1.+max(0.,oL-.5)*.75;}
-    outgoingLight=mix(outgoingLight,uFc*mix(1.,dot(outgoingLight,vec3(.4,.5,.3))*1.9+.1,uTn),uFl);\n#include <output_fragment>`)};
+    outgoingLight=mix(outgoingLight,uFc*mix(1.,dot(outgoingLight,vec3(.4,.5,.3))*1.45+.03,uTn),uFl);\n#include <output_fragment>`)};
  m.customProgramCacheKey=()=>'clay';return m};
 // files the page already started to fetch are picked up here; if that failed, ask again
 const got=async f=>{const p=window.PF?.[f];if(p){delete PF[f];try{const r=await p;if(r.ok)return r}catch(e){}}return fetch(f+(R3.ver||''))};
-const load=async k=>{if(packs[k])return packs[k];return packs[k]=(async()=>{const b=await(await got('m/'+k+'.bin')).arrayBuffer();for(const[n,q]of Object.entries(meta[k])){const g=new T3.BufferGeometry(),A=(a,s,nr)=>new T3.BufferAttribute(a,s,nr);
+const load=async k=>{if(packs[k])return packs[k];return packs[k]=(async()=>{const rs=await got('m/'+k+'.bin');if(!rs.ok)throw Error(k);const b=await rs.arrayBuffer();for(const[n,q]of Object.entries(meta[k])){const g=new T3.BufferGeometry(),A=(a,s,nr)=>new T3.BufferAttribute(a,s,nr);
   const P=new Int16Array(b,q.p,q.n*4),p=new Float32Array(q.n*3);for(let i=0;i<q.n;i++)for(let j=0;j<3;j++)p[i*3+j]=P[i*4+j]*q.s;const N=new Int8Array(b,q.N,q.n*4),nn=new Int8Array(q.n*4);nn.set(N);
   g.setAttribute('position',A(p,3));const nf=new Float32Array(q.n*3);for(let i=0;i<q.n;i++)for(let j=0;j<3;j++)nf[i*3+j]=N[i*4+j]/127;g.setAttribute('normal',A(nf,3));
   g.setAttribute('aC',A(new Uint8Array(b,q.c,q.n*4),4,true));g.setAttribute('aM',A(new Uint8Array(b,q.m,q.n*4),4,true));g.setAttribute('skinIndex',A(new Uint8Array(b,q.i,q.n*4),4));g.setAttribute('skinWeight',A(new Uint8Array(b,q.w,q.n*4),4,true));g.setIndex(A(new Uint16Array(b,q.f,q.k),1));
-  g.boundingSphere=new T3.Sphere(new T3.Vector3(0,40,0),200);let sg=null;if(q.sk){sg=new T3.BufferGeometry();for(const a of['position','normal','skinIndex','skinWeight'])sg.setAttribute(a,g.attributes[a]);sg.setIndex(A(new Uint16Array(b,q.sf,q.sk),1));sg.boundingSphere=g.boundingSphere}geos[n]={g,q,sg}}ready=true;for(const f of LOADS)f(k)})()};
+  g.boundingSphere=new T3.Sphere(new T3.Vector3(0,40,0),200);let sg=null;if(q.sk){sg=new T3.BufferGeometry();for(const a of['position','normal','skinIndex','skinWeight'])sg.setAttribute(a,g.attributes[a]);sg.setIndex(A(new Uint16Array(b,q.sf,q.sk),1));sg.boundingSphere=g.boundingSphere}geos[n]={g,q,sg}}ready=true;for(const f of LOADS)f(k)})().catch(e=>{setTimeout(()=>{delete packs[k]},3000);if(['props','land','arms'].includes(k))throw e})};
 const packOf=n=>/^[hk]\d+$/.test(n)?n:n==='_'?null:Object.keys(meta||{}).find(k=>k!=='_'&&meta[k][n]);
 const has=n=>{if(geos[n])return true;const p=meta&&packOf(n);if(p)load(p);return false};
 const SHM=new T3.MeshBasicMaterial({colorWrite:false,depthWrite:false});
