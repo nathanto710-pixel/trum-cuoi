@@ -79,3 +79,4 @@ nav button{position:relative;height:50px;background:var(--panel);font-size:20px;
 @media(max-height:640px){#sk button{height:46px}nav button{height:44px}#quest{min-height:36px}#subs button{height:44px}}
 @media(max-width:374px){nav button{font-size:18px}#subs button{font-size:16px}}
 .buy.xs{min-width:58px;padding:0 5px}.full{background:#4d3a1c;border-color:#c98a30}.nd{min-height:50px}.nd.cap{min-height:58px;border-color:var(--red)}.nd.cap.full{background:#7a1f38}.row.off{background:#1f122c}.cut{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:19px}#ask p{max-width:17em}#ask{overflow-y:auto}
+#subs.six button{padding-left:1px;padding-right:1px;font-size:15px;letter-spacing:-.4px}

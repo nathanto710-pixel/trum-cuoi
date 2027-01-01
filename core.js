@@ -1,13 +1,14 @@
 // Trum Cuoi: the rules. No drawing and no page access here, so sim.js can play it by itself.
 const fresh=()=>({v:2,t:0,gold:0,exp:0,lv:1,form:0,st:1,best:0,top:0,auto:true,push:true,retry:true,snd:true,mus:true,up:{atk:0,hp:0,reg:0,spd:0,crit:0,cdmg:0,gold:0},
  soulc:0,stone:0,book:0,gem:0,core:0,key:5,keyT:0,
- inv:{},glv:{w:0,a:0,h:0,b:0,r:0,n:0},chest:0,log:[],sk:[],slots:[0,1,2,3],soul:{},cores:{},kills:{},team:[],cos:[],look:-1,dun:{gold:0,stone:0,book:0,soul:0,rune:0,egg:0,dice:0},reb:0,pt:{},tree:{},sp:{},spOn:[],egg:0,dice:0,opt:{},qv:QV,rune:{},sock:{},dust:0,relic:[],tower:0,raid:{d:'',n:0,best:0},seen:{},fast:false,
+ inv:{},glv:{w:0,a:0,h:0,b:0,r:0,n:0},chest:0,log:[],sk:[],slots:[0,1,2,3],soul:{},cores:{},kills:{},team:[],cos:[],look:-1,dun:{gold:0,stone:0,book:0,soul:0,rune:0,egg:0,dice:0},reb:0,pt:{},tree:{},sp:{},spOn:[],egg:0,dice:0,opt:{},qv:QV,gen:{},genOn:[],seal:{},grid:[0,0,0,0,0,0,0,0,0],mzT:{d:'',n:0},mzBest:0,rune:{},sock:{},dust:0,relic:[],tower:0,raid:{d:'',n:0,best:0},seen:{},fast:false,
  q:0,day:{d:'',c:{},got:{}},login:{d:'',n:0},ach:{},rage:0,play:0,won:false,n:{kill:0,sk:0,rage:0,guard:0,gear:0,die:0,boss:0,brk:0,pull:0,dun:0,enh:0,merge:0,sup:0,weak:0,elite:0,thief:0,sig:0}});
 // old saves load too: version 1 kept one best item per slot and had ten stages
 function loadSave(o){const f=fresh();if(!o||typeof o!=='object'||!(o.v===1||o.v===2))return f;const keep=f.v;
  for(const k in f){const a=f[k],b=o[k];if(b===undefined||b===null||k==='log'&&o.v===1)continue;if(a&&typeof a==='object'&&!Array.isArray(a))f[k]={...a,...b};else f[k]=b}f.v=keep;
  if(o.v===1){f.top=f.best;f.form=f.lv>=25?2:f.lv>=10?1:0;f.q=0;for(const k of['w','a','r']){const g=o.gear?.[k];if(g)f.inv[k+g.r]=1}}
  {const v=o.qv||1;if(v<QV){let n=f.q,i=0;for(;i<QUESTS.length&&(n>0||(QUESTS[i].nu||1)>v);i++)if((QUESTS[i].nu||1)<=v)n--;f.q=i;f.qv=QV}}
+ if(!o.gen&&f.top>=OPEN.gen)for(const k in GEN)if(bossStage(k)<=f.top)f.gen[k]=10;
  f.lv=Math.max(1,f.lv|0);f.best=Math.max(0,f.best|0);f.top=Math.max(f.top|0,f.best);f.st=Math.min(f.best+1,Math.max(1,f.st|0));f.slots=f.slots.slice(0,4);return f}
 const regionOf=n=>Math.floor((n-1)/10)%REGIONS.length,tourOf=n=>Math.floor((n-1)/RST),stepOf=n=>(n-1)%10+1;
 const stageName=n=>`${regionOf(n)+1}-${stepOf(n)}`+(tourOf(n)?' '+'★'.repeat(Math.min(5,tourOf(n))):'');
@@ -20,17 +21,17 @@ const parse=t=>t.split(' ').flatMap(p=>{const[,k,n]=p.match(/^([a-z]+)(\d*)$/);r
 const mix=(n,i)=>{const R=REGIONS[regionOf(n)].m,k=stepOf(n),pool=R.slice(0,Math.min(R.length,2+Math.ceil(k/3))),size=6+Math.floor(k/2)+i*2;const a=pool[(k*3+i*2)%pool.length],b=pool[(k+i+1)%pool.length],c=pool[(k*2+i*3+2)%pool.length];return[...Array(Math.ceil(size*.5)).fill(a),...Array(Math.ceil(size*.3)).fill(b),...Array(Math.floor(size*.2)).fill(c)]};
 const wavesOf=n=>{const w=n<=10?FARM[n-1].map(parse):[0,1,2].map(i=>mix(n,i));return[w[0],w[1],w[0],w[2],w[1],w[2]]},ELITE=[3,5];
 class Game{
- constructor(save,rnd=Math.random){this.s=loadSave(save);this.rnd=rnd;this.ev=[];this.cd=[0,0,0,0];this.form=0;this.scroll=0;this.petT=[0,0,0];this.stale();this.enter(this.s.st)}
+ constructor(save,rnd=Math.random){this.s=loadSave(save);this.rnd=rnd;this.ev=[];this.cd=[0,0,0,0];this.form=0;this.scroll=0;this.petT=[0,0,0];this.genT=[4,6,8];this.bufT=0;this.mb=MZ0;this.stale();this.enter(this.s.st)}
  emit(k,o){if(this.ev.length<500)this.ev.push({ev:k,...o})}
  stale(){this.c=null}
  // ---- every bonus in one place, worked out again only when something changes
  get b(){if(this.c)return this.c;const s=this.s,a={atk:0,hp:0,gold:0,exp:0,cdmg:0,boss:0,skill:0,rage:0,guard:0,away:0};
   const p={atk:1,hp:1,gold:1,exp:1,cdmg:1,boss:1,skill:1,away:1};for(const q of PTS)p[q.b]*=1+q.v*(s.pt[q.k]||0)/100;const T=k=>this.node(k);p.atk*=(1+T('f1')/100)*(T('f7')?1.5:1);p.hp*=(1+T('l1')/100)*(T('f7')?.75:1);p.cdmg*=1+T('f2')/100;p.skill*=1+T('f4')/100;p.gold*=1+T('g1')/100;p.exp*=1+T('g2')/100;p.away*=1+T('g4')/100;p.hp*=1+.1*this.sp('hp');
   {const o={};for(const k in s.opt)for(const l of s.opt[k])if(l)o[l[0]]=(o[l[0]]||0)+OPTS.find(x=>x.k===l[0]).v[l[1]];for(const k in o)p[k]*=1+o[k]/100;this.optSum=o}
-  for(const q of SOULS)a[q.k]+=q.v*(s.soul[q.k]||0);for(const i of s.cos)a[COSTUMES[i].b]+=COSTUMES[i].v;
+  {const S=this.seals();for(const k in S)p[k]*=1+S[k]/100;const F=this.squad();p.atk*=1+F.atk/100;p.hp*=1+F.hp/100}for(const q of SOULS)a[q.k]+=q.v*(s.soul[q.k]||0);for(const i of s.cos)a[COSTUMES[i].b]+=COSTUMES[i].v;
   const R=this.runes();for(const q of R.list)a[q.e.b]+=runeVal(q.l);for(const q of R.links)if(q.s==='all'){a.atk+=q.x;a.hp+=q.x}else a[q.s]+=q.x;
   let own=0;for(const G of GEAR){const r=this.bestOf(G.k);if(r>=0)a[G.b]+=this.gearVal(G,r);for(let q=0;q<7;q++)if(s.inv[G.k+q]!==undefined)own+=RVAL[q]*.06}
-  for(const k in s.kills)own+=stars(s.kills[k])*4;s.sk.forEach(l=>own+=(l||0)*2);own+=s.form*5;for(const i in s.sp)own+=3*spStar(s.sp[i]);a.atk+=own;a.hp+=own;
+  for(const k in s.kills)own+=stars(s.kills[k])*4;s.sk.forEach(l=>own+=(l||0)*2);own+=s.form*5;for(const i in s.sp)own+=3*spStar(s.sp[i]);for(const k in s.gen)own+=5*genStar(s.gen[k]);a.atk+=own;a.hp+=own;
   const c={};for(const k in a)c[k]=1+a[k]/100;for(const k of['atk','hp','gold','exp'])c[k]*=1+(CORES.find(q=>q.k===k).v*(s.cores[k]||0))/100;
   const base=(1+.05*(s.lv-1))*EVO_MUL[s.form]*1.4**Math.min(s.reb,60);const set=1+R.set/100;c.atk*=base*set;c.hp*=base*set;for(const k in p)c[k]*=p[k];c.el=R.main;c.reg=c.hp*(1+T('l2')/100);c.guard=Math.min(.6,a.guard/100);c.own=own;return this.c=c}
  // gems now in the gear, the pairs they make and the bonus for many of one kind
@@ -56,20 +57,50 @@ class Game{
  rollCost(g){const l=this.s.opt[g]||[];return 2**l.filter(x=>x&&x[2]).length}
  rollOpt(g){const n=this.lines(g),s=this.s,c=this.rollCost(g),l=s.opt[g]||[];if(!n||s.dice<c||l.filter(x=>x&&x[2]).length>=n)return false;s.dice-=c;s.opt[g]=Array.from({length:n},(_,i)=>l[i]&&l[i][2]?l[i]:[OPTS[Math.floor(this.rnd()*OPTS.length)%OPTS.length].k,this.roll(OPT_P),0]);this.keepHp();return true}
  lockOpt(g,i){const l=this.s.opt[g]?.[i];if(!l)return false;l[2]=l[2]?0:1;return true}
+ // ---- generals
+ genSlots(){const t=this.s.top;return t<OPEN.gen?0:t>=70?3:t>=42?2:1}
+ // two or three of one element hit harder, three different jobs last longer
+ squad(){const L=this.s.genOn.slice(0,this.genSlots()).map(k=>GEN[k]),n={};for(const g of L)n[g[0]]=(n[g[0]]||0)+1;const m=Math.max(0,...Object.values(n));return{atk:m>2?35:m>1?15:0,hp:new Set(L.map(g=>g[1])).size>2?25:0}}
+ addGen(k,n){const s=this.s;if(!GEN[k]||s.top<OPEN.gen)return;const a=genStar(s.gen[k]);s.gen[k]=(s.gen[k]||0)+n;const z=genStar(s.gen[k]);if(z>a){if(!a&&s.genOn.length<this.genSlots())s.genOn.push(k);this.keepHp();this.emit('genup',{k,z,nu:!a})}}
+ setGen(k){const s=this.s,i=s.genOn.indexOf(k);if(i>=0)s.genOn.splice(i,1);else{if(!genStar(s.gen[k])||!this.genSlots())return false;s.genOn.push(k);while(s.genOn.length>this.genSlots())s.genOn.shift()}this.keepHp();return true}
+ // a boss met before, for shards handed out at random
+ anyGen(){const L=Object.keys(GEN).filter(k=>bossStage(k)<=this.s.top);return L[Math.floor(this.rnd()*L.length)%L.length]}
+ castGen(k,i){const[e,r]=GEN[k],z=genStar(this.s.gen[k]),R=ROLE[r],T=this.live().filter(f=>f.x<EDGE&&!f.hide).sort((a,b)=>a.x-b.x);if(!T.length)return;this.genT[i]=R.cd*(1-.03*z);const f=this.foeEl(),x=this.atk()*GENP(z)*(f&&elem(e).beat===f?1.5:1),mh=this.maxhp();this.emit('gen',{k,r,i,at:T.slice(0,8).map(f=>({x:f.x,y:f.y}))});
+  if(r==='all')for(const f of T)this.hit(f,x*3,false,true);else if(r==='one')this.hit(T.find(f=>f.boss||f.el)||T[0],x*8,false,true);else if(r==='heal')this.hp=Math.min(mh,this.hp+mh*(.06+.02*z)*(this.mode==='maze'?.25:1));else if(r==='stun')for(const f of T)f.stun=Math.max(f.stun,(1.2+.25*z)*(f.boss?.3:1));else if(r==='ward')this.ward=Math.max(this.ward,1+.3*z);else if(r==='rage')this.addRage(6+3*z);else if(r==='buff'){this.bufT=6;this.bufV=.15+.05*z}else if(r==='gold'){const g=this.scale(this.lvl).gold*CROWD.rw*2*(4+3*z)*this.b.gold;this.s.gold+=g;this.emit('caught2',{g})}}
+ // ---- the seal board
+ cells(){return CELL_AT.filter(x=>this.s.top>=x).length}
+ cellX(i,G=this.s.grid){const a=G[i];if(!a)return 0;let x=1;for(const j of NEAR[i])if(G[j]&&G[j].slice(0,-1)!==a.slice(0,-1))x+=.15;for(const L of ROWS)if(L.includes(i)&&L.every(j=>G[j]&&G[j].slice(0,-1)===a.slice(0,-1)))x*=2;return x}
+ seals(G=this.s.grid){const o={};G.forEach((a,i)=>{if(a){const k=a.slice(0,-1);o[k]=(o[k]||0)+sealVal(k,+a.slice(-1))*this.cellX(i,G)}});return o}
+ addSeal(k,l=1,n=1){const id=k+l;this.s.seal[id]=(this.s.seal[id]||0)+n}
+ setSeal(i,id){const s=this.s;if(i>=this.cells()||id&&!(s.seal[id]>0))return false;if(s.grid[i])this.addSeal(s.grid[i].slice(0,-1),+s.grid[i].slice(-1));if(id)s.seal[id]--;s.grid[i]=id||0;this.keepHp();return true}
+ mergeSeals(){const s=this.s;let n=0;for(let l=1;l<SEALMAX;l++)for(const q of SEALS){const id=q.k+l;let g=s.grid.indexOf(id);while(g>=0&&(s.seal[id]||0)>=2){s.seal[id]-=2;s.grid[g]=q.k+(l+1);n++;g=s.grid.indexOf(id)}while((s.seal[id]||0)>=3){s.seal[id]-=3;this.addSeal(q.k,l+1);n++}}if(n)this.keepHp();return n}
+ canSeal(){const s=this.s;return Object.entries(s.seal).some(([id,n])=>+id.slice(-1)<SEALMAX&&(n>=3||n===2&&s.grid.includes(id)))}
+ // tries many swaps and keeps the strongest board
+ fillSeals(){const s=this.s,N=this.cells(),W={atk:1,hp:.8,boss:.8,skill:.5,cdmg:.6,gold:.35},val=G=>{const o=this.seals(G);let x=0;for(const k in o)x+=Math.log(1+o[k]/100)*W[k];return x};for(let i=0;i<9;i++)if(s.grid[i])this.setSeal(i,0);const P=Object.entries(s.seal).flatMap(([id,n])=>Array(Math.min(9,n)).fill(id)).sort((a,b)=>sealVal(b.slice(0,-1),+b.slice(-1))-sealVal(a.slice(0,-1),+a.slice(-1))).slice(0,24);if(!P.length)return false;let G=[...P];while(G.length<Math.max(9,P.length))G.push(0);const cut=A=>[...A.slice(0,N),...Array(9-N).fill(0)];let best=val(cut(G));for(let t=0;t<900;t++){const a=Math.floor(this.rnd()*N),b=Math.floor(this.rnd()*G.length);if(a===b||G[a]===G[b])continue;[G[a],G[b]]=[G[b],G[a]];const v=val(cut(G));if(v>=best)best=v;else[G[a],G[b]]=[G[b],G[a]]}cut(G).forEach((id,i)=>{if(id)this.setSeal(i,id)});return true}
+ // ---- the maze
+ openMaze(){return this.s.top>=OPEN.maze}
+ mazeLeft(d){return this.s.mzT.d===d?Math.max(0,2-this.s.mzT.n):2}
+ maze(d){const s=this.s;if(!this.openMaze()||this.mazeLeft(d)<1||this.mode!=='stage')return false;if(s.mzT.d!==d)s.mzT={d,n:0};s.mzT.n++;this.mb={...MZ0};this.mz={r:0,got:{},bl:[],door:'mob',pick:null};this.hp=this.maxhp();this.mode='maze';this.mazeRoom();return true}
+ mazeRoom(){const z=this.mz,h=Math.max(.01,Math.min(1,this.hp/this.maxhp())),r=++z.r,ri=(r*3+this.s.top)%(tourOf(this.s.top)?REGIONS.length:regionOf(this.s.top)+1),R=REGIONS[ri].m,n=5+Math.min(7,Math.floor(r/2));z.boss=r%5===0;z.reg=ri;this.mode='maze';this.lvl=Math.max(10,Math.round(this.s.top*.6))+Math.round(r*1.5);const w=i=>Array.from({length:n},(_,j)=>R[(i+j*(j%3?1:2)+r)%R.length]);this.begin(z.boss?[[this.anyGen()]]:z.door==='rest'?[w(0).slice(0,4)]:[w(0),w(1)]);this.hp=this.maxhp()*h;this.ward=this.mb.ward;this.emit('room',{r,boss:z.boss,door:z.door})}
+ mazeWin(){const z=this.mz,s=this.s,m=(z.door==='elite'?2:z.door==='rest'&&!z.boss?0:1)*this.mb.pay,add=(k,n)=>{n=Math.max(0,Math.round(n));if(n)z.got[k]=(z.got[k]||0)+n;return n};if(m){const k=this.anyGen(),n=add('gen',(2+z.r/4)*(z.boss?3:1)*m);this.addGen(k,n)}
+  if(s.top>=OPEN.seal){const n=add('seal',(z.boss?3:this.rnd()<.45?1:0)*m);for(let i=0;i<n;i++)this.addSeal(SEALS[Math.floor(this.rnd()*6)%6].k)}s.dust+=add('c_dust',(z.boss?4:1)*m);s.egg+=add('c_egg',z.boss?2*m:0);if(z.r>s.mzBest){s.mzBest=z.r;s.gem+=add('c_gem',10)}
+  if(z.door==='rest')this.hp=Math.min(this.maxhp(),this.hp+this.maxhp()*.3);this.day('dun');const L=BLESS.map((_,i)=>i),p=[];while(p.length<3)p.push(L.splice(Math.floor(this.rnd()*L.length),1)[0]);z.pick=p;z.ask='bless';this.state='pick';this.anim='idle';this.foes=[];this.shots=[];this.dots=[];this.emit('roomwin',{r:z.r})}
+ mazePick(i){const z=this.mz;if(this.state!=='pick'||!z)return false;if(z.ask==='bless'){const b=BLESS[z.pick[i]];if(!b)return false;const h=this.hp/this.maxhp();z.bl.push(z.pick[i]);b.f?.(this.mb);this.hp=this.maxhp()*Math.min(1,h+(b.heal||0));if((z.r+1)%5===0){z.door='mob';this.mazeRoom()}else z.ask='door'}else{if(!DOORS[i])return false;z.door=DOORS[i].k;this.mazeRoom()}return true}
+ mazeEnd(){const z=this.mz;if(!z)return false;const r=this.state==='pick'?z.r:z.r-1;this.mz=null;this.mb=MZ0;this.emit('mazeend',{r,got:z.got});this.enter(this.s.st);return true}
  addRune(k,l=1,n=1){const id=k+l;this.s.rune[id]=(this.s.rune[id]||0)+n}
  put(g,id){const s=this.s;if(id&&!(s.rune[id]>0))return false;if(s.sock[g])s.rune[s.sock[g]]=(s.rune[s.sock[g]]||0)+1;if(id){s.rune[id]--;s.sock[g]=id}else delete s.sock[g];this.stale();return true}
  // three alike make one of the next level; a gem in the gear counts as one of the three
  canRune(){const s=this.s;return Object.entries(s.rune).some(([id,n])=>+id.match(/\d+/)[0]<RUNEMAX&&(n>=3||n===2&&Object.values(s.sock).includes(id)))}
  mergeRunes(){const s=this.s;let n=0;for(let l=1;l<RUNEMAX;l++)for(const e of ELEM){const id=e.k+l,up=e.k+(l+1);for(const g in s.sock)if(s.sock[g]===id&&(s.rune[id]||0)>=2){s.rune[id]-=2;s.sock[g]=up;n++}while((s.rune[id]||0)>=3){s.rune[id]-=3;s.rune[up]=(s.rune[up]||0)+1;n++}}if(n){this.stale();this.emit('merge',{n})}return n}
  // blows are stronger against the element they beat, weaker against the one that beats them
- foeEl(){return this.mode==='raid'?null:this.mode==='dun'?'dark':this.mode==='tower'?ELEM[(this.floor-1)%6].k:this.mode==='trial'?null:REGIONS[regionOf(this.lvl)].e}
+ foeEl(){return this.mode==='raid'?null:this.mode==='dun'?'dark':this.mode==='tower'?ELEM[(this.floor-1)%6].k:this.mode==='maze'?ELEM[(this.mz.r+1)%6].k:this.mode==='trial'?null:REGIONS[regionOf(this.lvl)].e}
  counter(){const a=this.b.el,f=this.foeEl();if(!a||!f)return 1;return elem(a).beat===f?COUNTER:elem(f).beat===a?COUNTERED:1}
  rel(i){return this.s.relic[i]||0}
  upRelic(i){const l=this.rel(i);if(l>=RELMAX||this.s.dust<relCost(l))return false;this.s.dust-=relCost(l);while(this.s.relic.length<12)this.s.relic.push(0);this.s.relic[i]=l+1;return true}
  // the tower: one boss a floor, no key needed
  openTower(){return this.s.top>=10}
  towerPay(f){return{gem:10+5*(f%5===0),dust:3+Math.floor(f/4)+(f%5===0?6:0),dice:this.s.top>=16?2+(f%5===0?4:0):0}}
- climb(){if(!this.openTower())return false;const f=this.floor=this.s.tower+1;this.mode='tower';this.lvl=8+Math.round(f*1.5);this.begin([[TOWER[(f-1)%15]]]);this.emit('tower',{f});return true}
+ climb(){if(!this.openTower())return false;const f=this.floor=this.s.tower+1;this.mode='tower';this.lvl=8+Math.round(f*1.5);this.begin([[TOWER[(f-1)%TOWER.length]]]);this.emit('tower',{f});return true}
  // the boss of the day
  openRaid(){return this.s.top>=12}
  raidOf(d){const n=d.split('-').reduce((a,x)=>a*31+ +x,7);return RAID[n%RAID.length]}
@@ -77,20 +108,20 @@ class Game{
  raidPay(t){return t<1?{gem:3,dust:1,rune:0,stone:5}:{gem:6*t,dust:2*t,rune:Math.ceil(t/2),stone:10*t}}
  raid(d){if(!this.openRaid()||this.raidLeft(d)<1)return false;const s=this.s;if(s.raid.d!==d)s.raid={d,n:0,best:0};s.raid.n++;this.mode='raid';this.lvl=s.top;this.total=0;this.begin([[this.raidOf(d)]]);this.emit('raid',{k:this.raidOf(d)});return true}
  raidTier(){const z=this.scale(this.s.top).hp*BAL.bossHp;return RAIDT.filter(x=>this.total>=x*z).length}
- raidEnd(){const t=this.raidTier(),p=this.raidPay(t),s=this.s;s.gem+=p.gem;s.dust+=p.dust;s.stone+=p.stone;for(let i=0;i<p.rune;i++)this.addRune(ELEM[Math.floor(this.rnd()*6)%6].k);s.raid.best=Math.max(s.raid.best,t);this.day('boss');this.emit('raidend',{t,p,d:this.total});this.enter(s.st)}
+ raidEnd(){const t=this.raidTier(),p=this.raidPay(t),s=this.s;s.gem+=p.gem;s.dust+=p.dust;s.stone+=p.stone;for(let i=0;i<p.rune;i++)this.addRune(ELEM[Math.floor(this.rnd()*6)%6].k);s.raid.best=Math.max(s.raid.best,t);if(t)this.addGen(this.waves[0][0],3*t);if(s.top>=OPEN.seal)for(let i=0;i<Math.ceil(t/3);i++)this.addSeal(SEALS[Math.floor(this.rnd()*6)%6].k);this.day('boss');this.emit('raidend',{t,p,d:this.total});this.enter(s.st)}
  gearVal(G,r){return Math.round(RVAL[r]*G.f*(1+.1*this.s.glv[G.k]))}
  bestOf(k){for(let r=6;r>=0;r--)if(this.s.inv[k+r]>0)return r;return -1}
- atk(){return UPS.atk.v(this.s.up.atk)*this.b.atk*(this.form>0?3:1)*(this.cm||1)}
- maxhp(){return UPS.hp.v(this.s.up.hp)*this.b.hp}
- reg(){return UPS.reg.v(this.s.up.reg)*this.b.reg}
- spd(){return UPS.spd.v(this.s.up.spd)*(this.form>0?1.35:1)}
- crit(){return UPS.crit.v(this.s.up.crit)/100}
- cdmg(){return UPS.cdmg.v(this.s.up.cdmg)/100*(this.b.cdmg)}
+ atk(){return UPS.atk.v(this.s.up.atk)*this.b.atk*(this.form>0?3:1)*(this.cm||1)*this.mb.atk*(this.bufT>0?1+this.bufV:1)}
+ maxhp(){return UPS.hp.v(this.s.up.hp)*this.b.hp*this.mb.hp}
+ reg(){return UPS.reg.v(this.s.up.reg)*this.b.reg*(this.mode==='maze'?.12:1)}
+ spd(){return UPS.spd.v(this.s.up.spd)*(this.form>0?1.35:1)*this.mb.spd}
+ crit(){return UPS.crit.v(this.s.up.crit)/100+this.mb.crit}
+ cdmg(){return UPS.cdmg.v(this.s.up.cdmg)/100*this.b.cdmg*this.mb.cdmg}
  need(){const l=this.s.lv;return Math.round(BAL.need0*BAL.needG**(l-1)*(1+.12*(l-1)))}
  cost(k,n=1){const u=UPS[k];let c=0,l=this.s.up[k];for(let i=0;i<n;i++)c+=Math.round(u.c*u.g**(l+i));return c}
  power(){const f=this.form,m=this.cm;this.form=0;this.cm=1;const p=this.atk()*this.spd()*(1+this.crit()*(this.cdmg()-1))*4+this.maxhp()/3+this.reg()*4;this.form=f;this.cm=m;return p}
  scale(n){return{hp:BAL.hp0*grow(BAL.hpG,n),atk:BAL.atk0*grow(BAL.atkG,n),gold:BAL.gold0*BAL.goldG**(n-1),exp:BAL.exp0*BAL.expG**(n-1)}}
- mob(k,n=this.lvl){const z=this.scale(n),m=MOBS[k];const e=Math.max(0,1-(n-1)/6),M=this.mod||{};return{hp:z.hp*m.hp*CROWD.hp*easeAt(n)*(1-.45*e)*(M.hp||1),atk:z.atk*m.atk*CROWD.atk*(M.atk||1),gold:z.gold*m.rw*CROWD.rw*(1+2.6*e)*(M.gold||1),exp:z.exp*m.rw*CROWD.rw}}
+ mob(k,n=this.lvl){const z=this.scale(n),m=MOBS[k];const e=Math.max(0,1-(n-1)/6),M=this.mod||{};return{hp:z.hp*m.hp*CROWD.hp*easeAt(n)*(1-.45*e)*(M.hp||1)*(this.mode==='maze'&&this.mz.door==='elite'?1.9:1),atk:z.atk*m.atk*CROWD.atk*(M.atk||1)*this.mb.foe*(this.mode==='maze'&&this.mz.door==='elite'?1.4:1),gold:z.gold*m.rw*CROWD.rw*(1+2.6*e)*(M.gold||1),exp:z.exp*m.rw*CROWD.rw}}
  day(k,n=1){const c=this.s.day.c;c[k]=(c[k]||0)+n}
  // ---- shops
  buy(k,n=1){const u=UPS[k];let b=0;while(b<n&&(!u.max||this.s.up[k]<u.max)){const c=this.cost(k);if(this.s.gold<c)break;this.s.gold-=c;const h=this.maxhp();this.s.up[k]++;if(k==='hp'&&this.hp>0)this.hp+=this.maxhp()-h;b++}if(b)this.day('up',b);return b}
@@ -153,7 +184,7 @@ class Game{
  spawnBoss(k){const z=this.scale(this.lvl);let d,n,key=k;
   if(k==='chief'){const R=REGIONS[regionOf(this.lvl)].m,m=MOBS[R[(stepOf(this.lvl)*2+1)%Math.min(R.length,2+Math.ceil(stepOf(this.lvl)/3))]];key=R[(stepOf(this.lvl)*2+1)%Math.min(R.length,2+Math.ceil(stepOf(this.lvl)/3))];d={n:'Đầu đàn '+m.n,hp:BAL.chiefHp/BAL.bossHp,atk:.7,cd:3,reach:46,bw:14,mv:stepOf(this.lvl)%2?['slam']:['slam','weak'],adds:0,chief:1}}
   else d=BOSSES[k];n=k==='bong'?.9:1;
-  const hp=z.hp*BAL.bossHp*d.hp*n,f={k:key,d:{...d,boss:1},hp,max:hp,atk:z.atk*BAL.bossAtk*d.atk,gold:z.gold*(d.chief?5:14),exp:z.exp*(d.chief?4:12),x:EDGE+50,y:2,ln:-1,cd:1.6,anim:'idle',at:0,stun:0,fl:0,sh:0,hit:true,mi:0,vul:0,id:++Game.ids,boss:1};
+  const hp=z.hp*BAL.bossHp*d.hp*n,f={k:key,d:{...d,boss:1},hp,max:hp,atk:z.atk*BAL.bossAtk*d.atk*this.mb.foe,gold:z.gold*(d.chief?5:14),exp:z.exp*(d.chief?4:12),x:EDGE+50,y:2,ln:-1,cd:1.6,anim:'idle',at:0,stun:0,fl:0,sh:0,hit:true,mi:0,vul:0,id:++Game.ids,boss:1};
   {const z=this.sp('freeze');if(z&&!d.chief)f.stun=1.5+.6*z}this.foes=[f];this.timer=this.tmax=BAL.bossTime+4*this.rel(0);this.emit('boss',{k:key,n:d.n,chief:d.chief,t:d.t})}
  go(n){if(n<1||n>this.s.best+1)return false;this.s.push=n===this.s.best+1;this.enter(n);return true}
  // ---- player actions
@@ -207,7 +238,7 @@ class Game{
   if(g.k==='rush'){if(g.ph==='out'){f.x+=230*dt;if(f.x>EDGE+50){g.ph='wait';g.wt=.5+this.rnd()*.7;this.emit('wind',{k:f.k,rush:1})}}else if(g.ph==='wait'){g.wt-=dt;if(g.wt<=0)g.ph='in'}else{f.x-=g.v*(1+.14*(g.num-g.left))*dt;if(f.x-hx-f.d.bw<-18){g.left--;this.sigHurt(f,g.num>1?.8:1.6);if(this.state!=='fight')return;if(g.left<=0)this.sigEnd(f,false,0);else g.ph='out'}}return}
   if(g.k==='beat'){for(const o of g.o)if(!o.z&&g.t>o.at+.34){o.z=2;g.bad++;this.sigHurt(f,.4);if(this.state!=='fight')return}if(g.t>=g.T)this.sigEnd(f,g.ok>=g.num-2,0)}}
  boss(){return this.foes.find(f=>f.boss&&f.hp>0)}
- skill(slot){const i=this.s.slots[slot];if(slot>=this.slotsOpen()||i===undefined||!this.owned(i)||this.cd[slot]>0||this.state!=='fight')return false;if(this.bound)return false;let t=this.live().filter(f=>f.x<EDGE&&!f.hide);if(!t.length)return false;const k=SKILLS[i];t.sort((a,b)=>a.x-b.x);if(k.near)t=t.slice(0,k.near);this.cd[slot]=k.cd*(1-.04*this.rel(9))*(1-.03*this.sp('cd'))*(awOf(this.s.sk[i])>0?.85:1);this.s.n.sk++;
+ skill(slot){const i=this.s.slots[slot];if(slot>=this.slotsOpen()||i===undefined||!this.owned(i)||this.cd[slot]>0||this.state!=='fight')return false;if(this.bound)return false;let t=this.live().filter(f=>f.x<EDGE&&!f.hide);if(!t.length)return false;const k=SKILLS[i];t.sort((a,b)=>a.x-b.x);if(k.near)t=t.slice(0,k.near);this.cd[slot]=k.cd*(1-.04*this.rel(9))*(1-.03*this.sp('cd'))*(awOf(this.s.sk[i])>0?.85:1)*this.mb.cd;this.s.n.sk++;
   this.emit('skill',{i,at:t.map(f=>({x:f.x,y:f.y,b:!!f.boss}))});if(k.heal)this.hp=Math.min(this.maxhp(),this.hp+this.maxhp()*k.heal);if(k.ward)this.ward=k.ward;
   const strike=()=>{for(const f of k.near?t.filter(f=>f.hp>0):this.live().filter(f=>f.x<EDGE&&!f.hide)){if(k.exec&&!f.boss&&f.hp<f.max*k.exec)f.hp=0.01;this.hit(f,this.atk()*this.skMul(i)*(f.boss?1:1+.15*this.sp('mob')),false,true);if(f.hp>0){if(k.stun)f.stun=Math.max(f.stun,f.boss?k.stun*.35:k.stun);if(k.push&&!f.boss)f.x+=k.push;if(k.pull&&!f.boss)f.x=Math.min(f.x,(this.hx||HERO_X)+34+this.rnd()*26)}}};
   strike();const tw=awOf(this.s.sk[i])>2;if(k.ticks||tw)this.dots.push({n:(k.ticks||1)*(tw?2:1)-1,t:.55,fn:strike,i});return true}
@@ -215,24 +246,24 @@ class Game{
  live(){return this.foes.filter(f=>f.hp>0)}
  addRage(n){if(this.form<=0)this.s.rage=Math.min(100,this.s.rage+n*this.b.rage)}
  hitShield(b,d){b.sd-=d;b.fl=.1;if(b.sd<=0){b.sd=0;b.chT=0;b.stun=3.2;b.vul=3.2;this.s.n.brk++;this.addRage(20);this.emit('down',{x:b.x,t:'break'})}}
- hit(f,d,crit,big){if(f.hp<=0||f.hide)return;if(f.hp>f.max*.7)d*=1+.08*this.sp('fresh');if(f.boss){if(this.timer<12&&this.timer>0)d*=1+.15*this.sp('last');if(f.hp<f.max*.3)d*=1+this.node('f6')/100}else if(!f.ft){f.ft=1;const z=this.sp('first');if(z)d+=f.max*(.05+.02*z)*(f.el?.4:1)}if(this.node('l7'))d*=1+.8*(1-Math.max(0,this.hp)/this.maxhp());{const z=this.sp('venom');if(z&&!big)f.ven=[3,this.atk()*.08*z]}if(f.sh&&!big){f.sh=0;this.emit('block',{x:f.x,y:f.y});return}f.sh=0;if(f.boss){d*=this.b.boss*(f.vul>0?1.5:1);if(f.sd>0){this.emit('dmg',{x:f.x,y:f.y,k:f.k,boss:1,d,shield:1});return this.hitShield(f,d)}}if(this.mode==='raid'&&f.boss)this.total+=d;else f.hp-=d;f.fl=.12;this.emit('dmg',{x:f.x,y:f.y,k:f.k,boss:f.boss,d,crit,big});if(f.hp>0&&!f.boss&&!f.el&&f.hp<f.max*(.06+.02*this.sp('exec'))*(this.sp('exec')?1:0))f.hp=0;if(f.d.thorn&&!big)this.hurt(this.maxhp()*.004,f.x,1);if(f.hp<=0)this.kill(f)}
+ hit(f,d,crit,big){if(f.hp<=0||f.hide)return;if(f.hp>f.max*.7)d*=1+.08*this.sp('fresh');if(f.boss){if(this.timer<12&&this.timer>0)d*=1+.15*this.sp('last');if(f.hp<f.max*.3)d*=1+this.node('f6')/100}else if(!f.ft){f.ft=1;const z=this.sp('first');if(z)d+=f.max*(.05+.02*z)*(f.el?.4:1)}if(this.node('l7'))d*=1+.8*(1-Math.max(0,this.hp)/this.maxhp());{const z=this.sp('venom');if(z&&!big)f.ven=[3,this.atk()*.08*z]}if(f.sh&&!big){f.sh=0;this.emit('block',{x:f.x,y:f.y});return}f.sh=0;if(f.boss){d*=this.b.boss*this.mb.boss*(f.vul>0?1.5:1);if(f.sd>0){this.emit('dmg',{x:f.x,y:f.y,k:f.k,boss:1,d,shield:1});return this.hitShield(f,d)}}if(this.mode==='raid'&&f.boss)this.total+=d;else f.hp-=d;f.fl=.12;this.emit('dmg',{x:f.x,y:f.y,k:f.k,boss:f.boss,d,crit,big});if(f.hp>0&&!f.boss&&!f.el&&f.hp<f.max*(.06+.02*this.sp('exec'))*(this.sp('exec')?1:0))f.hp=0;if(f.d.thorn&&!big)this.hurt(this.maxhp()*.004,f.x,1);if(f.hp<=0)this.kill(f)}
  kill(f){const s=this.s;if(f.d.revive&&!f.rv){f.rv=1;f.hp=f.max*.5;f.stun=.8;this.emit('revive',{x:f.x,y:f.y});return}
-  s.n.kill++;this.day('kill');const lucky=!f.boss&&this.rnd()<.03*this.rel(2),g=f.gold*this.b.gold*(lucky?5:1)*(!f.boss&&this.rnd()<.07*this.sp('gold2')?2:1)*(this.node('g7')&&s.play%60<12?3:1);s.gold+=g;if(lucky)this.emit('egg',{x:f.x,y:f.y});if(f.thief){s.n.thief++;s.gem+=3;this.emit('caught',{x:f.x,g})}
+  s.n.kill++;this.day('kill');if(this.mb.eat)this.hp=Math.min(this.maxhp(),this.hp+this.maxhp()*this.mb.eat);const lucky=!f.boss&&this.rnd()<.03*this.rel(2),g=f.gold*this.b.gold*(lucky?5:1)*(!f.boss&&this.rnd()<.07*this.sp('gold2')?2:1)*(this.node('g7')&&s.play%60<12?3:1);s.gold+=g;if(lucky)this.emit('egg',{x:f.x,y:f.y});if(f.thief){s.n.thief++;s.gem+=3;this.emit('caught',{x:f.x,g})}
   if(s.top>=10&&this.mode==='stage'&&(f.boss||f.el||this.rnd()<.004)){const n=f.boss?(f.d.chief?1:3):1;if(!f.el||this.rnd()<.5){const e=REGIONS[regionOf(this.lvl)].e;this.addRune(e,1,n);this.emit('rune',{e,n,x:f.x,y:f.y})}}if(this.mode==='stage'&&(f.el||f.boss)){const two=this.rnd()<this.node('g6')/100?2:1,B=f.boss&&!f.d.chief;if(s.top>=OPEN.spirit&&(B||this.rnd()<.22)){s.egg+=two;this.emit('find',{i:'c_egg',x:f.x,y:f.y})}if(s.top>=16&&(B||this.rnd()<.3)){s.dice+=two*(B?2:1);this.emit('find',{i:'c_dice',x:f.x,y:f.y})}}if(f.el){s.n.elite++;if(s.top>=6)s.stone+=Math.round(2*1.03**this.lvl)}
   this.emit('kill',{f:{k:f.k,x:f.x,y:f.y,boss:f.boss,chief:f.d.chief},g});this.exp(f.exp*this.b.exp*(this.rnd()<.07*this.sp('exp2')?2:1));this.addRage(f.boss?0:1.2);
   if(!f.boss){const a=stars(s.kills[f.k]||0),q=s.kills[f.k]=(s.kills[f.k]||0)+1,z=stars(q);if(z>a){this.stale();this.emit(a?'star':'recruit',{k:f.k,z});if(!a&&s.team.length<this.petSlots())s.team.push(f.k)}if(s.top>=3&&this.rnd()<.16)this.souls(Math.max(1,Math.round(1.055**this.lvl*(this.mod?.soul||1))),f);if(this.rnd()<.006*(this.mod?.drop||1)*(1+this.node('g3')/100))this.drop()}
-  else if(this.mode==='stage'){s.n.boss++;this.day('boss');if(s.top>=3)this.souls(Math.round((f.d.chief?4:12)*1.055**this.lvl),f);if(!f.d.chief||this.rnd()<.3)this.drop(1);if(s.top>=6)s.stone+=Math.round((f.d.chief?1:4)*1.03**this.lvl);if(!f.d.chief&&s.top>=6)s.book+=Math.round(2*1.02**this.lvl);for(const o of this.foes)if(!o.boss&&o.hp>0){o.hp=0;this.emit('kill',{f:{k:o.k,x:o.x,y:o.y},g:0})}}}
+  else if(this.mode==='stage'){s.n.boss++;if(!f.d.chief){this.addGen(f.k,s.gen[f.k]?1:10);if(s.top>=OPEN.seal&&this.rnd()<.5)this.addSeal(SEALS[Math.floor(this.rnd()*6)%6].k)}this.day('boss');if(s.top>=3)this.souls(Math.round((f.d.chief?4:12)*1.055**this.lvl),f);if(!f.d.chief||this.rnd()<.3)this.drop(1);if(s.top>=6)s.stone+=Math.round((f.d.chief?1:4)*1.03**this.lvl);if(!f.d.chief&&s.top>=6)s.book+=Math.round(2*1.02**this.lvl);for(const o of this.foes)if(!o.boss&&o.hp>0){o.hp=0;this.emit('kill',{f:{k:o.k,x:o.x,y:o.y},g:0})}}}
  souls(n,f){this.s.soulc+=n;this.emit('soul',{n,x:f.x,y:f.y})}
  exp(n){const s=this.s;s.exp+=n;let u=0;while(s.exp>=this.need()&&u<500){s.exp-=this.need();s.lv++;u++}if(u){const h=this.hp/this.maxhp();this.stale();this.hp=this.maxhp()*h;this.emit('lvup',{lv:s.lv})}}
  hurt(d,x,soft){if(this.state!=='fight'&&this.state!=='run')return;if(this.ward>0){if(!soft)this.emit('ward',{});return}d*=this.form>0?.5:1;this.hp-=d;if(!soft){this.hurtT=.18;this.addRage(.8)}this.emit('hurt',{d,soft});if(!soft&&this.node('l6')&&!this.thorning){this.thorning=1;const t=this.live().sort((a,b)=>a.x-b.x)[0];if(t&&t.x<EDGE)this.hit(t,this.atk()*this.node('l6')/100,false,true);this.thorning=0}if(this.hp<=0){if(this.rel(3)&&!this.saved){this.saved=true;this.hp=this.maxhp()*.2*this.rel(3);this.ward=1.5;this.emit('phoenix',{});return}this.hp=0;this.lose('chet')}}
- lose(why){if(this.mode==='raid')return this.raidEnd();this.state='dead';this.deadT=1.5;this.s.n.die++;this.form=0;this.poison=0;this.emit('lose',{why,mode:this.mode,left:this.boss()?this.boss().hp/this.boss().max:0})}
- win(){const s=this.s;if(this.mode==='dun'){const k=this.dk,f=++s.dun[k],p=this.dunPay(k,f);this.pay(k,p);this.day('dun');s.n.dun++;this.emit('dunwin',{k,f,p});return this.enter(s.st)}
-  if(this.mode==='tower'){const p=this.towerPay(this.floor);s.tower=this.floor;s.gem+=p.gem;s.dust+=p.dust;s.dice+=p.dice;this.emit('towerwin',{f:this.floor,...p});return this.enter(s.st)}
+ lose(why){if(this.mode==='raid')return this.raidEnd();if(this.mode==='maze'){this.s.n.die++;this.form=0;this.poison=0;return this.mazeEnd()}this.state='dead';this.deadT=1.5;this.s.n.die++;this.form=0;this.poison=0;this.emit('lose',{why,mode:this.mode,left:this.boss()?this.boss().hp/this.boss().max:0})}
+ win(){const s=this.s;if(this.mode==='maze')return this.mazeWin();if(this.mode==='dun'){const k=this.dk,f=++s.dun[k],p=this.dunPay(k,f);this.pay(k,p);this.day('dun');s.n.dun++;this.emit('dunwin',{k,f,p});return this.enter(s.st)}
+  if(this.mode==='tower'){const p=this.towerPay(this.floor);s.tower=this.floor;s.gem+=p.gem;s.dust+=p.dust;s.dice+=p.dice;this.addGen(this.waves[0][0],3);this.emit('towerwin',{f:this.floor,...p});return this.enter(s.st)}
   if(this.mode==='trial'){s.form++;this.stale();this.emit('evo',{e:s.form});return this.enter(s.st)}
   const n=s.st,first=s.best<n,rec=s.top<n;if(first){s.best=n;if(rec){s.top=n;const g=bossAt(n)?30:6;s.gem+=g;this.emit('clear',{n,g,boss:bossAt(n)});SKILLS.forEach((k,i)=>{if(k.at===n){const o=this.slotsOpen();for(let q=0;q<o;q++)if(!this.owned(s.slots[q])||s.slots[q]===undefined)s.slots[q]=i;if(!s.slots.slice(0,o).includes(i)&&s.slots.slice(0,o).length<o)s.slots.push(i);this.emit('steal',{i})}});if(n===RST){s.won=true;this.emit('won',{})}}}
   const h=this.hp/this.maxhp(),f=this.form;this.fails=first?0:this.fails;this.enter(s.push?n+1:n);this.hp=this.maxhp()*Math.min(1,h+.4);this.form=f}
  // ---- one step
- step(dt){if(this.bound&&!this.live().some(f=>f.sg))this.bound=false;const s=this.s;this.run=72*(1+.12*this.rel(5));s.play+=dt;this.at+=dt;this.hurtT-=dt;this.guardT-=dt;this.guardCd-=dt;this.ward-=dt;for(let i=0;i<4;i++)this.cd[i]=Math.max(0,this.cd[i]-dt);
+ step(dt){if(this.state==='pick'){this.anim='idle';return}if(this.bufT>0)this.bufT-=dt;if(this.bound&&!this.live().some(f=>f.sg))this.bound=false;const s=this.s;this.run=72*(1+.12*this.rel(5));s.play+=dt;this.at+=dt;this.hurtT-=dt;this.guardT-=dt;this.guardCd-=dt;this.ward-=dt;for(let i=0;i<4;i++)this.cd[i]=Math.max(0,this.cd[i]-dt);
   if(this.form>0){this.form-=dt;if(this.form<=0)this.emit('form',{on:0})}
   if(this.state==='dead'){this.deadT-=dt;if(this.deadT<=0){const n=s.st;if(this.mode!=='stage')return this.enter(n);this.fails=(this.fails||0)+1;s.push=false;this.back=Math.min(900,40*1.45**this.fails);this.want=this.power();this.target=Math.max(n,this.back>0&&this.target>n?this.target:n);this.enter(Math.max(1,n-1));if(n===1)s.push=true}return}
   if(!s.push&&s.retry&&this.mode==='stage'&&this.back>0){this.back-=dt;if(this.back<=0||this.power()>this.want*1.35){this.back=0;this.go(Math.min(s.best+1,this.target||s.best+1));s.push=true;return}}
@@ -245,10 +276,11 @@ class Game{
   L.sort((a,b)=>a.x-b.x);const near=L[0],bw=f=>f.boss?f.d.bw:0,gap=Math.min(...L.slice(0,3).map(f=>f.x-hx-bw(f))),sg=near.sg||L.find(f=>f.sg)?.sg,still=this.bound||L.every(f=>f.hide)||sg?.k==='rush'&&L.length<2,moving=gap>reach&&this.anim!=='atk'&&!still&&!sg;
   if(moving){this.anim='run';this.scroll+=this.run*dt;for(const f of this.foes)f.x-=this.run*dt;for(const a of this.shots)a.x-=this.run*dt}
   const dur=.95/this.spd();
-  if(this.anim==='atk'){if(!this.hitDone&&this.at>=dur*.5){this.hitDone=true;const c=this.rnd()<this.crit(),d=this.atk()*(c?this.cdmg()*(this.mod?.cd||1):1)*(.92+.16*this.rnd());const T=this.form>0?L.filter(f=>f.x-hx<135):L.filter(f=>f.x-hx-bw(f)<=reach+20);T.forEach((f,i)=>this.hit(f,i<2+this.rel(8)+this.node('f5')||this.form>0||f.boss?d:d*CLEAVE[s.form],c));if(T.length&&this.rnd()<this.node('f3')/100){this.emit('twice',{});T.slice(0,3).forEach(f=>this.hit(f,d,c))}if(T.length)this.hp=Math.min(mh,this.hp+mh*(.003*this.rel(1)+this.node('l3')/1000));this.addRage(1.6)}if(this.at>=dur){this.anim='idle';this.at=0}}
+  if(this.anim==='atk'){if(!this.hitDone&&this.at>=dur*.5){this.hitDone=true;const c=this.rnd()<this.crit(),d=this.atk()*(c?this.cdmg()*(this.mod?.cd||1):1)*(.92+.16*this.rnd());const T=this.form>0?L.filter(f=>f.x-hx<135):L.filter(f=>f.x-hx-bw(f)<=reach+20);T.forEach((f,i)=>this.hit(f,i<2+this.rel(8)+this.node('f5')+this.mb.cleave||this.form>0||f.boss?d:d*CLEAVE[s.form],c));if(T.length&&this.rnd()<this.node('f3')/100){this.emit('twice',{});T.slice(0,3).forEach(f=>this.hit(f,d,c))}if(T.length)this.hp=Math.min(mh,this.hp+mh*((.003*this.rel(1)+this.node('l3')/1000)*(this.mode==='maze'?.3:1)+this.mb.leech));this.addRage(1.6)}if(this.at>=dur){this.anim='idle';this.at=0}}
   else if(still)this.anim='idle';
   else if(!moving&&gap<=reach&&this.at>=0){this.anim='atk';this.at=0;this.hitDone=false}
   s.team.forEach((k,i)=>{this.petT[i]=(this.petT[i]||0)+dt;if(i<this.petSlots()&&this.petT[i]>1.25+i*.2&&gap<reach+50){this.petT[i]=0;const t=L.filter(f=>f.hp>0).slice(0,2);for(const f of t)this.hit(f,this.petAtk(k),false,true);if(t.length)this.emit('pet',{i,k,x:t[0].x,y:t[0].y})}});
+  s.genOn.forEach((k,i)=>{if(i>=this.genSlots())return;this.genT[i]-=dt;if(this.genT[i]<=0&&!still&&gap<reach+60)this.castGen(k,i)});if(this.state!=='fight')return;
   const front={};
   {const z=this.sp('burn');if(z){this.burnT=(this.burnT||0)+dt;if(this.burnT>10){this.burnT=0;this.emit('burn',{});for(const f of L)if(!f.hide&&!f.sd){const w=(.03+.01*z)*(f.boss?.5:1)*f.hp;if(this.mode==='raid'&&f.boss)this.total+=this.atk()*10*z;else f.hp-=w;f.fl=.12}}}}
   for(const f of L){if(f.hp<=0)continue;if(f.ven&&!f.hide){f.ven[0]-=dt;if(this.mode==='raid'&&f.boss)this.total+=f.ven[1]*dt;else if(!f.sd)f.hp-=f.ven[1]*dt;if(f.ven[0]<=0)f.ven=null;if(f.hp<=0){this.kill(f);if(f.hp<=0)continue}}f.fl-=dt;f.at+=dt;f.vul-=dt;if(f.sg){this.sigStep(f,dt);if(this.state!=='fight')return;continue}if(f.stun>0){f.stun-=dt;f.anim='idle';if(!f.boss)front[f.ln]=Math.max((front[f.ln]??-99)+14,f.x);continue}
