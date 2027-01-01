@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102065954',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102070052',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -144,7 +144,7 @@ const num=(s,x,y,c,z=13,d=.75)=>{s=String(s);if(x===V/2)return say(s,c,z,d);cons
 // quietT: until then notices wait their turn (a big title is on screen)
 let quietT=0,cur_=null;const quiet_=s=>{quietT=T+s;if(popT>0&&cur_){wait.unshift(cur_);popT=0;$('pop').hidden=true}};
 const wait=[],awk=()=>!$('ask').hidden&&!!$('ask').querySelector('.away'),pop=(...a)=>{if(popT>0||T<quietT||awk()){if(wait.length<6)wait.push(a)}else show(...a)},next=()=>{popT=0;$('pop').hidden=true;if(wait.length&&T>=quietT)show(...wait.shift())};
-const un_=n=>`<div class="un">${icon(n,6,132)}</div>`;
+const WND_='Nó còn bị thương!',un_=n=>`<div class="un">${icon(n,6,132)}</div>`;
 const show=(h,p,img='',sec=2.4,btn='',fn=null)=>{cur_=[h,p,img,sec,btn,fn];const e=$('pop');e.innerHTML=`${img}<h2>${h}</h2><p>${p}</p>${btn?`<button class="go" id="ok">${btn}</button>`:''}`;e.hidden=false;e.classList.toggle('full',!!btn);e.classList.toggle('slim',!btn);popT=btn?1e9:sec;if(btn)$('ok').onclick=()=>{wake();next();fn?.()}};
 // light, sparks, blades of air: everything that flashes in a fight.
 // It is painted small (2 dots for each map unit, the same size as the dots of the figures) and laid over the scene twice, so it glows without going blurry.
@@ -307,7 +307,7 @@ const on={
  won(){pop('Trùm Cuối!',`Cây gậy cũ ngày nào bị cả làng cười, giờ là vương trượng. Sau ${time(g.s.play)}, nhóc quỷ ngồi lên ngai địa ngục. Nhưng thế giới vừa nổi loạn: mọi vùng trở lại khó hơn, có thêm sao.`,icon('p14',1.8,170),0,'Dẹp loạn')},
  dun(v){intro={t:0,d:1.6,n:DUNGEONS.find(d=>d.k===v.k).n,s:`Tầng ${g.s.dun[v.k]+1}, dọn sạch trong 60 giây`}},dunwin(v){const d=DUNGEONS.find(d=>d.k===v.k);pop('Qua tầng '+v.f+'!',`Nhận ${fmt(v.p)} ${d.t}.`,icon(d.i,4,70),2.2);tune([523,659,784,1046],.08)},
  trial(v){intro={t:0,d:1.9,n:'Bóng của chính mình',s:'Hạ nó để thành '+EVO[v.e][0]}},rebirth(v){flashT=.8;pop('Chuyển sinh!',`Nhận ${v.c} ma hạch. Từ giờ mọi sức mạnh nhân thêm 1,4 lần.`,icon('c_core',5,80),0,'Đi lại từ đầu, mạnh hơn');skills()},
- boss(v){if(g.mode!=='trial'&&g.mode!=='tower'&&g.mode!=='raid')intro={t:0,d:v.chief?1.1:1.9,n:v.n,s:v.w?'Nó còn bị thương!':v.chief?'Đầu đàn tới!':'Trùm tới! '+v.t,k:1};tune(v.chief?[196,185]:[196,0,185,0,196,233],.11);if(!v.chief)shake=.4},
+ boss(v){if(g.mode!=='trial'&&g.mode!=='tower'&&g.mode!=='raid')intro={t:0,d:v.chief?1.1:1.9,n:v.n,s:v.w?WND_:v.chief?'Đầu đàn tới!':'Trùm tới! '+v.t,k:1};tune(v.chief?[196,185]:[196,0,185,0,196,233],.11);if(!v.chief)shake=.4},
  stage(v){sheet('bg'+(regionOf(v.n)+1));bossSheet(bossAt(v.n));bossSheet(bossAt(v.n+1));if(stepOf(v.n)===1&&v.n>g.s.best&&v.n>1)intro={t:0,d:2.2,n:`Vùng ${regionOf(v.n)+1}: ${REGIONS[regionOf(v.n)].n}`,s:tourOf(v.n)?'Khó hơn lần trước nhiều':REGIONS[regionOf(v.n)].s};else if(g.mod)intro={t:0,d:2,n:g.mod.n,s:g.mod.d}}
 };
 function goneFor(sec){const r=g.away(sec);if(!r)return;if(r.sec<600)return pop('Quỷ vẫn cày',`Vắng ${time(r.sec)}: nhặt ${fmt(r.g)} vàng${r.so?`, ${fmt(r.so)} linh hồn`:''}${r.lv?`, lên ${r.lv} level`:''}.`,icon('i_gold',4,70),0,'Nhận');
