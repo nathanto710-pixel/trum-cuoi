@@ -103,7 +103,7 @@ const BOSSES={
  bachtuoc:{n:'Giant Octopus',hp:1.8,atk:1.5,cd:2.5,reach:82,bw:42,mv:['slam','sig','combo','weak'],adds:1,t:'Eight arms, good luck blocking'},
  vuabien:{n:'Sea King',hp:2,atk:1.6,cd:2.4,reach:58,bw:20,mv:['charge','sig','slam','combo'],adds:1,t:'Hates it when people fall into his house'},
  chobadau:{n:'Three-Headed Dog',hp:2,atk:1.7,cd:2.3,reach:84,bw:42,mv:['combo','sig','slam','weak'],adds:0,t:'Guards the gate, each head bites its own way'},
- quyvuong:{n:'Old Demon Lord',hp:2.8,atk:1.75,cd:2.1,reach:60,bw:20,mv:['combo','sig','charge','sig','slam','sig'],adds:1,t:'Once laughed at your dry stick'},
+ quyvuong:{n:'Old Demon Lord',hp:2.8,atk:1.75,cd:2.1,reach:60,bw:20,mv:['combo','sig','charge','sig','slam','sig'],adds:1,t:'Once laughed at your old club'},
  echtinh:{n:'Frog Fiend',hp:2,atk:1.55,cd:2.8,reach:78,bw:36,mv:['slam','sig','weak','charge'],adds:1,t:'Swallows a demon whole, no chewing'},
  mangxa:{n:'Five-Headed Hydra',hp:2.1,atk:1.6,cd:2.5,reach:82,bw:40,mv:['combo','sig','weak','slam'],adds:0,t:'Five heads, all hungry'},
  comay:{n:'Steam Engine',hp:2.5,atk:1.6,cd:2.8,reach:80,bw:38,mv:['charge','sig','slam','combo'],adds:0,t:'Runs on coal and anger'},

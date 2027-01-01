@@ -102,7 +102,7 @@ const BOSSES={
  bachtuoc:{n:'Bạch Tuộc Khổng Lồ',hp:1.8,atk:1.5,cd:2.5,reach:82,bw:42,mv:['slam','sig','combo','weak'],adds:1,t:'Tám vòi, đỡ không kịp đâu'},
  vuabien:{n:'Vua Biển',hp:2,atk:1.6,cd:2.4,reach:58,bw:20,mv:['charge','sig','slam','combo'],adds:1,t:'Không thích ai rơi vào nhà mình'},
  chobadau:{n:'Chó Ba Đầu',hp:2,atk:1.7,cd:2.3,reach:84,bw:42,mv:['combo','sig','slam','weak'],adds:0,t:'Giữ cổng, mỗi đầu một kiểu cắn'},
- quyvuong:{n:'Quỷ Vương Cũ',hp:2.8,atk:1.75,cd:2.1,reach:60,bw:20,mv:['combo','sig','charge','sig','slam','sig'],adds:1,t:'Kẻ từng cười cây gậy khô'},
+ quyvuong:{n:'Quỷ Vương Cũ',hp:2.8,atk:1.75,cd:2.1,reach:60,bw:20,mv:['combo','sig','charge','sig','slam','sig'],adds:1,t:'Kẻ từng cười cây gậy cũ'},
  echtinh:{n:'Ếch Tinh',hp:2,atk:1.55,cd:2.8,reach:78,bw:36,mv:['slam','sig','weak','charge'],adds:1,t:'Nuốt trọn một con quỷ, không nhai'},
  mangxa:{n:'Mãng Xà Năm Đầu',hp:2.1,atk:1.6,cd:2.5,reach:82,bw:40,mv:['combo','sig','weak','slam'],adds:0,t:'Năm cái đầu, cái nào cũng đói'},
  comay:{n:'Cỗ Máy Hơi Nước',hp:2.5,atk:1.6,cd:2.8,reach:80,bw:38,mv:['charge','sig','slam','combo'],adds:0,t:'Chạy bằng than và tức giận'},
