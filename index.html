@@ -12,24 +12,30 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
-<link rel="stylesheet" href="style.css?v=20270101234922">
+<link rel="stylesheet" href="style.css?v=20270102000609">
 </head>
 <body>
 <main id="app">
-<section id="view" aria-label="Màn đánh, chạm để đỡ đòn boss"><canvas id="cv"></canvas>
-<div id="hud"><div id="me"><p><span id="nm">Nhóc quỷ</span><span id="lv">Lv.1</span></p><div class="bar" id="hp"><i></i><b></b></div><div class="bar" id="xp"><i></i></div></div>
+<section id="view" data-en="Battle screen, tap to block boss attacks" aria-label="Màn đánh, chạm để đỡ đòn boss"><canvas id="cv"></canvas>
+<div id="hud"><div id="me"><p><span id="nm" data-en="Little demon">Nhóc quỷ</span><span id="lv">Lv.1</span></p><div class="bar" id="hp"><i></i><b></b></div><div class="bar" id="xp"><i></i></div></div>
 <div id="purse"><span data-i="i_gold" data-s="1.2"></span><span id="gold">0</span><span data-i="c_gem" data-s="1.2"></span><span id="gem">0</span></div></div>
-<div id="st"><h1 id="stn">Ải 1-1</h1><div class="bar" id="way"><i></i><b></b></div><span id="el"></span></div>
+<div id="st"><h1 id="stn" data-en="Stage 1-1">Ải 1-1</h1><div class="bar" id="way"><i></i><b></b></div><span id="el"></span></div>
 <div id="boss" hidden><div class="bar"><i></i><b></b></div><div class="bar tm"><i></i></div></div>
-<div id="side"><button id="fast" aria-label="Chạy nhanh gấp đôi">x2</button><button id="snd" aria-label="Bật tắt âm thanh"><svg viewBox="0 0 16 16" fill="#fff8ea"><path d="M1 5h3l5-4v14l-5-4H1z"/><path id="sw" d="M11 5h1v1h1v4h-1v1h-1zM13 2h1v2h1v8h-1v2h-1z"/></svg></button><button id="guide" aria-label="Sổ tay">?</button></div>
+<div id="side"><button id="todo" data-en="Quests" aria-label="Nhiệm vụ"><i data-i="c_book" data-s="1.4"></i></button><button id="fast" data-en="Run at double speed" aria-label="Chạy nhanh gấp đôi">x2</button><button id="guide" aria-label="Menu"><svg viewBox="0 0 16 16" fill="#ffc531"><path d="M1 2h14v3H1zM1 7h14v3H1zM1 12h14v3H1z"/></svg></button><button id="snd" hidden><svg viewBox="0 0 1 1"><path id="sw"/></svg></button></div>
 <button id="quest"><span></span><span class="r"></span></button><button id="again" hidden></button>
-<div id="pop" hidden></div><div id="load">Đang gọi quỷ dậy...</div></section>
-<section id="sk" aria-label="Chiêu"></section>
+<div id="pop" hidden></div><div id="load" data-en="Waking the demon...">Đang gọi quỷ dậy...</div></section>
+<section id="sk" data-en="Skills" aria-label="Chiêu"></section>
 <div id="menu"><div id="subs"></div>
 <section id="panel"></section></div>
 <nav id="tabs"></nav>
 </main>
 <div id="ask" hidden></div><div id="hand" hidden></div>
-<script src="sprites.js?v=20270101234922"></script><script src="data.js?v=20270101234922"></script><script src="core.js?v=20270101234922"></script><script src="ui.js?v=20270101234922"></script>
+<script>
+// language: what the player chose, else Vietnamese for an old save or a Vietnamese phone, else English
+const LANG=(()=>{try{return localStorage.getItem('trumcuoi.lang')||(localStorage.getItem('trumcuoi.v1')||/^vi/i.test(navigator.language)?'vi':'en')}catch(e){return'vi'}})();
+document.documentElement.lang=LANG;
+if(LANG==='en')document.querySelectorAll('[data-en]').forEach(e=>e.hasAttribute('aria-label')?e.setAttribute('aria-label',e.dataset.en):e.textContent=e.dataset.en);
+for(const f of['sprites.js?v=20270102000609',...(LANG==='en'?['data.en.js?v=20270102000609','core.en.js?v=20270102000609','ui.en.js?v=20270102000609']:['data.js?v=20270102000609','core.js?v=20270102000609','ui.js?v=20270102000609'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
+</script>
 </body>
 </html>

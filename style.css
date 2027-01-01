@@ -25,8 +25,8 @@ h1,h2,p{margin:0;font-weight:400;font-size:inherit}
 #stn{font-size:18px;margin-bottom:2px;white-space:nowrap}#way{height:8px}#way i{background:var(--gold)}
 #el{display:flex;align-items:center;justify-content:center;gap:5px;font-size:14px;margin-top:3px;white-space:nowrap}#el b{font-weight:400}
 #side{position:absolute;right:4px;top:28px;display:grid;gap:4px}
-#side button{width:30px;height:28px;background:#2a1a3ad9;border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
-#fast.on{background:var(--gold);color:#241830}#snd svg{width:16px;height:16px}#guide{color:var(--gold)}
+#side button{position:relative;width:30px;height:28px;background:#2a1a3ad9;border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
+#fast.on{background:var(--gold);color:#241830}#side svg{width:16px;height:16px}#guide{color:var(--gold)}
 #boss{position:absolute;top:72px;left:14%;right:14%;pointer-events:none}
 #boss .bar{height:15px;box-shadow:0 0 0 1px var(--gold)}#boss .bar b{line-height:13px;font-size:15px}
 #boss .tm{height:4px;border:0;margin-top:2px}#boss .tm i{background:var(--gold)}
@@ -75,8 +75,8 @@ h1,h2,p{margin:0;font-weight:400;font-size:inherit}
 .b0{border-color:#8a90a8}.b1{border-color:#5fc25c}.b2{border-color:#3f9ae8}.b3{border-color:#a85cf0}.b4{border-color:#ffb02e}.b5{border-color:#ff4a4a}.b6{border-color:#ff8af0}
 .r0{color:#fff}.r1{color:#8df07a}.r2{color:#7fd0ff}.r3{color:#e0a0ff}.r4{color:#ffc531}.r5{color:#ff8a80}.r6{color:#ffb0f4}
 .meter{height:8px;background:#1f122c;border:1px solid var(--line);margin-top:3px}.meter i{display:block;height:100%;background:#58c8ff;max-width:100%}
-nav{display:grid;grid-template-columns:repeat(5,1fr);background:var(--line);gap:1px;padding-top:1px}
-nav button{position:relative;height:42px;background:var(--panel);font-size:15px;line-height:1;display:grid;justify-items:center;align-content:center;gap:2px}nav button.on{background:#5d3f80;color:var(--gold);box-shadow:inset 0 2px 0 var(--gold)}
+nav{display:grid;grid-template-columns:repeat(6,1fr);background:var(--line);gap:1px;padding-top:1px}
+nav button{position:relative;height:44px;background:var(--panel);font-size:14px;white-space:nowrap;line-height:1;display:grid;justify-items:center;align-content:center;gap:2px}nav button.on{background:#5d3f80;color:var(--gold);box-shadow:inset 0 2px 0 var(--gold)}
 .dot::after{content:"";position:absolute;top:3px;right:4px;width:7px;height:7px;background:var(--red);border:1px solid var(--line)}
 #ask{position:fixed;inset:0;z-index:6;background:#170d20ee;display:grid;place-content:center;justify-items:center;gap:10px;padding:16px;text-align:center;font-size:18px;overflow-y:auto}
 #ask .bt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#ask .grid,#ask .list{width:min(92vw,400px)}#ask h2{font-size:25px;color:var(--gold)}#ask .row h2{font-size:17px;color:inherit}#ask p{max-width:20em}#ask .row p{max-width:none}
@@ -94,3 +94,10 @@ nav button{position:relative;height:42px;background:var(--panel);font-size:15px;
 .wp{align-items:center}.wp .ic{width:44px;height:44px;background:#1f122c}
 .doll{display:grid;grid-template-columns:1fr 1fr 1.1fr 1fr 1fr;gap:4px}
 @media(max-height:600px){#sk button{height:36px}nav button{height:36px}#menu{flex-basis:160px}}
+/* equipment: a ladder of rarities, each with its own 5-to-1 bar */
+.tier{min-height:60px;padding:2px 3px;gap:1px}.tier small{font-size:13px;line-height:1}.tier .bar{width:100%;min-width:60px;height:11px}.tier .bar i{background:#4fb04a}.tier .bar b{font-size:13px;line-height:9px}
+.tier.all{background:var(--gold);color:#241830;border-color:#fff0a0}.tier.all.no{background:#5b4470;color:#fff;border-color:#402c54}.tier.all span{font-size:17px}
+.back{min-height:30px;background:#1f122c}.back .ic{font-size:26px;line-height:.6;height:20px;color:var(--gold)}.hd{margin-top:8px!important;font-size:15px}.hd span:first-child{color:var(--gold);font-size:17px}
+.parts .cell{display:flex;align-items:center;justify-content:center;gap:5px;min-height:32px!important}.parts~.grid .tier{min-height:51px}
+@media(max-width:420px){#subs button{min-width:30px;padding:2px 3px 0}#subs button[data-act=help]{min-width:24px!important}}
+@media(max-width:374px){#subs button{font-size:13px;padding:2px 1px 0}nav button{font-size:13px}}
