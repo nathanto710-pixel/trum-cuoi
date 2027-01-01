@@ -110,3 +110,6 @@ nav button{position:relative;height:48px;border-radius:12px;font-size:11px;white
 nav button .px{align-self:end}nav button{grid-template-rows:22px 12px}
 @media(max-width:410px){#subs{padding:0 2px}#subs button{font-size:11.5px;padding:0 3px;min-width:26px}}
 @media(max-width:374px){#subs button{font-size:10.5px;padding:0 2px}}
+#subs button.sh{grid-auto-flow:column;place-content:center;gap:0}
+#hand{z-index:7}#hand b{z-index:1;opacity:1}
+#hand.lf b{left:auto;right:100%;top:50%;transform:translate(-9px,-50%)}
