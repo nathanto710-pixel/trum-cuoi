@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=20270102045027">
+<link rel="stylesheet" href="../style.css?v=20270102045655">
 <style>/* big moments of the 3D edition: a boss shows its face, a new form is born */
 #vs{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;--c:#ff5a2a}
 #vs .bg{position:absolute;inset:0;background:#08050cb8;animation:vsf 1.35s both}
@@ -42,6 +42,12 @@
 .hero.evh{display:grid;grid-template-columns:31% 1fr 31%;gap:6px;padding:8px 4px 10px;min-height:186px;overflow:hidden;background:radial-gradient(circle at 16% 40%,color-mix(in srgb,var(--c) 55%,#1a1420),#14101a 62%)}
 .evh .duo{display:contents}.evh .duo img{grid-row:1;grid-column:1;width:128%;height:178px;object-fit:contain;object-position:0 100%;-webkit-mask:linear-gradient(#000 76%,#0000);mask:linear-gradient(#000 76%,#0000)}.evh .duo .nx{grid-column:3;justify-self:end;object-position:100% 100%;filter:brightness(.16) drop-shadow(0 0 7px #ffd76a)}
 .evh .duo i{display:none}.evh .tx{grid-row:1;grid-column:2;z-index:1;text-align:center;align-self:center;text-shadow:0 1px 3px #000,0 0 7px #000}.evh .tx h2{font-size:17px!important;line-height:1.1;margin:0 0 4px}.evh .tx p{text-wrap:balance}
+
+/* a boss on its own page, a land on the map */
+.hero.bh{position:relative;min-height:150px;padding:10px 14px 12px;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 78% 42%,color-mix(in srgb,var(--c) 78%,#1a1420),#14101a 70%)}
+.bh>img{position:absolute;z-index:-1;right:-2%;bottom:-6%;height:112%;width:58%;object-fit:contain;object-position:100% 100%;filter:drop-shadow(-6px 4px 0 #0005)}.bh .tx{width:60%;flex:none;text-shadow:0 1px 3px #000,0 0 7px #000}.bh .tx h2{font-size:20px!important;line-height:1.08;text-wrap:balance}
+.land{height:112px;border-radius:14px;background:#1a1420 center/cover;display:flex;align-items:center;justify-content:space-between;padding:0 8px;box-shadow:inset 0 -46px 34px -14px #0b0810,inset 0 0 0 1px #ffffff1c}
+.land b{align-self:end;padding-bottom:9px;font-size:20px;line-height:1.1;text-align:center;text-shadow:0 2px 0 #000,0 0 10px #000}.land small{display:block;font-size:12px;color:var(--gold)}.land button{width:44px;height:44px;border-radius:50%;background:#0b0810c8;color:#fff;font-size:28px;font-weight:800;line-height:1;padding-bottom:5px}.land button:disabled{opacity:.25}
 </style>
 <style>#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#view{position:relative}#gl{background:#140a18}#fx{display:none}#cv{pointer-events:none}#subs .i3{display:none}#subs button.sh .i3{display:inline-block}.i3{position:relative;display:inline-block;object-fit:contain;vertical-align:middle;image-rendering:auto}</style>
 </head>
@@ -93,7 +99,7 @@ return{ready(){const p=document.getElementById('pop'),ok=document.getElementById
 const LANG=(()=>{try{return localStorage.getItem('trumcuoi.lang')||'en'}catch(e){return'en'}})();
 document.documentElement.lang=LANG;
 if(LANG==='en')document.querySelectorAll('[data-en]').forEach(e=>e.hasAttribute('aria-label')?e.setAttribute('aria-label',e.dataset.en):e.textContent=e.dataset.en);
-for(const f of['three.min.js','vfx.js?v=20270102045027','r3.js?v=20270102045027','clay.js?v=20270102045027','fx3.js?v=20270102045027','stage.js?v=20270102045027','../sprites.js?v=20270102045027',...(LANG==='en'?['data.en.js?v=20270102045027','core.en.js?v=20270102045027','ui.en.js?v=20270102045027']:['data.js?v=20270102045027','core.js?v=20270102045027','ui.js?v=20270102045027'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
+for(const f of['three.min.js','vfx.js?v=20270102045655','r3.js?v=20270102045655','clay.js?v=20270102045655','fx3.js?v=20270102045655','stage.js?v=20270102045655','../sprites.js?v=20270102045655',...(LANG==='en'?['data.en.js?v=20270102045655','core.en.js?v=20270102045655','ui.en.js?v=20270102045655']:['data.js?v=20270102045655','core.js?v=20270102045655','ui.js?v=20270102045655'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
 </script>
 </body>
 </html>
