@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102043812',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102044403',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
 const time=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h} giờ ${m} phút`:m?`${m} phút`:`${s} giây`};
@@ -635,8 +635,16 @@ on.lvup=(f0=>v=>{f0?.(v);act(.9,(u,t)=>{const a=fade(u,.1,.5);F3.tube(HX(),0,0,2
 on.guard=v=>{backT=.35;shake=.22;freeze=.09;flashT=.06;const x=HX()+20;act(.4,u=>{F3.arc(x-14,8,24,44,1.5,-1.5,13,u*.8,P3.ice,{v:9});F3.arc(x-4,9,24,52,1.2,-1.2,9,u*.9,P3.steel,{v:9})});act(.4,u=>F3.film('burst',x+12,8,22,40,.06+u*.9,{p:P3.ice,sm:.3}));act(.4,u=>F3.mark(x-6,0,70,0,P3.ice,{u}));for(let i=0;i<5;i++)act(.3,u=>F3.rib([[x+10+u*90,(i-2)*6,22+(i-2)*7*(1+u)],[x+40+u*130,(i-2)*8,22+(i-2)*12*(1+u)]],2.4,P3.steel,{ty:1,al:1-u}),i*.015);S3.light(x+10,24,'#58c4ff',2.2);burst(x+4,GY-22,12,'ice',{sp:200,a0:-1.3,a1:1.3});num('PHẢN ĐÒN!',HX()+4,GY-62,'#7fe9ff',12,.8);tune([880,1320],.06)};
 // ---------- everything else that used to be flat
 const EP=c=>P3[c]?c:SP[c]?c:'light';
-on.boss=(f0=>v=>{f0(v);const f=g.boss();if(!f||v.chief)return;const t0=T,c=(BKIT[f.k]||['','dust'])[1],p=SP[c]?c:'dust',X_=()=>Math.min(f.x,206)+14;let hit=0;
- act(1.5,(u,t)=>{if(f.hp<=0)return;const k=Math.min(1,t/.62);f.leap=k<1?(1-k*k)*3.4:0;if(k<1)F3.mark(X_(),f.y,20+34*k,6,P3.shadow,{al:.9*k});else if(!hit){hit=1;blast3(X_(),f.y,74,p,{toss:0,sh:.9,n:22,d:1.1,pw:1.3,cd:2.4});freeze=Math.max(freeze,.07);beep(52,.5,.12,'sawtooth',24)}if(t>.62&&t<1.5){const q=(t-.62)/.88;F3.mark(X_(),f.y,60+90*q,0,P3[p],{u:q,al:1-q})}})})(on.boss);
+// a boss shows its face first, then crashes down
+const FACE={hiepsi:'#d8482a',gau:'#6a9a2a',cay:'#4a9a3a',nhenchua:'#8a4ad8',phale:'#a85ae8',anubis:'#c8922a',vua:'#c89a2a',yeti:'#3a9ad8',mamut:'#3a8ac8',daithiensu:'#d8a83a',bachtuoc:'#2a9ac8',vuabien:'#2ab0a0',quyvuong:'#c8281e',echtinh:'#5ab02a',mangxa:'#3aa04a',comay:'#b8822a',hoangdemay:'#3a8ad8',mengoai:'#9a3ad0',hoden:'#6a3ad8',manxanh:'#2a5ad8',nguoiviet:'#2ab08a',trex:'#7a9a2a',banhkem:'#e85aa0',nuhoang:'#d83a98',bong:'#6a3ab8'};
+const EYES=['#ffd24a','#ffc83a','#ffb02a','#ffb02a','#ff8a2a','#6ad8ff','#8aff6a','#c86aff','#8af0ff','#ffd23a','#c8ff3a','#ffd24a','#ff6ad8','#ff7a1a','#fff0a0'];
+const face=n=>'f/p_'+n+'.webp'+VER,seenF={},preF=n=>{if(!seenF[n]){seenF[n]=new Image;seenF[n].src=face(n)}};
+const showF=(n,t,s)=>{document.getElementById('vs')?.remove();const e=document.createElement('div');e.id='vs';e.style.setProperty('--c',FACE[n]||'#d8481e');e.innerHTML=`<div class="bg"></div><div class="bd"></div><div class="im"><img src="${face(n)}" alt=""></div><div class="tx"><b>BOSS</b><h3>${t}</h3><p>${s}</p></div>`;$('view').append(e);setTimeout(()=>e.remove(),1400)};
+on.boss=(f0=>v=>{f0(v);const f=g.boss();if(!f||v.chief)return;const c=(BKIT[f.k]||['','dust'])[1],p=SP[c]?c:'dust',X_=()=>Math.min(f.x,206)+14,own=f.k!=='bong',dl=own?1.15:0;let hit=0;
+ if(own){intro=null;freeze=Math.max(freeze,dl);showF(f.k,BOSSES[f.k].n,BOSSES[f.k].t||'')}f.leap=3.4;
+ act(1.5,(u,t)=>{if(f.hp<=0)return;const k=Math.min(1,t/.62);f.leap=k<1?(1-k*k)*3.4:0;if(k<1)F3.mark(X_(),f.y,20+34*k,6,P3.shadow,{al:.9*k});else if(!hit){hit=1;blast3(X_(),f.y,74,p,{toss:0,sh:.9,n:22,d:1.1,pw:1.3,cd:2.4});freeze=Math.max(freeze,.07);beep(52,.5,.12,'sawtooth',24)}if(t>.62&&t<1.5){const q=(t-.62)/.88;F3.mark(X_(),f.y,60+90*q,0,P3[p],{u:q,al:1-q})}},dl)})(on.boss);
+on.stage=(f0=>v=>{f0(v);for(const n of[bossAt(v.n),bossAt(v.n+1)])if(BOSSES[n])preF(n);if(g.canTrial?.())preF('h'+Math.min(14,g.s.form+1))})(on.stage);
+on.evo=v=>{flashT=.5;big(`Thành ${EVO[v.e][0]}!`,v,`Mới: ${FORMP[v.e]}`,`<div class="pt" style="--c:${EYES[v.e]}"><img src="${face('h'+v.e)}" alt=""></div>`);tune([392,494,587,784,988],.1)};
 on.shield=()=>{say('KHIÊN QUỶ','#7fe9ff',12,.8);act(.6,u=>{F3.ball(HX(),3,22,30+8*out_(u),P3.ice,{md:0,al:fade(u,.1,.6)});F3.mark(HX(),0,60,0,P3.ice,{u})});S3.light(HX(),24,'#58c4ff',1.8)};
 on.ghost=v=>{act(.42,u=>{const at=u=>[v.x+(v.tx-v.x)*u,v.y+(v.ty-v.y)*u,16+Math.sin(u*3.14)*18],p=at(u);F3.ball(p[0],p[1],p[2],4,P3.dark,{md:2});F3.rib([.3,.2,.1,0].map(s=>at(Math.max(0,u-s))),4,P3.dark,{ty:1,al:.9,fade:s=>s})});hit3({x:v.tx,y:v.ty},'dark',.7,.4)};
 on.knife=v=>{act(.26,u=>{const x=HX()+16+u*215;F3.thing('spike',x,v.y,14,.34,{rz:-Math.PI/2,c:'#c8d8ff',gl:.6});F3.rib([[x-52,v.y,14],[x-20,v.y,14],[x,v.y,14]],3.2,P3.steel,{ty:0,fade:s=>s})})};
