@@ -25,10 +25,10 @@ h1,h2,p{margin:0;font-weight:400}
 #st{position:absolute;top:70px;left:8px;pointer-events:none;font-size:23px;line-height:1;text-shadow:2px 2px 0 var(--line),-1px -1px 0 var(--line),1px -1px 0 var(--line),-1px 1px 0 var(--line)}
 #pips{display:inline-flex;gap:3px;margin-left:7px;vertical-align:2px}
 #pips i{width:9px;height:9px;background:#45203a;border:2px solid var(--line)}#pips i.on{background:var(--gold)}#pips i.bo{width:15px;background:#7a1830}#pips i.bo.on{background:var(--red)}
-#boss{position:absolute;top:116px;left:9px;width:min(46%,196px);pointer-events:none}
+#boss{position:absolute;top:42px;right:9px;width:min(45%,196px);pointer-events:none}
 #boss .bar{height:20px;box-shadow:0 0 0 2px var(--gold)}#boss .bar b{line-height:16px;font-size:18px}
 #boss .tm{height:6px;border:0;margin-top:3px}#boss .tm i{background:var(--gold)}
-#again{position:absolute;right:6px;top:42px;background:var(--red);border:3px solid var(--line);padding:7px 11px;font-size:22px}
+#again{position:absolute;left:6px;bottom:6px;background:var(--red);border:3px solid var(--line);padding:7px 11px;font-size:22px}
 #pop{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:7px;text-align:center;background:#170d20d9;padding:12px;pointer-events:none}
 #pop.full{position:fixed;z-index:5;pointer-events:auto;background:#170d20ee}
 #pop h2{font-size:40px;line-height:.95;color:var(--gold)}#pop p{font-size:24px;max-width:18em}
@@ -77,3 +77,4 @@ nav button{position:relative;height:50px;background:var(--panel);font-size:20px;
 #ask{position:fixed;inset:0;z-index:6;background:#170d20ee;display:grid;place-content:center;justify-items:center;gap:13px;padding:18px;text-align:center;font-size:25px}
 #ask .bt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}#ask .grid{width:min(92vw,420px)}#ask h2{font-size:34px;color:var(--gold)}
 @media(max-height:640px){#sk button{height:46px}nav button{height:44px}#quest{min-height:36px}#subs button{height:36px}}
+@media(max-width:374px){nav button{font-size:18px}#subs button{font-size:18px}}
