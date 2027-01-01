@@ -257,7 +257,7 @@ class Game{
    for(const f of T){let d=this.atk()*pow*(f.boss?1:1+.15*this.sp('mob'));if(k.z&&f.mk===COMBO[k.z].m){d*=COMBO[k.z].x;f.mk=0;n++;if(k.z==='bolt')f.stun=Math.max(f.stun,f.boss?.3:1)}if(k.exec&&!f.boss&&!f.el&&f.hp<f.max*k.exec)d=Math.max(d,f.hp*1.01);this.hit(f,d,false,true);
     if(f.hp>0){if(k.m&&this.opened('combo')){f.mk=k.m;f.mkT=7}if(k.stun)f.stun=Math.max(f.stun,f.boss?k.stun*.3:k.stun);if(k.push&&!f.boss)f.x+=k.push;if(k.pull&&!f.boss)f.x=Math.min(f.x,(this.hx||HERO_X)+30+this.rnd()*34)}}
    if(n){S.n.combo++;const q=COMBO[k.z];if(k.z==='bite')this.hp=Math.min(mh,this.hp+mh*.12*(this.mode==='maze'?.4:1));if(k.z==='light')this.cd[slot]*=.65;if(k.z==='fire')for(const f of this.live())if(f.x<EDGE-20&&!f.hide&&!T.includes(f))this.hit(f,this.atk()*pow*.5,false,true);this.addRage(4);this.emit('combo',{z:k.z,n})}};
-  strike();const tw=aw>2;if(k.ticks||tw)this.dots.push({n:(k.ticks||1)*(tw?2:1)-1,t:.4,fn:strike,i});return true}
+  const tw=aw>2,N=(k.ticks||1)*(tw?2:1),late=SKHIT[k.k]||0;if(!late)strike();if(late||N>1)this.dots.push({n:late?N:N-1,t:late||.4,fn:strike,i});return true}
  // the machine plays pairs in order: mark first, then set it off
  autoSkill(L,B){if(this.autoT>0)return;const S=this.s.slots,o=this.slotsOpen(),near=L.filter(f=>f.x<EDGE-40),hp=this.hp/this.maxhp();let best=-1,bp=0;
   for(let q=0;q<o;q++){const k=SKILLS[S[q]];if(!k||this.cd[q]>0)continue;let p=0;

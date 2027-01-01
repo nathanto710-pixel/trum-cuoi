@@ -7,15 +7,15 @@ const lin=h=>new T3.Color(h);
 // a place on the old flat screen (x, lane) -> the spot on the ground seen there
 const g2w=(x,y,o=new T3.Vector3())=>{const sx=x-145,sy=-61.5-y,Y=sy*cp-F*sp,Z=-sy*sp-F*cp,t=-HC/Y;return o.set(sx*t,0,ZC+Z*t)};
 const shared={uRim:{value:new T3.Color('#ffe2b8')},uSky:{value:new T3.Color('#bfe2ff')}};
-const mat=(o={})=>{const m=new T3.MeshStandardMaterial({roughness:.6,metalness:0,envMapIntensity:.3,...o});m.userData.u={uFl:{value:0},uGl:{value:1.5},uEd:{value:1},uSt:{value:1.22},uFc:{value:new T3.Color('#ffffff')},...shared};
+const mat=(o={})=>{const m=new T3.MeshStandardMaterial({roughness:.6,metalness:0,envMapIntensity:.3,...o});m.userData.u={uFl:{value:0},uTn:{value:0},uGl:{value:1.5},uEd:{value:1},uSt:{value:1.22},uFc:{value:new T3.Color('#ffffff')},...shared};
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
   s.vertexShader='attribute vec4 aC;attribute vec4 aM;varying vec4 vC;varying vec4 vM;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC=aC;vM=aM;');
-  s.fragmentShader='varying vec4 vC;varying vec4 vM;uniform float uFl;uniform float uGl;uniform vec3 uFc;uniform vec3 uRim;uniform vec3 uSky;uniform float uEd;uniform float uSt;\n'+s.fragmentShader
+  s.fragmentShader='varying vec4 vC;varying vec4 vM;uniform float uFl;uniform float uTn;uniform float uGl;uniform vec3 uFc;uniform vec3 uRim;uniform vec3 uSky;uniform float uEd;uniform float uSt;\n'+s.fragmentShader
    .replace('#include <color_fragment>','vec3 cc=pow(vC.rgb,vec3(2.35));cc=max(vec3(0.),mix(vec3(dot(cc,vec3(.3,.59,.11))),cc,uSt));diffuseColor.rgb*=cc;')
    .replace('#include <roughnessmap_fragment>','float roughnessFactor=vC.a;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vM.x;')
    .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=cc*vM.y*uGl;')
    .replace('#include <output_fragment>',`{float nv=clamp(dot(normal,normalize(vViewPosition)),0.,1.),fr=smoothstep(.45,.95,1.-nv);vec3 wn=inverseTransformDirection(normal,viewMatrix);float sd=max(0.,-wn.x*.75+wn.y*.45+.1);outgoingLight+=(cc*.8+.12)*fr*(uRim*sd*.75+uSky*max(0.,wn.x*.8)*.3)*uEd;outgoingLight*=mix(1.,.55,smoothstep(.55,.0,nv)*(1.-min(1.,sd*1.6)));if(!(outgoingLight.r+outgoingLight.g+outgoingLight.b<1e3))outgoingLight=cc*.08;}
-    outgoingLight=mix(outgoingLight,uFc,uFl);\n#include <output_fragment>`)};
+    outgoingLight=mix(outgoingLight,uFc*mix(1.,dot(outgoingLight,vec3(.4,.5,.3))*1.9+.1,uTn),uFl);\n#include <output_fragment>`)};
  m.customProgramCacheKey=()=>'clay';return m};
 const load=async k=>{if(packs[k])return packs[k];return packs[k]=(async()=>{const b=await(await fetch('m/'+k+'.bin'+(R3.ver||''))).arrayBuffer();for(const[n,q]of Object.entries(meta[k])){const g=new T3.BufferGeometry(),A=(a,s,nr)=>new T3.BufferAttribute(a,s,nr);
   const P=new Int16Array(b,q.p,q.n*4),p=new Float32Array(q.n*3);for(let i=0;i<q.n;i++)for(let j=0;j<3;j++)p[i*3+j]=P[i*4+j]*q.s;const N=new Int8Array(b,q.N,q.n*4),nn=new Int8Array(q.n*4);nn.set(N);

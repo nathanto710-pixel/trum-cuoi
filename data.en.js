@@ -151,6 +151,8 @@ const COUNT=n=>n<=10?[16,24,28,34,38,42,46,50,56,62][n-1]:Math.round(Math.min(13
 const COMBO={smash:{m:'ice',n:'Ice Break',x:2.6,d:'Smash frozen enemies: 2.6x damage'},fire:{m:'poison',n:'Toxic Blast',x:2.4,d:'Burn poisoned enemies: 2.4x, hits the pack'},bolt:{m:'wet',n:'Conduct',x:2.3,d:'Shock wet enemies: 2.3x and stun'},bite:{m:'bleed',n:'Drain',x:2.2,d:'Bite bleeding enemies: 2.2x, heal 12% HP'},slash:{m:'bind',n:'Execute',x:2.7,d:'Slash bound enemies: 2.7x damage'},light:{m:'curse',n:'Purge',x:2.3,d:'Shine on cursed enemies: 2.3x, faster cooldown'}};
 const MARK={ice:'Frozen',poison:'Poisoned',wet:'Wet',bleed:'Bleeding',bind:'Bound',curse:'Cursed'},ZED={smash:'Smash',fire:'Fire',bolt:'Bolt',bite:'Bite',slash:'Slash',light:'Holy'},zOf=m=>Object.keys(COMBO).find(z=>COMBO[z].m===m);
 // b = stolen from that boss, at = learned on reaching that stage. Damage is worked out below from waiting time and reach, so none is ever useless
+// how long a skill takes before its blow lands, in seconds (the 3D pictures fill this in)
+const SKHIT={};
 const SKILLS=[
  {n:'Ground Stomp',b:'vuaga',cd:8,z:'smash',stun:1,k:'wave',d:'Hits all, 1 second stun'},
  {n:'Bull Rush',b:'bo',cd:10,z:'smash',stun:.5,push:30,k:'dash',d:'Charge in, knock the pack away'},

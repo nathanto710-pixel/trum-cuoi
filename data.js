@@ -150,6 +150,8 @@ const COUNT=n=>n<=10?[16,24,28,34,38,42,46,50,56,62][n-1]:Math.round(Math.min(13
 const COMBO={smash:{m:'ice',n:'Vỡ Băng',x:2.6,d:'Đập quái đang đóng băng: đau gấp 2,6'},fire:{m:'poison',n:'Nổ Độc',x:2.4,d:'Đốt quái trúng độc: đau gấp 2,4, lan cả đàn'},bolt:{m:'wet',n:'Dẫn Điện',x:2.3,d:'Giật quái đang ướt: đau gấp 2,3 và choáng'},bite:{m:'bleed',n:'Hút Cạn',x:2.2,d:'Cắn quái đang chảy máu: đau gấp 2,2, hồi 12% máu'},slash:{m:'bind',n:'Xử Trảm',x:2.7,d:'Chém quái đang bị trói: đau gấp 2,7'},light:{m:'curse',n:'Thanh Tẩy',x:2.3,d:'Chiếu sáng quái bị nguyền: đau gấp 2,3, hồi chiêu nhanh'}};
 const MARK={ice:'Đóng băng',poison:'Trúng độc',wet:'Ướt',bleed:'Chảy máu',bind:'Bị trói',curse:'Bị nguyền'},ZED={smash:'Đập',fire:'Lửa',bolt:'Sét',bite:'Cắn',slash:'Chém',light:'Thánh'},zOf=m=>Object.keys(COMBO).find(z=>COMBO[z].m===m);
 // b = stolen from that boss, at = learned on reaching that stage. Damage is worked out below from waiting time and reach, so none is ever useless
+// how long a skill takes before its blow lands, in seconds (the 3D pictures fill this in)
+const SKHIT={};
 const SKILLS=[
  {n:'Giậm Đất',b:'vuaga',cd:8,z:'smash',stun:1,k:'wave',d:'Đánh cả đàn, choáng 1 giây'},
  {n:'Cú Húc',b:'bo',cd:10,z:'smash',stun:.5,push:30,k:'dash',d:'Lao tới, hất văng cả đàn'},
