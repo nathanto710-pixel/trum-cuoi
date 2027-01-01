@@ -1,0 +1,44 @@
+// The 3D stage: loads the sculpted models, lights them, moves their bones. Knows nothing about the rules.
+const R3=(()=>{
+const T3=THREE,F=461,PITCH=.295,cp=Math.cos(PITCH),sp=Math.sin(PITCH),HC=61.5*cp+F*sp,ZC=F*cp-61.5*sp,V=290;
+T3.ColorManagement.enabled=true;
+let gl,scene,cam,meta=null,sun,hemi,pl,W=0,H=0,vh=247,lite=false,now=0,ready=false;const packs={},geos={},insts=new Map(),pools={},LOADS=[];
+const lin=h=>new T3.Color(h);
+// a place on the old flat screen (x, lane) -> the spot on the ground seen there
+const g2w=(x,y,o=new T3.Vector3())=>{const sx=x-145,sy=-61.5-y,Y=sy*cp-F*sp,Z=-sy*sp-F*cp,t=-HC/Y;return o.set(sx*t,0,ZC+Z*t)};
+const shared={uRim:{value:new T3.Color('#ffe2b8')},uSky:{value:new T3.Color('#bfe2ff')}};
+const mat=(o={})=>{const m=new T3.MeshStandardMaterial({roughness:.6,metalness:0,envMapIntensity:.42,...o});m.userData.u={uFl:{value:0},uFc:{value:new T3.Color('#ffffff')},...shared};
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
+  s.vertexShader='attribute vec4 aC;attribute vec4 aM;varying vec4 vC;varying vec4 vM;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvC=aC;vM=aM;');
+  s.fragmentShader='varying vec4 vC;varying vec4 vM;uniform float uFl;uniform vec3 uFc;uniform vec3 uRim;uniform vec3 uSky;\n'+s.fragmentShader
+   .replace('#include <color_fragment>','vec3 cc=pow(vC.rgb,vec3(2.35));cc=max(vec3(0.),mix(vec3(dot(cc,vec3(.3,.59,.11))),cc,1.22));diffuseColor.rgb*=cc;')
+   .replace('#include <roughnessmap_fragment>','float roughnessFactor=vC.a;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vM.x;')
+   .replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=cc*vM.y*1.1;')
+   .replace('#include <output_fragment>',`{float fr=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.6);vec3 wn=inverseTransformDirection(normal,viewMatrix);outgoingLight+=(cc*.55+.1)*fr*(uRim*max(0.,.25-wn.x*.9)+uSky*max(0.,wn.y)*.55)*1.25;}
+    outgoingLight=mix(outgoingLight,uFc,uFl);\n#include <output_fragment>`)};
+ m.customProgramCacheKey=()=>'clay';return m};
+const load=async k=>{if(packs[k])return packs[k];return packs[k]=(async()=>{const b=await(await fetch('m/'+k+'.bin'+(R3.ver||''))).arrayBuffer();for(const[n,q]of Object.entries(meta[k])){const g=new T3.BufferGeometry(),A=(a,s,nr)=>new T3.BufferAttribute(a,s,nr);
+  const P=new Int16Array(b,q.p,q.n*4),p=new Float32Array(q.n*3);for(let i=0;i<q.n;i++)for(let j=0;j<3;j++)p[i*3+j]=P[i*4+j]*q.s;const N=new Int8Array(b,q.N,q.n*4),nn=new Int8Array(q.n*4);nn.set(N);
+  g.setAttribute('position',A(p,3));const nf=new Float32Array(q.n*3);for(let i=0;i<q.n;i++)for(let j=0;j<3;j++)nf[i*3+j]=N[i*4+j]/127;g.setAttribute('normal',A(nf,3));
+  g.setAttribute('aC',A(new Uint8Array(b,q.c,q.n*4),4,true));g.setAttribute('aM',A(new Uint8Array(b,q.m,q.n*4),4,true));g.setAttribute('skinIndex',A(new Uint8Array(b,q.i,q.n*4),4));g.setAttribute('skinWeight',A(new Uint8Array(b,q.w,q.n*4),4,true));g.setIndex(A(new Uint16Array(b,q.f,q.k),1));
+  g.boundingSphere=new T3.Sphere(new T3.Vector3(0,40,0),200);let sg=null;if(q.sk){sg=new T3.BufferGeometry();for(const a of['position','normal','skinIndex','skinWeight'])sg.setAttribute(a,g.attributes[a]);sg.setIndex(A(new Uint16Array(b,q.sf,q.sk),1));sg.boundingSphere=g.boundingSphere}geos[n]={g,q,sg}}ready=true;for(const f of LOADS)f(k)})()};
+const packOf=n=>/^h\d+$/.test(n)?n:Object.keys(meta||{}).find(k=>meta[k][n]);
+const has=n=>{if(geos[n])return true;const p=meta&&packOf(n);if(p)load(p);return false};
+const SHM=new T3.MeshBasicMaterial({colorWrite:false,depthWrite:false});
+// one living copy of a model
+const make=n=>{const{g,q}=geos[n],bs=[],by={};q.b.forEach((b,i)=>{const o=new T3.Bone(),p=b[1]>=0?q.b[b[1]]:null;o.position.set(b[2]-(p?p[2]:0),b[3]-(p?p[3]:0),b[4]-(p?p[4]:0));o.userData.r=o.position.clone();if(p)bs[b[1]].add(o);bs.push(o);by[b[0]]=o});
+ const inv=q.b.map(b=>new T3.Matrix4().makeTranslation(-b[2],-b[3],-b[4])),m=new T3.SkinnedMesh(g,mat({skinning:undefined})),grp=new T3.Group();m.add(bs[0]);m.bind(new T3.Skeleton(bs,inv),new T3.Matrix4());m.frustumCulled=false;m.receiveShadow=true;const body=new T3.Group();body.add(m);let sd=m;if(geos[n].sg){sd=new T3.SkinnedMesh(geos[n].sg,SHM);sd.bind(m.skeleton,new T3.Matrix4());sd.frustumCulled=false;body.add(sd)}sd.castShadow=true;grp.add(body);return{n,grp,body,m,sd,b:by,u:m.material.userData.u,h:q.hi[1],seen:0}};
+const stat=n=>{const m=new T3.Mesh(geos[n].g,mat());m.castShadow=true;return m};
+const take=(key,n)=>{let e=insts.get(key);if(e&&e.n!==n){drop(key);e=null}if(!e){e=(pools[n]||=[]).pop()||make(n);scene.add(e.grp);e.grp.visible=true;e.st={};insts.set(key,e)}e.seen=now;return e};
+const drop=key=>{const e=insts.get(key);if(!e)return;scene.remove(e.grp);if(e.held){e.b.handR?.remove(e.held);e.held=null;e.hk=null}pools[e.n].push(e);insts.delete(key)};
+const init=async cv=>{gl=new T3.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});gl.outputEncoding=T3.sRGBEncoding;gl.toneMapping=T3.ACESFilmicToneMapping;gl.toneMappingExposure=.98;gl.shadowMap.enabled=true;gl.shadowMap.type=T3.PCFSoftShadowMap;
+ scene=new T3.Scene();cam=new T3.PerspectiveCamera();cam.matrixAutoUpdate=true;cam.position.set(0,HC,ZC);cam.rotation.x=-PITCH;scene.add(cam);
+ // soft studio light for reflections
+ const es=new T3.Scene(),pm=new T3.PMREMGenerator(gl),bl=(c,i,x,y,z,w,h)=>{const m=new T3.Mesh(new T3.PlaneGeometry(w,h),new T3.MeshBasicMaterial({color:lin(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+ const dome=new T3.Mesh(new T3.SphereGeometry(50,24,16),new T3.ShaderMaterial({side:1,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 p;void main(){float h=normalize(p).y;gl_FragColor=vec4(mix(vec3(.34,.3,.3),mix(vec3(.9,.86,.8),vec3(.45,.68,1.),smoothstep(0.,.8,h)),smoothstep(-.25,.1,h)),1.);}'}));es.add(dome);bl('#fff2dc',9,-18,24,14,14,10);bl('#dcecff',3,24,10,10,8,16);scene.environment=pm.fromScene(es,.03).texture;
+ hemi=new T3.HemisphereLight('#dff0ff','#8a7a60',.32);scene.add(hemi);sun=new T3.DirectionalLight('#ffe9c8',2.0);sun.position.set(-130,260,170);sun.target.position.set(0,0,-20);scene.add(sun,sun.target);sun.castShadow=true;const sc=sun.shadow;sc.mapSize.set(1536,1536);sc.camera.left=-215;sc.camera.right=215;sc.camera.top=170;sc.camera.bottom=-150;sc.camera.near=40;sc.camera.far=620;sc.bias=-.0006;sc.normalBias=.9;sc.radius=3;
+ pl=new T3.PointLight('#ffb060',0,190,1.4);scene.add(pl);
+ const r=await fetch('models.json'+(R3.ver||''));meta=await r.json();await Promise.all([load('props'),load('land')]);return true};
+const size=(w,h,d)=>{W=w;H=h;gl.setPixelRatio(d);gl.setSize(w,h,false);vh=h/w*V;const n=20,s=n/F;cam.projectionMatrix.makePerspective(-145*s,145*s,(vh-123.5)*s,-123.5*s,n,1900);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()};
+const sweep=()=>{for(const[k,e]of insts)if(e.seen!==now)drop(k)};
+return{T3,load,has,make,stat,take,drop,init,size,sweep,g2w,mat,geos,insts,LOADS,get scene(){return scene},get cam(){return cam},get gl(){return gl},get meta(){return meta},get pl(){return pl},get sun(){return sun},get hemi(){return hemi},shared,get vh(){return vh},tick(){now++},F,HC,ZC,V,cp,sp,lin}})();

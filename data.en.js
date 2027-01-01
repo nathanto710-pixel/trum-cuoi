@@ -90,7 +90,7 @@ const BOSSES={
  hiepsi:{n:'Knight of Light',hp:1.05,atk:1.1,cd:2.9,reach:56,bw:20,mv:['slam','sig','combo'],adds:1,t:'Three slashes in a row'},
  gau:{n:'Bear King',hp:1.1,atk:1.25,cd:2.9,reach:58,bw:24,mv:['slam','sig','weak','combo'],adds:0,t:'Stands tall and claws'},
  cay:{n:'Tree God',hp:1.5,atk:1.05,cd:3.1,reach:60,bw:24,mv:['sig','slam','charge'],adds:1,t:'Roots up, break it in time'},
- nhenchua:{n:'Spider Queen',hp:1.15,atk:1.15,cd:2.7,reach:72,bw:36,mv:['slam','sig','weak','combo'],adds:1,t:'Shows the egg on her belly, tap it'},
+ nhenchua:{n:'Spider Queen',hp:1.15,atk:1.15,cd:2.7,reach:72,bw:36,mv:['slam','sig','weak','combo'],adds:1,t:'Carries her whole nest under her belly'},
  phale:{n:'Crystal Giant',hp:1.6,atk:1.2,cd:3.2,reach:74,bw:38,mv:['charge','sig','slam'],adds:0,t:'Very thick crystal shield'},
  saucat:{n:'Sand Worm',hp:1.2,atk:1.3,cd:2.8,reach:62,bw:28,mv:['slam','sig','weak'],adds:1,t:'Two bites back to back'},
  anubis:{n:'God Anubis',hp:1.45,atk:1.3,cd:2.7,reach:56,bw:20,mv:['combo','sig','slam','weak'],adds:1,t:'Goes mad at low HP'},
@@ -117,45 +117,10 @@ const BOSSES={
  banhkem:{n:'Giant Cake',hp:3.2,atk:1.95,cd:2.6,reach:78,bw:38,mv:['slam','sig','weak','charge'],adds:1,t:'Sweet, and wants to eat you back'},
  nuhoang:{n:'Candy Queen',hp:3.3,atk:2.1,cd:2.1,reach:60,bw:20,mv:['sig','combo','charge','sig','slam','weak'],adds:1,t:'Big smile, bigger punches'},
  bong:{n:'Your own shadow',hp:1.1,atk:1.1,cd:2.6,reach:54,bw:16,mv:['slam','sig','combo'],adds:0,t:'Beat it to take a new form'}};
-// how hard the tricks are: speed = base + reg per region + nth per repeat + mad, never over cap (or its own limit); pain multiplies every hit from a miss, one trick never takes more than most of full health
-const SIGT={base:1.15,reg:.07,nth:.2,mad:.2,cap:2.5,pain:1.6,most:.9,heal:.012,hatch:3,lim:{mash:1.6,rise:1.6,fall:1.4},duel:.4};
-// one trick per boss. k is how it is played:
-// objs = tap things before they go off, pick = find the right one, order = tap in order, bar = stop the pointer, mash = tap fast,
-// hold = keep a finger down, release = let go at the right moment, duel = wait for the signal, rush = block a charge, beat = tap each ring
-const SIGS={
- vuaga:{k:'objs',n:'Egg Nest',h:'Smash the eggs before they hatch!',sp:'x_egg',num:4,life:3.4,miss:'hatch'},
- bo:{k:'rush',n:'Yard Charge',h:'Tap when it reaches you!',num:1,v:250},
- hiepsi:{k:'order',n:'Seal of Light',h:'Tap 1, 2, 3 in order',num:3,show:1,sp:'s2'},
- gau:{k:'mash',n:'Bear Hug',h:'Tap fast to break free!',need:13,T:4},
- cay:{k:'objs',n:'Healing Fruit',h:'Pick the fruit or it heals!',sp:'x_fruit',num:4,life:6,all:1,miss:'heal'},
- nhenchua:{k:'objs',n:'Silk Cocoon',h:'Trapped! Tap to cut each thread',sp:'x_strand',num:5,life:4.6,all:1,bind:1,miss:'hit'},
- phale:{k:'order',n:'Crystal Vein',h:'Break them from smallest up',num:4,show:0,sp:'s6',grow:1},
- saucat:{k:'pick',n:'Into the Sand',h:'Which mound shakes the most?',num:3,hide:1,sp:'x_mound'},
- anubis:{k:'bar',n:'Soul Scale',h:'Stop the needle in the light, 3 times',need:3},
- rong:{k:'hold',n:'Sea of Fire',h:'HOLD the screen to shield!',T:3.4},
- vua:{k:'duel',n:'Quick Draw',h:'Wait for SLASH, then tap',win:.62},
- yeti:{k:'objs',n:'Ice Rain',h:'Tap the ice before it lands!',sp:'x_ice',num:6,life:2.1,fall:1,gap:.42,miss:'hit'},
- mamut:{k:'rush',n:'Triple Trample',h:'Block all three!',num:3,v:210},
- daithiensu:{k:'pick',n:'Mirage',h:'Look closely, which is real?',num:3,hide:1,swap:1},
- mattroi:{k:'order',n:'Sun Memory',h:'Remember the order, tap it back',num:4,show:0,mem:1,sp:'s14'},
- bachtuoc:{k:'objs',n:'Black Ink',h:'Hit the arms poking out of the ink!',sp:'s15',num:7,life:1.5,gap:.5,rise:1,ink:1,miss:'hit'},
- vuabien:{k:'release',n:'Rising Tide',h:'Hold, let go in the light zone',need:2},
- chobadau:{k:'beat',n:'Three Jaws',h:'Tap the head that lights up',num:7},
- quyvuong:{k:'mix',of:['duel','bar','pick','hold','order']},
- echtinh:{k:'mash',n:'Swallowed',h:'You are in its belly! Tap fast!',need:13,T:4.6},
- mangxa:{k:'beat',n:'Five Heads',h:'Tap the head that lights up',num:9,hs:5},
- comay:{k:'bar',n:'Steam Valve',h:'Release in the light zone, 4 times',need:4},
- hoangdemay:{k:'order',n:'Secret Code',h:'Remember the order, tap it back',num:5,show:0,mem:1,sp:'s22'},
- mengoai:{k:'pick',n:'Hypnosis',h:'Look closely, which is real?',num:3,hide:1,swap:1},
- hoden:{k:'hold',n:'Into the Void',h:'HOLD to hang on!',T:4.2,suck:1},
- manxanh:{k:'objs',n:'Ad Storm',h:'Close all the ads!',sp:'x_pop',num:8,life:1.8,gap:.42,rise:1,miss:'hit'},
- nguoiviet:{k:'mix',of:['v1','v2','v3','v4','v5','v6','v7']},
- trex:{k:'side',n:'Stomp',h:'Tap the OTHER half to dodge!',num:5},
- nuilua:{k:'objs',n:'Lava Rain',h:'Break the lava rocks before they land!',sp:'x_lava',num:8,life:2,fall:1,gap:.4,miss:'hit'},
- banhkem:{k:'swipe',n:'Cut the Cake',h:'SWIPE the way the arrow points!',num:5},
- nuhoang:{k:'mix',of:['n1','n2','n3','n4']},
- bong:{k:'duel',n:'Duel',h:'Wait for SLASH, then tap',win:.7}};
-const MIXED={n1:{k:'swipe',n:'Candy Cane Dance',h:'SWIPE the way the arrow points!',num:6},n2:{k:'side',n:'Giant Candy Rain',h:'Tap the OTHER half to dodge!',num:6},n3:{k:'pick',n:'Candy Box',h:'Look closely, which is real?',num:3,hide:1,swap:1},n4:{k:'order',n:'Secret Recipe',h:'Remember the order, tap it back',num:5,show:0,mem:1,sp:'s30'},v1:{k:'duel',n:'Delete File',h:'Wait for SLASH, then tap',win:.46},v2:{k:'objs',n:'Release the Bugs',h:'Squash all the bugs!',sp:'x_pop',num:9,life:1.7,gap:.38,rise:1,miss:'hit'},v3:{k:'order',n:'Command Line',h:'Remember the order, tap it back',num:5,show:0,mem:1,sp:'s26'},v4:{k:'release',n:'Loading',h:'Hold, let go in the light zone',need:3},v5:{k:'mash',n:'Frozen',h:'Tap fast until it unfreezes!',need:14,T:4.7},v6:{k:'pick',n:'Copy, Paste',h:'Look closely, which is real?',num:3,hide:1,swap:1},v7:{k:'bar',n:'Number Tweak',h:'Stop the needle in the light, 3 times',need:3},duel:{k:'duel',n:'Slash or Die',h:'Wait for SLASH, then tap',win:.5},bar:{k:'bar',n:'Judgement',h:'Stop the needle in the light, 3 times',need:3},pick:{k:'pick',n:'Three Shadows',h:'Look closely, which is real?',num:3,hide:1,swap:1},hold:{k:'hold',n:'Hellfire',h:'HOLD to shield!',T:3.4},order:{k:'order',n:'Old Ritual',h:'Remember the order, tap it back',num:4,show:0,mem:1,sp:'s18'}};
+// a boss special: pain multiplies it, most = the largest share of full health one may take
+const SIGT={pain:1.6,most:.9};
+// the special blow of every boss, by name; a list means it takes turns
+const SIGS={vuaga:'Egg Nest',bo:'Yard Charge',hiepsi:'Seal of Light',gau:'Bear Hug',cay:'Healing Fruit',nhenchua:'Silk Cocoon',phale:'Crystal Vein',saucat:'Into the Sand',anubis:'Soul Scale',rong:'Sea of Fire',vua:'Quick Draw',yeti:'Ice Rain',mamut:'Triple Trample',daithiensu:'Mirage',mattroi:'Sun Memory',bachtuoc:'Black Ink',vuabien:'Rising Tide',chobadau:'Three Jaws',quyvuong:['Slash or Die','Judgement','Three Shadows','Hellfire','Old Ritual'],echtinh:'Swallowed',mangxa:'Five Heads',comay:'Steam Valve',hoangdemay:'Secret Code',mengoai:'Hypnosis',hoden:'Into the Void',manxanh:'Ad Storm',nguoiviet:['Delete File','Release the Bugs','Command Line','Loading','Frozen','Copy, Paste','Number Tweak'],trex:'Stomp',nuilua:'Lava Rain',banhkem:'Cut the Cake',nuhoang:['Candy Cane Dance','Giant Candy Rain','Candy Box','Secret Recipe'],bong:'Duel'};
 const REGIONS=[
  {n:'Farm',s:'It starts with a few chickens',e:'fire',m:['ga','heo','cho','bu','nong','cung','gac'],b:{3:'vuaga',6:'bo',10:'hiepsi'}},
  {n:'Old Forest',s:'The whole forest is asleep',e:'poison',m:['slime','soi','nam','ong','tieuphu'],b:{5:'gau',10:'cay'}},
@@ -266,7 +231,7 @@ const SOULS=[
  {k:'boss',n:'Boss Hunter Soul',t:'boss damage',u:'%',v:10,c:12,g:1.22},{k:'skill',n:'Wizard Soul',t:'skill damage',u:'%',v:12,c:12,g:1.2},
  {k:'cdmg',n:'Assassin Soul',t:'crit damage',u:'%',v:15,c:14,g:1.21},{k:'gold',n:'Greedy Soul',t:'gold',u:'%',v:10,c:10,g:1.2},
  {k:'exp',n:'Student Soul',t:'EXP',u:'%',v:8,c:10,g:1.22},{k:'rage',n:'Rebel Soul',t:'rage gain',u:'%',v:6,c:16,g:1.35,max:25},
- {k:'guard',n:'Reflex Soul',t:'chance to auto block bosses',u:'%',v:3,c:25,g:1.45,max:20},{k:'away',n:'Worker Soul',t:'offline gold',u:'%',v:10,c:16,g:1.3,max:30}];
+ {k:'guard',n:'Reflex Soul',t:'chance to counter a boss blow',u:'%',v:3,c:25,g:1.45,max:20},{k:'away',n:'Worker Soul',t:'offline gold',u:'%',v:10,c:16,g:1.3,max:30}];
 const CORES=[{k:'atk',n:'Mark of Ruin',t:'attack',u:'%',v:25},{k:'hp',n:'Mark of Life',t:'HP',u:'%',v:25},{k:'gold',n:'Mark of Gold',t:'gold',u:'%',v:20},{k:'exp',n:'Mark of Wisdom',t:'EXP',u:'%',v:15},{k:'start',n:'Mark of Time',t:'start stage after rebirth',u:'',v:2,max:20}];
 const COSV=20;   // every costume bought also gives this much power for good
 const COSTUMES=[
@@ -287,17 +252,17 @@ const QUESTS=[
  {t:'Raise Attack to 5',p:s=>s.up.atk,m:5,go:'stat',a:'up:atk'},{t:'Raise HP to 5',p:s=>s.up.hp,m:5,go:'stat',a:'up:hp'},top_(2,'Clear stage 1-2'),{t:'Use Shuriken 2 times',p:s=>s.n.sk,m:2,el:'#sk [data-s="0"]',gem:20},{...top_(3,'Beat Chicken King at 1-3'),gem:30,it:{book:12}},{t:'Upgrade skill slots 2 times',p:s=>s.n.sup,m:2,go:'skill',a:'sup',gem:20},
  {t:'Reach Lv.10, take a new form',p:s=>s.form,m:1,go:'evo',a:'trial',gem:50},top_(5,'Clear stage 1-5'),{t:'Equip Twin Blades',p:s=>s.wpn.includes('dao')||cnt(s.wm)>(s.wm.gay||0)?1:0,m:1,go:'wp',a:'wield:dao',gem:20},{...top_(6,'Beat Mad Bull at 1-6'),gem:40},{t:'Upgrade Souls 3 times',p:s=>cnt(s.soul),m:3,go:'soul',a:'soul:atk',gem:20},
  {t:'Open a chest once',p:s=>s.n.pull,m:1,go:'chest',a:'open',gem:60},{t:'Enhance a weapon 3 times',p:s=>s.n.enh,m:3,go:'wp',a:'enh',gem:20,it:{stone:20}},{t:'Spend 5 Potential points',p:s=>cnt(s.pt),m:5,go:'pt',a:'pt:str',gem:20},{t:'Trigger 3 combos',p:s=>s.n.combo,m:3,go:'skill',a:'best',gem:40},{...top_(10,'Beat the Knight at 1-10'),gem:80},
- {t:'Clear 1 dungeon floor',p:s=>s.n.dun,m:1,go:'dun',a:'dun:',gem:50},{t:'Reach floor 2 of the Endless Tower',p:s=>s.tower,m:1,go:'tower',a:'climb',gem:60},{t:'Use Demon Form once',p:s=>s.n.rage,m:1,el:'#rage',gem:30},{t:'Recruit 1 minion',p:s=>recruits(s),m:1,go:'pet',gem:40},{t:'Learn 3 talents',p:s=>cnt(s.tree),m:3,go:'tree',a:'node',gem:20},{t:'Block bosses 3 times',p:s=>s.n.guard,m:3,how:'guard',gem:30},
+ {t:'Clear 1 dungeon floor',p:s=>s.n.dun,m:1,go:'dun',a:'dun:',gem:50},{t:'Reach floor 2 of the Endless Tower',p:s=>s.tower,m:1,go:'tower',a:'climb',gem:60},{t:'Use Demon Form once',p:s=>s.n.rage,m:1,el:'#rage',gem:30},{t:'Recruit 1 minion',p:s=>recruits(s),m:1,go:'pet',gem:40},{t:'Learn 3 talents',p:s=>cnt(s.tree),m:3,go:'tree',a:'node',gem:20},{t:'Counter a boss 3 times',p:s=>s.n.guard,m:3,how:'guard',gem:30},
  {t:'Buy 1 costume',p:s=>s.cos.length,m:1,go:'cos',a:'cos:0',gem:60},{t:'Hatch 1 spirit',p:s=>Object.keys(s.sp).length,m:1,go:'spirit',a:'hatch:1',gem:50,it:{egg:2}},{...top_(15,'Beat Bear King at 2-5'),gem:80},{t:'Merge gear 3 times',p:s=>s.n.merge,m:3,go:'wp',a:'mergeall',gem:60},{t:'Roll bonus stats once',p:s=>Object.keys(s.opt).length,m:1,go:'opt',a:'roll',gem:50,it:{dice:5}},
  {t:'Fight the World Boss',p:s=>s.raid.best,m:1,go:'raid',a:'raid',gem:50},{...top_(20,'Beat Tree God at 2-10'),gem:100},{t:'Send 1 general to battle',p:s=>s.genOn.length,m:1,go:'gen',a:'setgen',gem:60},{t:'Socket 1 rune in gear',p:s=>Object.keys(s.sock).length,m:1,go:'rune',a:'putr',gem:50,it:{rune:2}},{...top_(25,'Beat Spider Queen at 3-5'),gem:100},{t:'Trigger 50 combos',p:s=>s.n.combo,m:50,go:'skill',gem:80},{t:'Clear 5 Maze rooms',p:s=>s.mzBest,m:5,go:'maze',a:'maze',gem:80},{t:'Beat 1 wanted boss',p:s=>s.n.hunt,m:1,go:'hunt',a:'hunt:0',gem:60},
  {...top_(30,'Beat Crystal Giant at 3-10'),gem:120},{t:'Rebirth for the first time',p:s=>s.reb,m:1,go:'reb',a:'reb',gem:200},{t:'Drink 3 demon potions',p:s=>s.brew,m:3,go:'shop',a:'drink',gem:100},{t:'Place 3 seals',p:s=>s.grid.filter(a=>a).length,m:3,go:'seal',a:'fills',gem:80},{...top_(40,'Beat God Anubis at 4-10'),gem:200},{t:'Build Throne level 2',p:s=>s.cas.throne||0,m:2,go:'castle',a:'build:throne',gem:100},{t:'Clear 12 Maze rooms',p:s=>s.mzBest,m:12,go:'maze',a:'maze',gem:120},
  {...top_(50,'Beat Human King at 5-10'),gem:250},{t:'Get a 3 star general',p:s=>Math.max(0,...Object.values(s.gen).map(genStar)),m:3,go:'gen',gem:150},{t:'Clear 10 Nightmares',p:s=>cnt(s.nm),m:10,go:'castle',a:'night:',gem:200},{...top_(60,'Beat Mammoth at 6-10'),gem:300},{t:'Beat 20 wanted bosses',p:s=>s.n.hunt,m:20,go:'hunt',gem:250},{...top_(70,'Beat Sun God at 7-10'),gem:400},{t:'Clear 20 Maze rooms',p:s=>s.mzBest,m:20,go:'maze',gem:250},{...top_(80,'Beat Sea King at 8-10'),gem:400},
  {...top_(90,'Beat Old Demon Lord at 9-10'),gem:600},{t:'Trigger 2000 combos',p:s=>s.n.combo,m:2000,go:'skill',gem:400},{...top_(100,'Beat the Hydra at 10-10'),gem:800},{...top_(110,'Beat Machine Emperor at 11-10'),gem:800},{...top_(120,'Beat Black Hole at 12-10'),gem:800},{...top_(130,'Beat The Game Maker at 13-10'),gem:1000},{...top_(140,'Beat Volcano Lord at 14-10'),gem:1000},{...top_(150,'Beat Candy Queen at 15-10'),gem:2000},...Array.from({length:30},(_,i)=>({...top_(160+i*10,'Clear stage '+((15+i)%15+1)+'-10 '+'★'.repeat(1+Math.floor(i/15))),gem:1000}))];
 const QV=7;   // the path was rewritten here: an old save starts at the first quest it has not done
-const DAILY=[{k:'kill',t:'Beat 400 enemies',m:400,gem:20},{k:'boss',t:'Beat 8 bosses',m:8,gem:20},{k:'up',t:'Upgrade stats 30 times',m:30,gem:15},{k:'guard',t:'Block 5 times',m:5,gem:25},{k:'dun',t:'Play dungeons 3 times',m:3,gem:25}];
+const DAILY=[{k:'kill',t:'Beat 400 enemies',m:400,gem:20},{k:'boss',t:'Beat 8 bosses',m:8,gem:20},{k:'up',t:'Upgrade stats 30 times',m:30,gem:15},{k:'guard',t:'Counter 20 times',m:20,gem:25},{k:'dun',t:'Play dungeons 3 times',m:3,gem:25}];
 const ACHIEVE=[
  {k:'kill',t:'Enemies beaten',v:s=>s.n.kill,s:[100,1000,5000,20000,1e5,5e5]},{k:'boss',t:'Bosses beaten',v:s=>s.n.boss,s:[5,25,100,400,1500]},{k:'top',t:'Highest stage',v:s=>s.top,s:[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,175,200,225,250,275,300,350,400,450]},
- {k:'lv',t:'Level',v:s=>s.lv,s:[10,50,100,150,200,300,400,500]},{k:'combo',t:'Combos',v:s=>s.n.combo,s:[10,100,500,2000,10000]},{k:'wm',t:'Weapon mastery levels',v:s=>Object.values(s.wm).reduce((a,n)=>a+wmLv(n),0),s:[2,6,12,20,35,56]},{k:'guard',t:'Perfect blocks',v:s=>s.n.guard,s:[10,50,200,1000]},{k:'brk',t:'Boss charges broken',v:s=>s.n.brk,s:[5,25,100,400]},
+ {k:'lv',t:'Level',v:s=>s.lv,s:[10,50,100,150,200,300,400,500]},{k:'combo',t:'Combos',v:s=>s.n.combo,s:[10,100,500,2000,10000]},{k:'wm',t:'Weapon mastery levels',v:s=>Object.values(s.wm).reduce((a,n)=>a+wmLv(n),0),s:[2,6,12,20,35,56]},{k:'guard',t:'Boss blows countered',v:s=>s.n.guard,s:[10,50,200,1000]},{k:'brk',t:'Boss charges broken',v:s=>s.n.brk,s:[5,25,100,400]},
  {k:'hunt',t:'Wanted bosses beaten',v:s=>s.n.hunt,s:[3,15,50,150,400]},{k:'night',t:'Nightmares cleared',v:s=>sum({a:0,...s.nm}),s:[3,10,25,50,90]},{k:'med',t:'Medal stars',v:s=>Object.values(s.med).reduce((a,m)=>a+medN(m),0),s:[5,15,30,50,81]},{k:'tower',t:'Tower floors',v:s=>s.tower,s:[5,15,30,50,80,120]},{k:'elite',t:'Elites beaten',v:s=>s.n.elite,s:[10,100,500,2000]},{k:'pet',t:'Minions recruited',v:s=>recruits(s),s:[3,10,20,37,47,57,67,77]},{k:'pull',t:'Chests opened',v:s=>s.n.pull,s:[5,25,100,400]},{k:'reb',t:'Rebirth',v:s=>s.reb,s:[1,3,5,10,20]},{k:'play',t:'Hours played',v:s=>Math.floor(s.play/3600),s:[1,5,20,60]}];
 const LOGIN=[30,40,50,60,80,100,200];
 // elements: a gem in each gear slot; the one in the weapon decides what the hero's blows are made of
@@ -309,8 +274,8 @@ const elem=k=>ELEM.find(e=>e.k===k),foeOf=k=>ELEM.find(e=>e.beat===k);
 // relics change how a fight goes, they are not just bigger numbers
 const RELICS=[
  {n:'Hourglass',d:l=>`Adds ${4*l} seconds to boss fights`},{n:'Vampire Fang',d:l=>`Each hit heals ${(.3*l).toFixed(1)}% HP`},{n:'Golden Egg',d:l=>`${3*l}% of enemies drop 5x gold`},{n:'Phoenix Feather',d:l=>`Revive once per stage with ${20*l}% HP`},
- {n:'Pack Bell',d:l=>`Minions hit harder by ${40*l}%`},{n:'Wind Boots',d:l=>`Run faster by ${12*l}%`},{n:'Hawk Eye',d:l=>`Block window longer by ${(.05*l).toFixed(2)} seconds`},{n:'Fury Mark',d:l=>`Start stages with ${8*l}% rage`},
- {n:'Old Claw',d:l=>`Full-power hits strike more enemies: ${l} `},{n:'Forbidden Book',d:l=>`Skills recharge faster by ${4*l}%`},{n:'Broken Crown',d:l=>`Blocks and weak spots hurt more by ${25*l}%`},{n:'Dragon Heart',d:l=>`Demon Form lasts longer by ${l} seconds`}];
+ {n:'Pack Bell',d:l=>`Minions hit harder by ${40*l}%`},{n:'Wind Boots',d:l=>`Run faster by ${12*l}%`},{n:'Hawk Eye',d:l=>`Counter chance against bosses + ${3*l}%`},{n:'Fury Mark',d:l=>`Start stages with ${8*l}% rage`},
+ {n:'Old Claw',d:l=>`Full-power hits strike more enemies: ${l} `},{n:'Forbidden Book',d:l=>`Skills recharge faster by ${4*l}%`},{n:'Broken Crown',d:l=>`Counters hit harder by ${25*l}%`},{n:'Dragon Heart',d:l=>`Demon Form lasts longer by ${l} seconds`}];
 const RELMAX=5,relCost=l=>[12,20,40,80,150][l];
 // ---- points from levels: one a level, spent by hand, the limit grows with the form
 const PTS=[{k:'str',n:'Might',i:'i_atk',b:'atk',v:2,t:'attack'},{k:'vit',n:'Vitality',i:'i_hp',b:'hp',v:2,t:'HP'},{k:'hit',n:'Edge',i:'cdmg',b:'cdmg',v:2,t:'crit damage'},{k:'wis',n:'Mind',i:'s2',b:'skill',v:2,t:'skill damage'},{k:'luck',n:'Luck',i:'i_gold',b:'gold',v:2,t:'gold'}],ptCap=f=>15+12*f;
@@ -318,7 +283,7 @@ const PTS=[{k:'str',n:'Might',i:'i_atk',b:'atk',v:2,t:'attack'},{k:'vit',n:'Vita
 const TREE=[{k:'f',n:'Fury',c:'r5',l:[
   {k:'f1',n:'Burning Anger',m:15,at:0,v:6,d:v=>`+${v}% attack`},{k:'f2',n:'Kill Point',m:10,at:5,v:10,d:v=>`+${v}% crit damage`},{k:'f3',n:'Double Strike',m:5,at:12,v:5,d:v=>`${v}% chance to hit again`},{k:'f4',n:'Magic Power',m:10,at:17,v:8,d:v=>`+${v}% skill damage`},{k:'f5',n:'Cleave',m:3,at:26,v:1,d:v=>`Full hits strike more enemies: ${v} `},{k:'f6',n:'Finisher',m:5,at:32,v:15,d:v=>`+${v}% to bosses under 30% HP`},{k:'f7',n:'BERSERK',m:1,at:42,v:1,d:()=>'+50% attack, -25% HP'}]},
  {k:'l',n:'Undying',c:'r1',l:[
-  {k:'l1',n:'Thick Skin',m:15,at:0,v:6,d:v=>`+${v}% HP`},{k:'l2',n:'Rebirth Flesh',m:10,at:5,v:15,d:v=>`+${v}% regen`},{k:'l3',n:'Lifesteal',m:5,at:12,v:2,d:v=>`Each hit heals ${v/10}% HP`},{k:'l4',n:'God Eye',m:5,at:17,v:4,d:v=>`Block window longer by ${v/100} seconds`},{k:'l5',n:'Stubborn',m:5,at:24,v:7,d:v=>`Failed boss tricks hurt less by ${v}%`},{k:'l6',n:'Thorns',m:5,at:30,v:40,d:v=>`When hit, reflect ${v}% attack`},{k:'l7',n:'LAST STAND',m:1,at:38,v:1,d:()=>'Less HP, more damage, up to +80%'}]},
+  {k:'l1',n:'Thick Skin',m:15,at:0,v:6,d:v=>`+${v}% HP`},{k:'l2',n:'Rebirth Flesh',m:10,at:5,v:15,d:v=>`+${v}% regen`},{k:'l3',n:'Lifesteal',m:5,at:12,v:2,d:v=>`Each hit heals ${v/10}% HP`},{k:'l4',n:'God Eye',m:5,at:17,v:4,d:v=>`Counter chance against bosses + ${v}%`},{k:'l5',n:'Stubborn',m:5,at:24,v:7,d:v=>`Boss specials hurt less by ${v}%`},{k:'l6',n:'Thorns',m:5,at:30,v:40,d:v=>`When hit, reflect ${v}% attack`},{k:'l7',n:'LAST STAND',m:1,at:38,v:1,d:()=>'Less HP, more damage, up to +80%'}]},
  {k:'g',n:'Greed',c:'r4',l:[
   {k:'g1',n:'Holey Pocket',m:15,at:0,v:8,d:v=>`+${v}% gold`},{k:'g2',n:'Quick Study',m:10,at:5,v:6,d:v=>`+${v}% EXP`},{k:'g3',n:'Good Nose',m:5,at:12,v:20,d:v=>`More loot: ${v}%`},{k:'g4',n:'Smart Sleep',m:5,at:17,v:20,d:v=>`+${v}% offline gold`},{k:'g5',n:'Call Elites',m:5,at:22,v:12,d:v=>`${v}% chance of an extra elite`},{k:'g6',n:'Roll Dice',m:5,at:30,v:10,d:v=>`${v}% double dice and eggs`},{k:'g7',n:'GOLDEN HOUR',m:1,at:38,v:1,d:()=>'Triple gold for 12 seconds each minute'}]}];
 const NODE=Object.fromEntries(TREE.flatMap(b=>b.l.map(n=>[n.k,{...n,br:b}])));
@@ -352,10 +317,10 @@ const brewCost=n=>5+2*n,BREWV=1;
 const ROOM=[{k:'throne',n:'Throne',i:'c_throne',max:40,c:l=>3+2*l,v:2},{k:'gold',n:'Gold Vault',i:'i_gold',max:20,c:l=>2+l},{k:'soul',n:'Graveyard',i:'c_soul',max:20,c:l=>2+l,h:(l,t)=>l*12*1.055**t},{k:'stone',n:'Forge',i:'c_stone',max:20,c:l=>2+l,h:(l,t)=>l*3*1.03**t},{k:'book',n:'Library',i:'c_book',max:20,c:l=>2+l,h:(l,t)=>l*1.2*1.02**t},{k:'dust',n:'Relic Workshop',i:'c_dust',max:20,c:l=>3+l,h:l=>l*.8},{k:'gem',n:'Diamond Mine',i:'c_gem',max:20,c:l=>4+2*l,h:l=>l*1.5}],CASH=12;
 // Nightmare: all the bosses of a region one after another on a single bar of health, harder every time
 const nightLv=(r,t)=>38+3*r+5*t,nightPay=(r,t)=>3+Math.floor(r/2)+2*t;
-// the streak: every good guard or beaten trick adds, a miss or a death takes 3 away. Never saved
-const STK={max:10,atk:.05,def:.03,pay:.06,miss:3};
+// the streak: every boss blow turned back adds one, every blow taken removes one, a death takes 3. Never saved. BLK = how often a blow is turned back
+const STK={max:10,atk:.05,def:.03,pay:.06},BLK=.45;
 // three medals a boss, kept for good: beaten, no trick missed, under 30 seconds
-const MEDAL=[{b:1,t:'Beat it'},{b:2,t:'No trick failed'},{b:4,t:'Done in 30 seconds'}],MEDV=2,medN=m=>(m&1)+(m>>1&1)+(m>>2&1);
+const MEDAL=[{b:1,t:'Beat it'},{b:2,t:'Above half HP'},{b:4,t:'Done in 30 seconds'}],MEDV=2,medN=m=>(m&1)+(m>>1&1)+(m>>2&1);
 // when each page of the menu opens (farthest stage reached)
 const OPEN={skill:1,pet:2,store:3,daily:3,ach:3,gear:4,arm:4,acc:4,book:4,wp:4,soul:6,chest:7,pt:8,dun:9,tower:10,chal:10,relic:10,tree:12,cos:13,spirit:14,opt:16,raid:18,gen:20,rune:22,maze:26,hunt:28,shop:28,reb:30,core:30,seal:34,castle:40};
 // where things used to open: someone who already had a page keeps it

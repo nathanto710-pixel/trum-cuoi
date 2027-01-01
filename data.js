@@ -89,7 +89,7 @@ const BOSSES={
  hiepsi:{n:'Hiệp Sĩ Ánh Sáng',hp:1.05,atk:1.1,cd:2.9,reach:56,bw:20,mv:['slam','sig','combo'],adds:1,t:'Chém ba nhát liền tay'},
  gau:{n:'Gấu Chúa',hp:1.1,atk:1.25,cd:2.9,reach:58,bw:24,mv:['slam','sig','weak','combo'],adds:0,t:'Đứng dựng lên cào'},
  cay:{n:'Thần Cây',hp:1.5,atk:1.05,cd:3.1,reach:60,bw:24,mv:['sig','slam','charge'],adds:1,t:'Gồng rễ, phải phá kịp'},
- nhenchua:{n:'Nữ Hoàng Nhện',hp:1.15,atk:1.15,cd:2.7,reach:72,bw:36,mv:['slam','sig','weak','combo'],adds:1,t:'Lộ trứng trên bụng, chạm vào đó'},
+ nhenchua:{n:'Nữ Hoàng Nhện',hp:1.15,atk:1.15,cd:2.7,reach:72,bw:36,mv:['slam','sig','weak','combo'],adds:1,t:'Ôm cả ổ trứng dưới bụng'},
  phale:{n:'Khổng Lồ Pha Lê',hp:1.6,atk:1.2,cd:3.2,reach:74,bw:38,mv:['charge','sig','slam'],adds:0,t:'Khiên pha lê rất dày'},
  saucat:{n:'Sâu Cát',hp:1.2,atk:1.3,cd:2.8,reach:62,bw:28,mv:['slam','sig','weak'],adds:1,t:'Đớp liền hai phát'},
  anubis:{n:'Thần Anubis',hp:1.45,atk:1.3,cd:2.7,reach:56,bw:20,mv:['combo','sig','slam','weak'],adds:1,t:'Yếu máu là nổi điên'},
@@ -116,45 +116,10 @@ const BOSSES={
  banhkem:{n:'Bánh Kem Khổng Lồ',hp:3.2,atk:1.95,cd:2.6,reach:78,bw:38,mv:['slam','sig','weak','charge'],adds:1,t:'Ngọt ngào và muốn ăn lại người ta'},
  nuhoang:{n:'Nữ Hoàng Kẹo',hp:3.3,atk:2.1,cd:2.1,reach:60,bw:20,mv:['sig','combo','charge','sig','slam','weak'],adds:1,t:'Cười rất tươi, đánh rất đau'},
  bong:{n:'Bóng của chính mình',hp:1.1,atk:1.1,cd:2.6,reach:54,bw:16,mv:['slam','sig','combo'],adds:0,t:'Hạ nó để lên dạng mới'}};
-// how hard the tricks are: speed = base + reg per region + nth per repeat + mad, never over cap (or its own limit); pain multiplies every hit from a miss, one trick never takes more than most of full health
-const SIGT={base:1.15,reg:.07,nth:.2,mad:.2,cap:2.5,pain:1.6,most:.9,heal:.012,hatch:3,lim:{mash:1.6,rise:1.6,fall:1.4},duel:.4};
-// one trick per boss. k is how it is played:
-// objs = tap things before they go off, pick = find the right one, order = tap in order, bar = stop the pointer, mash = tap fast,
-// hold = keep a finger down, release = let go at the right moment, duel = wait for the signal, rush = block a charge, beat = tap each ring
-const SIGS={
- vuaga:{k:'objs',n:'Ổ Trứng',h:'Đập trứng trước khi nở!',sp:'x_egg',num:4,life:3.4,miss:'hatch'},
- bo:{k:'rush',n:'Húc Xuyên Sân',h:'Nó lao tới thì chạm!',num:1,v:250},
- hiepsi:{k:'order',n:'Ấn Ánh Sáng',h:'Chạm theo số 1, 2, 3',num:3,show:1,sp:'s2'},
- gau:{k:'mash',n:'Ôm Chặt',h:'Chạm liên tục để thoát!',need:13,T:4},
- cay:{k:'objs',n:'Quả Hồi Sinh',h:'Hái quả, không nó hồi máu!',sp:'x_fruit',num:4,life:6,all:1,miss:'heal'},
- nhenchua:{k:'objs',n:'Kén Tơ',h:'Bị trói! Chạm đứt từng sợi',sp:'x_strand',num:5,life:4.6,all:1,bind:1,miss:'hit'},
- phale:{k:'order',n:'Mạch Pha Lê',h:'Đập từ cái nhỏ nhất',num:4,show:0,sp:'s6',grow:1},
- saucat:{k:'pick',n:'Chui Xuống Cát',h:'Ụ nào rung mạnh nhất?',num:3,hide:1,sp:'x_mound'},
- anubis:{k:'bar',n:'Cân Linh Hồn',h:'Dừng kim ở vùng sáng, 3 lần',need:3},
- rong:{k:'hold',n:'Biển Lửa',h:'GIỮ TAY trên màn hình để chắn!',T:3.4},
- vua:{k:'duel',n:'Rút Kiếm',h:'Chờ hiện CHÉM rồi mới chạm',win:.62},
- yeti:{k:'objs',n:'Mưa Băng',h:'Chạm vỡ băng trước khi rơi trúng!',sp:'x_ice',num:6,life:2.1,fall:1,gap:.42,miss:'hit'},
- mamut:{k:'rush',n:'Ba Lượt Giày Xéo',h:'Chặn đủ ba lượt!',num:3,v:210},
- daithiensu:{k:'pick',n:'Ảo Ảnh',h:'Nhìn kỹ, đâu là thật?',num:3,hide:1,swap:1},
- mattroi:{k:'order',n:'Trí Nhớ Mặt Trời',h:'Nhớ thứ tự sáng rồi chạm lại',num:4,show:0,mem:1,sp:'s14'},
- bachtuoc:{k:'objs',n:'Mực Đen',h:'Đập vòi ló lên trong mực!',sp:'s15',num:7,life:1.5,gap:.5,rise:1,ink:1,miss:'hit'},
- vuabien:{k:'release',n:'Sóng Dâng',h:'Giữ tay, thả ra khi vào vùng sáng',need:2},
- chobadau:{k:'beat',n:'Ba Hàm',h:'Đầu nào sáng thì chạm đầu đó',num:7},
- quyvuong:{k:'mix',of:['duel','bar','pick','hold','order']},
- echtinh:{k:'mash',n:'Nuốt Trọn',h:'Trong bụng nó! Chạm liên tục!',need:13,T:4.6},
- mangxa:{k:'beat',n:'Năm Cái Đầu',h:'Đầu nào sáng thì chạm đầu đó',num:9,hs:5},
- comay:{k:'bar',n:'Van Hơi Nước',h:'Xả van ở vùng sáng, 4 lần',need:4},
- hoangdemay:{k:'order',n:'Mật Mã',h:'Nhớ thứ tự sáng rồi chạm lại',num:5,show:0,mem:1,sp:'s22'},
- mengoai:{k:'pick',n:'Thôi Miên',h:'Nhìn kỹ, đâu là thật?',num:3,hide:1,swap:1},
- hoden:{k:'hold',n:'Hút Vào Hư Không',h:'GIỮ TAY để bám trụ!',T:4.2,suck:1},
- manxanh:{k:'objs',n:'Bão Quảng Cáo',h:'Tắt hết quảng cáo!',sp:'x_pop',num:8,life:1.8,gap:.42,rise:1,miss:'hit'},
- nguoiviet:{k:'mix',of:['v1','v2','v3','v4','v5','v6','v7']},
- trex:{k:'side',n:'Giẫm Đạp',h:'Chạm nửa BÊN KIA để né chân!',num:5},
- nuilua:{k:'objs',n:'Mưa Đá Lửa',h:'Đập vỡ đá lửa trước khi rơi trúng!',sp:'x_lava',num:8,life:2,fall:1,gap:.4,miss:'hit'},
- banhkem:{k:'swipe',n:'Cắt Bánh',h:'VUỐT theo hướng mũi tên!',num:5},
- nuhoang:{k:'mix',of:['n1','n2','n3','n4']},
- bong:{k:'duel',n:'Đấu Tay Đôi',h:'Chờ hiện CHÉM rồi mới chạm',win:.7}};
-const MIXED={n1:{k:'swipe',n:'Múa Gậy Kẹo',h:'VUỐT theo hướng mũi tên!',num:6},n2:{k:'side',n:'Mưa Kẹo Khổng Lồ',h:'Chạm nửa BÊN KIA để né!',num:6},n3:{k:'pick',n:'Hộp Kẹo',h:'Nhìn kỹ, đâu là thật?',num:3,hide:1,swap:1},n4:{k:'order',n:'Công Thức Bí Mật',h:'Nhớ thứ tự sáng rồi chạm lại',num:5,show:0,mem:1,sp:'s30'},v1:{k:'duel',n:'Xóa File',h:'Chờ hiện CHÉM rồi mới chạm',win:.46},v2:{k:'objs',n:'Thả Bọ',h:'Đập hết bọ!',sp:'x_pop',num:9,life:1.7,gap:.38,rise:1,miss:'hit'},v3:{k:'order',n:'Dòng Lệnh',h:'Nhớ thứ tự sáng rồi chạm lại',num:5,show:0,mem:1,sp:'s26'},v4:{k:'release',n:'Đang Tải',h:'Giữ tay, thả ra khi vào vùng sáng',need:3},v5:{k:'mash',n:'Treo Máy',h:'Chạm liên tục cho hết treo!',need:14,T:4.7},v6:{k:'pick',n:'Sao Chép, Dán',h:'Nhìn kỹ, đâu là thật?',num:3,hide:1,swap:1},v7:{k:'bar',n:'Chỉnh Số Liệu',h:'Dừng kim ở vùng sáng, 3 lần',need:3},duel:{k:'duel',n:'Chém Hay Chết',h:'Chờ hiện CHÉM rồi mới chạm',win:.5},bar:{k:'bar',n:'Phán Xét',h:'Dừng kim ở vùng sáng, 3 lần',need:3},pick:{k:'pick',n:'Ba Cái Bóng',h:'Nhìn kỹ, đâu là thật?',num:3,hide:1,swap:1},hold:{k:'hold',n:'Lửa Địa Ngục',h:'GIỮ TAY để chắn!',T:3.4},order:{k:'order',n:'Nghi Lễ Cũ',h:'Nhớ thứ tự sáng rồi chạm lại',num:4,show:0,mem:1,sp:'s18'}};
+// a boss special: pain multiplies it, most = the largest share of full health one may take
+const SIGT={pain:1.6,most:.9};
+// the special blow of every boss, by name; a list means it takes turns
+const SIGS={vuaga:'Ổ Trứng',bo:'Húc Xuyên Sân',hiepsi:'Ấn Ánh Sáng',gau:'Ôm Chặt',cay:'Quả Hồi Sinh',nhenchua:'Kén Tơ',phale:'Mạch Pha Lê',saucat:'Chui Xuống Cát',anubis:'Cân Linh Hồn',rong:'Biển Lửa',vua:'Rút Kiếm',yeti:'Mưa Băng',mamut:'Ba Lượt Giày Xéo',daithiensu:'Ảo Ảnh',mattroi:'Trí Nhớ Mặt Trời',bachtuoc:'Mực Đen',vuabien:'Sóng Dâng',chobadau:'Ba Hàm',quyvuong:['Chém Hay Chết','Phán Xét','Ba Cái Bóng','Lửa Địa Ngục','Nghi Lễ Cũ'],echtinh:'Nuốt Trọn',mangxa:'Năm Cái Đầu',comay:'Van Hơi Nước',hoangdemay:'Mật Mã',mengoai:'Thôi Miên',hoden:'Hút Vào Hư Không',manxanh:'Bão Quảng Cáo',nguoiviet:['Xóa File','Thả Bọ','Dòng Lệnh','Đang Tải','Treo Máy','Sao Chép, Dán','Chỉnh Số Liệu'],trex:'Giẫm Đạp',nuilua:'Mưa Đá Lửa',banhkem:'Cắt Bánh',nuhoang:['Múa Gậy Kẹo','Mưa Kẹo Khổng Lồ','Hộp Kẹo','Công Thức Bí Mật'],bong:'Đấu Tay Đôi'};
 const REGIONS=[
  {n:'Trang Trại',s:'Bắt đầu từ mấy con gà',e:'fire',m:['ga','heo','cho','bu','nong','cung','gac'],b:{3:'vuaga',6:'bo',10:'hiepsi'}},
  {n:'Rừng Già',s:'Cả khu rừng đang ngủ',e:'poison',m:['slime','soi','nam','ong','tieuphu'],b:{5:'gau',10:'cay'}},
@@ -265,7 +230,7 @@ const SOULS=[
  {k:'boss',n:'Hồn Săn Trùm',t:'sát thương lên boss',u:'%',v:10,c:12,g:1.22},{k:'skill',n:'Hồn Phù Thủy',t:'sát thương chiêu',u:'%',v:12,c:12,g:1.2},
  {k:'cdmg',n:'Hồn Sát Thủ',t:'sát thương chí mạng',u:'%',v:15,c:14,g:1.21},{k:'gold',n:'Hồn Tham Lam',t:'vàng',u:'%',v:10,c:10,g:1.2},
  {k:'exp',n:'Hồn Học Trò',t:'kinh nghiệm',u:'%',v:8,c:10,g:1.22},{k:'rage',n:'Hồn Nổi Loạn',t:'tốc độ đầy nộ',u:'%',v:6,c:16,g:1.35,max:25},
- {k:'guard',n:'Hồn Phản Xạ',t:'cơ hội tự đỡ đòn boss',u:'%',v:3,c:25,g:1.45,max:20},{k:'away',n:'Hồn Chăm Chỉ',t:'vàng lúc vắng mặt',u:'%',v:10,c:16,g:1.3,max:30}];
+ {k:'guard',n:'Hồn Phản Xạ',t:'cơ hội phản đòn boss',u:'%',v:3,c:25,g:1.45,max:20},{k:'away',n:'Hồn Chăm Chỉ',t:'vàng lúc vắng mặt',u:'%',v:10,c:16,g:1.3,max:30}];
 const CORES=[{k:'atk',n:'Ấn Hủy Diệt',t:'sức đánh',u:'%',v:25},{k:'hp',n:'Ấn Bất Tử',t:'máu',u:'%',v:25},{k:'gold',n:'Ấn Hoàng Kim',t:'vàng',u:'%',v:20},{k:'exp',n:'Ấn Trí Tuệ',t:'kinh nghiệm',u:'%',v:15},{k:'start',n:'Ấn Thời Gian',t:'ải bắt đầu sau chuyển sinh',u:'',v:2,max:20}];
 const COSV=20;   // every costume bought also gives this much power for good
 const COSTUMES=[
@@ -286,17 +251,17 @@ const QUESTS=[
  {t:'Nâng Sức đánh lên 5',p:s=>s.up.atk,m:5,go:'stat',a:'up:atk'},{t:'Nâng Máu lên 5',p:s=>s.up.hp,m:5,go:'stat',a:'up:hp'},top_(2,'Qua ải 1-2'),{t:'Tung Phi Tiêu 2 lần',p:s=>s.n.sk,m:2,el:'#sk [data-s="0"]',gem:20},{...top_(3,'Hạ Vua Gà ở ải 1-3'),gem:30,it:{book:12}},{t:'Nâng ô chiêu 2 lần',p:s=>s.n.sup,m:2,go:'skill',a:'sup',gem:20},
  {t:'Lên Lv.10, đổi dạng mới',p:s=>s.form,m:1,go:'evo',a:'trial',gem:50},top_(5,'Qua ải 1-5'),{t:'Cầm Song Dao',p:s=>s.wpn.includes('dao')||cnt(s.wm)>(s.wm.gay||0)?1:0,m:1,go:'wp',a:'wield:dao',gem:20},{...top_(6,'Hạ Bò Điên ở ải 1-6'),gem:40},{t:'Nâng Linh hồn 3 lần',p:s=>cnt(s.soul),m:3,go:'soul',a:'soul:atk',gem:20},
  {t:'Mở rương 1 lượt',p:s=>s.n.pull,m:1,go:'chest',a:'open',gem:60},{t:'Cường hóa vũ khí 3 lần',p:s=>s.n.enh,m:3,go:'wp',a:'enh',gem:20,it:{stone:20}},{t:'Chia 5 điểm Tiềm năng',p:s=>cnt(s.pt),m:5,go:'pt',a:'pt:str',gem:20},{t:'Nổ combo 3 lần',p:s=>s.n.combo,m:3,go:'skill',a:'best',gem:40},{...top_(10,'Hạ Hiệp Sĩ ở ải 1-10'),gem:80},
- {t:'Qua 1 tầng hầm ngục',p:s=>s.n.dun,m:1,go:'dun',a:'dun:',gem:50},{t:'Lên tầng 2 Tháp Vô Tận',p:s=>s.tower,m:1,go:'tower',a:'climb',gem:60},{t:'Hóa quỷ 1 lần',p:s=>s.n.rage,m:1,el:'#rage',gem:30},{t:'Thu nhận 1 đệ tử',p:s=>recruits(s),m:1,go:'pet',gem:40},{t:'Học 3 thiên phú',p:s=>cnt(s.tree),m:3,go:'tree',a:'node',gem:20},{t:'Đỡ đòn boss 3 lần',p:s=>s.n.guard,m:3,how:'guard',gem:30},
+ {t:'Qua 1 tầng hầm ngục',p:s=>s.n.dun,m:1,go:'dun',a:'dun:',gem:50},{t:'Lên tầng 2 Tháp Vô Tận',p:s=>s.tower,m:1,go:'tower',a:'climb',gem:60},{t:'Hóa quỷ 1 lần',p:s=>s.n.rage,m:1,el:'#rage',gem:30},{t:'Thu nhận 1 đệ tử',p:s=>recruits(s),m:1,go:'pet',gem:40},{t:'Học 3 thiên phú',p:s=>cnt(s.tree),m:3,go:'tree',a:'node',gem:20},{t:'Phản đòn boss 3 lần',p:s=>s.n.guard,m:3,how:'guard',gem:30},
  {t:'Mua 1 trang phục',p:s=>s.cos.length,m:1,go:'cos',a:'cos:0',gem:60},{t:'Ấp 1 tinh linh',p:s=>Object.keys(s.sp).length,m:1,go:'spirit',a:'hatch:1',gem:50,it:{egg:2}},{...top_(15,'Hạ Gấu Chúa ở ải 2-5'),gem:80},{t:'Ghép trang bị 3 lần',p:s=>s.n.merge,m:3,go:'wp',a:'mergeall',gem:60},{t:'Đổ thuộc tính phụ 1 lần',p:s=>Object.keys(s.opt).length,m:1,go:'opt',a:'roll',gem:50,it:{dice:5}},
  {t:'Đánh Trùm thế giới',p:s=>s.raid.best,m:1,go:'raid',a:'raid',gem:50},{...top_(20,'Hạ Thần Cây ở ải 2-10'),gem:100},{t:'Cho 1 tướng ra trận',p:s=>s.genOn.length,m:1,go:'gen',a:'setgen',gem:60},{t:'Khảm 1 viên ngọc vào trang bị',p:s=>Object.keys(s.sock).length,m:1,go:'rune',a:'putr',gem:50,it:{rune:2}},{...top_(25,'Hạ Nữ Hoàng Nhện ở ải 3-5'),gem:100},{t:'Nổ combo 50 lần',p:s=>s.n.combo,m:50,go:'skill',gem:80},{t:'Qua 5 phòng Mê Cung',p:s=>s.mzBest,m:5,go:'maze',a:'maze',gem:80},{t:'Hạ 1 kẻ bị truy nã',p:s=>s.n.hunt,m:1,go:'hunt',a:'hunt:0',gem:60},
  {...top_(30,'Hạ Khổng Lồ Pha Lê ở ải 3-10'),gem:120},{t:'Chuyển sinh lần đầu',p:s=>s.reb,m:1,go:'reb',a:'reb',gem:200},{t:'Uống 3 bình thuốc quỷ',p:s=>s.brew,m:3,go:'shop',a:'drink',gem:100},{t:'Đặt 3 ấn lên bàn',p:s=>s.grid.filter(a=>a).length,m:3,go:'seal',a:'fills',gem:80},{...top_(40,'Hạ Thần Anubis ở ải 4-10'),gem:200},{t:'Xây Ngai Vàng cấp 2',p:s=>s.cas.throne||0,m:2,go:'castle',a:'build:throne',gem:100},{t:'Qua 12 phòng Mê Cung',p:s=>s.mzBest,m:12,go:'maze',a:'maze',gem:120},
  {...top_(50,'Hạ Vua Loài Người ở ải 5-10'),gem:250},{t:'Có tướng 3 sao',p:s=>Math.max(0,...Object.values(s.gen).map(genStar)),m:3,go:'gen',gem:150},{t:'Qua 10 Ác Mộng',p:s=>cnt(s.nm),m:10,go:'castle',a:'night:',gem:200},{...top_(60,'Hạ Voi Ma Mút ở ải 6-10'),gem:300},{t:'Hạ 20 kẻ bị truy nã',p:s=>s.n.hunt,m:20,go:'hunt',gem:250},{...top_(70,'Hạ Thần Mặt Trời ở ải 7-10'),gem:400},{t:'Qua 20 phòng Mê Cung',p:s=>s.mzBest,m:20,go:'maze',gem:250},{...top_(80,'Hạ Vua Biển ở ải 8-10'),gem:400},
  {...top_(90,'Hạ Quỷ Vương Cũ ở ải 9-10'),gem:600},{t:'Nổ combo 2000 lần',p:s=>s.n.combo,m:2000,go:'skill',gem:400},{...top_(100,'Hạ Mãng Xà ở ải 10-10'),gem:800},{...top_(110,'Hạ Hoàng Đế Máy ở ải 11-10'),gem:800},{...top_(120,'Hạ Hố Đen ở ải 12-10'),gem:800},{...top_(130,'Hạ Người Viết Game ở ải 13-10'),gem:1000},{...top_(140,'Hạ Chúa Núi Lửa ở ải 14-10'),gem:1000},{...top_(150,'Hạ Nữ Hoàng Kẹo ở ải 15-10'),gem:2000},...Array.from({length:30},(_,i)=>({...top_(160+i*10,'Qua ải '+((15+i)%15+1)+'-10 '+'★'.repeat(1+Math.floor(i/15))),gem:1000}))];
 const QV=7;   // the path was rewritten here: an old save starts at the first quest it has not done
-const DAILY=[{k:'kill',t:'Hạ 400 quái',m:400,gem:20},{k:'boss',t:'Hạ 8 trùm',m:8,gem:20},{k:'up',t:'Nâng chỉ số 30 lần',m:30,gem:15},{k:'guard',t:'Đỡ đòn 5 lần',m:5,gem:25},{k:'dun',t:'Đánh hầm ngục 3 lần',m:3,gem:25}];
+const DAILY=[{k:'kill',t:'Hạ 400 quái',m:400,gem:20},{k:'boss',t:'Hạ 8 trùm',m:8,gem:20},{k:'up',t:'Nâng chỉ số 30 lần',m:30,gem:15},{k:'guard',t:'Phản đòn 20 lần',m:20,gem:25},{k:'dun',t:'Đánh hầm ngục 3 lần',m:3,gem:25}];
 const ACHIEVE=[
  {k:'kill',t:'Hạ quái',v:s=>s.n.kill,s:[100,1000,5000,20000,1e5,5e5]},{k:'boss',t:'Hạ trùm',v:s=>s.n.boss,s:[5,25,100,400,1500]},{k:'top',t:'Ải cao nhất',v:s=>s.top,s:[10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,175,200,225,250,275,300,350,400,450]},
- {k:'lv',t:'Level',v:s=>s.lv,s:[10,50,100,150,200,300,400,500]},{k:'combo',t:'Nổ combo',v:s=>s.n.combo,s:[10,100,500,2000,10000]},{k:'wm',t:'Cấp thành thạo vũ khí',v:s=>Object.values(s.wm).reduce((a,n)=>a+wmLv(n),0),s:[2,6,12,20,35,56]},{k:'guard',t:'Đỡ đòn đúng lúc',v:s=>s.n.guard,s:[10,50,200,1000]},{k:'brk',t:'Phá thế gồng của boss',v:s=>s.n.brk,s:[5,25,100,400]},
+ {k:'lv',t:'Level',v:s=>s.lv,s:[10,50,100,150,200,300,400,500]},{k:'combo',t:'Nổ combo',v:s=>s.n.combo,s:[10,100,500,2000,10000]},{k:'wm',t:'Cấp thành thạo vũ khí',v:s=>Object.values(s.wm).reduce((a,n)=>a+wmLv(n),0),s:[2,6,12,20,35,56]},{k:'guard',t:'Phản đòn boss',v:s=>s.n.guard,s:[10,50,200,1000]},{k:'brk',t:'Phá thế gồng của boss',v:s=>s.n.brk,s:[5,25,100,400]},
  {k:'hunt',t:'Hạ kẻ bị truy nã',v:s=>s.n.hunt,s:[3,15,50,150,400]},{k:'night',t:'Qua Ác Mộng',v:s=>sum({a:0,...s.nm}),s:[3,10,25,50,90]},{k:'med',t:'Sao huy chương',v:s=>Object.values(s.med).reduce((a,m)=>a+medN(m),0),s:[5,15,30,50,81]},{k:'tower',t:'Tầng tháp',v:s=>s.tower,s:[5,15,30,50,80,120]},{k:'elite',t:'Hạ tinh anh',v:s=>s.n.elite,s:[10,100,500,2000]},{k:'pet',t:'Đệ tử thu nhận',v:s=>recruits(s),s:[3,10,20,37,47,57,67,77]},{k:'pull',t:'Mở rương',v:s=>s.n.pull,s:[5,25,100,400]},{k:'reb',t:'Chuyển sinh',v:s=>s.reb,s:[1,3,5,10,20]},{k:'play',t:'Giờ chơi',v:s=>Math.floor(s.play/3600),s:[1,5,20,60]}];
 const LOGIN=[30,40,50,60,80,100,200];
 // elements: a gem in each gear slot; the one in the weapon decides what the hero's blows are made of
@@ -308,8 +273,8 @@ const elem=k=>ELEM.find(e=>e.k===k),foeOf=k=>ELEM.find(e=>e.beat===k);
 // relics change how a fight goes, they are not just bigger numbers
 const RELICS=[
  {n:'Đồng Hồ Cát',d:l=>`Thêm ${4*l} giây đánh boss`},{n:'Nanh Hút Máu',d:l=>`Mỗi nhát trúng hồi ${(.3*l).toFixed(1)}% máu`},{n:'Trứng Vàng',d:l=>`${3*l}% quái rớt gấp 5 vàng`},{n:'Lông Phượng Hoàng',d:l=>`Mỗi ải sống lại 1 lần với ${20*l}% máu`},
- {n:'Chuông Gọi Bầy',d:l=>`Đệ tử đánh đau hơn ${40*l}%`},{n:'Giày Gió',d:l=>`Chạy nhanh hơn ${12*l}%`},{n:'Mắt Diều Hâu',d:l=>`Khung đỡ đòn dài thêm ${(.05*l).toFixed(2)} giây`},{n:'Ấn Cuồng Nộ',d:l=>`Vào ải có sẵn ${8*l}% nộ`},
- {n:'Móng Vuốt Cổ',d:l=>`Chém trúng đủ đòn thêm ${l} con`},{n:'Sách Cấm',d:l=>`Chiêu hồi nhanh hơn ${4*l}%`},{n:'Vương Miện Gãy',d:l=>`Đỡ đòn và chạm điểm yếu đau hơn ${25*l}%`},{n:'Tim Rồng',d:l=>`Hóa quỷ lâu thêm ${l} giây`}];
+ {n:'Chuông Gọi Bầy',d:l=>`Đệ tử đánh đau hơn ${40*l}%`},{n:'Giày Gió',d:l=>`Chạy nhanh hơn ${12*l}%`},{n:'Mắt Diều Hâu',d:l=>`Cơ hội phản đòn boss thêm ${3*l}%`},{n:'Ấn Cuồng Nộ',d:l=>`Vào ải có sẵn ${8*l}% nộ`},
+ {n:'Móng Vuốt Cổ',d:l=>`Chém trúng đủ đòn thêm ${l} con`},{n:'Sách Cấm',d:l=>`Chiêu hồi nhanh hơn ${4*l}%`},{n:'Vương Miện Gãy',d:l=>`Phản đòn đau hơn ${25*l}%`},{n:'Tim Rồng',d:l=>`Hóa quỷ lâu thêm ${l} giây`}];
 const RELMAX=5,relCost=l=>[12,20,40,80,150][l];
 // ---- points from levels: one a level, spent by hand, the limit grows with the form
 const PTS=[{k:'str',n:'Sức',i:'i_atk',b:'atk',v:2,t:'sức đánh'},{k:'vit',n:'Bền',i:'i_hp',b:'hp',v:2,t:'máu'},{k:'hit',n:'Hiểm',i:'cdmg',b:'cdmg',v:2,t:'sát thương chí mạng'},{k:'wis',n:'Trí',i:'s2',b:'skill',v:2,t:'sát thương chiêu'},{k:'luck',n:'Lộc',i:'i_gold',b:'gold',v:2,t:'vàng'}],ptCap=f=>15+12*f;
@@ -317,7 +282,7 @@ const PTS=[{k:'str',n:'Sức',i:'i_atk',b:'atk',v:2,t:'sức đánh'},{k:'vit',n
 const TREE=[{k:'f',n:'Cuồng Nộ',c:'r5',l:[
   {k:'f1',n:'Lửa Giận',m:15,at:0,v:6,d:v=>`+${v}% sức đánh`},{k:'f2',n:'Điểm Chết',m:10,at:5,v:10,d:v=>`+${v}% sát thương chí mạng`},{k:'f3',n:'Song Kiếm',m:5,at:12,v:5,d:v=>`${v}% đánh thêm một nhát`},{k:'f4',n:'Ma Lực',m:10,at:17,v:8,d:v=>`+${v}% sát thương chiêu`},{k:'f5',n:'Chém Lan',m:3,at:26,v:1,d:v=>`Trúng đủ đòn thêm ${v} con`},{k:'f6',n:'Kết Liễu',m:5,at:32,v:15,d:v=>`+${v}% lên boss dưới 30% máu`},{k:'f7',n:'CUỒNG SÁT',m:1,at:42,v:1,d:()=>'+50% sức đánh, -25% máu'}]},
  {k:'l',n:'Bất Tử',c:'r1',l:[
-  {k:'l1',n:'Da Dày',m:15,at:0,v:6,d:v=>`+${v}% máu`},{k:'l2',n:'Tái Sinh',m:10,at:5,v:15,d:v=>`+${v}% hồi máu`},{k:'l3',n:'Hút Máu',m:5,at:12,v:2,d:v=>`Mỗi nhát hồi ${v/10}% máu`},{k:'l4',n:'Mắt Thần',m:5,at:17,v:4,d:v=>`Khung đỡ dài thêm ${v/100} giây`},{k:'l5',n:'Gan Lì',m:5,at:24,v:7,d:v=>`Trượt trò của boss đỡ đau ${v}%`},{k:'l6',n:'Gai Ngược',m:5,at:30,v:40,d:v=>`Bị đánh thì phản ${v}% sức đánh`},{k:'l7',n:'LIỀU MẠNG',m:1,at:38,v:1,d:()=>'Càng ít máu đánh càng đau, tới +80%'}]},
+  {k:'l1',n:'Da Dày',m:15,at:0,v:6,d:v=>`+${v}% máu`},{k:'l2',n:'Tái Sinh',m:10,at:5,v:15,d:v=>`+${v}% hồi máu`},{k:'l3',n:'Hút Máu',m:5,at:12,v:2,d:v=>`Mỗi nhát hồi ${v/10}% máu`},{k:'l4',n:'Mắt Thần',m:5,at:17,v:4,d:v=>`Cơ hội phản đòn boss thêm ${v}%`},{k:'l5',n:'Gan Lì',m:5,at:24,v:7,d:v=>`Tuyệt chiêu của boss đỡ đau ${v}%`},{k:'l6',n:'Gai Ngược',m:5,at:30,v:40,d:v=>`Bị đánh thì phản ${v}% sức đánh`},{k:'l7',n:'LIỀU MẠNG',m:1,at:38,v:1,d:()=>'Càng ít máu đánh càng đau, tới +80%'}]},
  {k:'g',n:'Tham Lam',c:'r4',l:[
   {k:'g1',n:'Túi Thủng',m:15,at:0,v:8,d:v=>`+${v}% vàng`},{k:'g2',n:'Học Lỏm',m:10,at:5,v:6,d:v=>`+${v}% kinh nghiệm`},{k:'g3',n:'Mũi Thính',m:5,at:12,v:20,d:v=>`Rớt đồ nhiều hơn ${v}%`},{k:'g4',n:'Ngủ Khôn',m:5,at:17,v:20,d:v=>`+${v}% vàng lúc vắng`},{k:'g5',n:'Gọi Tinh Anh',m:5,at:22,v:12,d:v=>`${v}% có thêm một tinh anh`},{k:'g6',n:'Đổ Xí Ngầu',m:5,at:30,v:10,d:v=>`${v}% rớt gấp đôi xúc xắc, trứng`},{k:'g7',n:'GIỜ VÀNG',m:1,at:38,v:1,d:()=>'Mỗi phút có 12 giây vàng gấp 3'}]}];
 const NODE=Object.fromEntries(TREE.flatMap(b=>b.l.map(n=>[n.k,{...n,br:b}])));
@@ -351,10 +316,10 @@ const brewCost=n=>5+2*n,BREWV=1;
 const ROOM=[{k:'throne',n:'Ngai Vàng',i:'c_throne',max:40,c:l=>3+2*l,v:2},{k:'gold',n:'Kho Vàng',i:'i_gold',max:20,c:l=>2+l},{k:'soul',n:'Nghĩa Địa',i:'c_soul',max:20,c:l=>2+l,h:(l,t)=>l*12*1.055**t},{k:'stone',n:'Lò Rèn',i:'c_stone',max:20,c:l=>2+l,h:(l,t)=>l*3*1.03**t},{k:'book',n:'Thư Viện',i:'c_book',max:20,c:l=>2+l,h:(l,t)=>l*1.2*1.02**t},{k:'dust',n:'Xưởng Cổ Vật',i:'c_dust',max:20,c:l=>3+l,h:l=>l*.8},{k:'gem',n:'Mỏ Kim Cương',i:'c_gem',max:20,c:l=>4+2*l,h:l=>l*1.5}],CASH=12;
 // Nightmare: all the bosses of a region one after another on a single bar of health, harder every time
 const nightLv=(r,t)=>38+3*r+5*t,nightPay=(r,t)=>3+Math.floor(r/2)+2*t;
-// the streak: every good guard or beaten trick adds, a miss or a death takes 3 away. Never saved
-const STK={max:10,atk:.05,def:.03,pay:.06,miss:3};
+// the streak: every boss blow turned back adds one, every blow taken removes one, a death takes 3. Never saved. BLK = how often a blow is turned back
+const STK={max:10,atk:.05,def:.03,pay:.06},BLK=.45;
 // three medals a boss, kept for good: beaten, no trick missed, under 30 seconds
-const MEDAL=[{b:1,t:'Hạ được nó'},{b:2,t:'Không trượt trò nào'},{b:4,t:'Xong trong 30 giây'}],MEDV=2,medN=m=>(m&1)+(m>>1&1)+(m>>2&1);
+const MEDAL=[{b:1,t:'Hạ được nó'},{b:2,t:'Còn trên nửa máu'},{b:4,t:'Xong trong 30 giây'}],MEDV=2,medN=m=>(m&1)+(m>>1&1)+(m>>2&1);
 // when each page of the menu opens (farthest stage reached)
 const OPEN={skill:1,pet:2,store:3,daily:3,ach:3,gear:4,arm:4,acc:4,book:4,wp:4,soul:6,chest:7,pt:8,dun:9,tower:10,chal:10,relic:10,tree:12,cos:13,spirit:14,opt:16,raid:18,gen:20,rune:22,maze:26,hunt:28,shop:28,reb:30,core:30,seal:34,castle:40};
 // where things used to open: someone who already had a page keeps it

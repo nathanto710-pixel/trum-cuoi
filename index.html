@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>My Demon's Path</title>
-<meta name="claude:search" content="My Demon's Path is a pixel-art idle RPG for phones, played in portrait. A little demon runs, cuts down crowds and loots by itself through many regions, from a farm to hell, while the player buys upgrades, blocks boss attacks by tapping, steals boss skills, merges gear, recruits beaten foes, wears costumes and is reborn stronger. Similar to side-scrolling idle games such as Slayer Legend.">
+<meta name="claude:search" content="My Demon's Path is a pixel-art idle RPG for phones, played in portrait. A little demon runs, cuts down crowds and loots by itself through many regions, from a farm to hell, while the player buys upgrades, steals boss skills, merges gear, recruits beaten foes, wears costumes and is reborn stronger. Similar to side-scrolling idle games such as Slayer Legend.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20270102003136">
+<link rel="stylesheet" href="style.css?v=20270102005954">
 </head>
 <body>
 <main id="app">
-<section id="view" data-en="Battle screen, tap to block boss attacks" aria-label="Màn đánh, chạm để đỡ đòn boss"><canvas id="cv"></canvas>
+<section id="view" data-en="Battle screen" aria-label="Màn đánh"><canvas id="cv"></canvas>
 <div id="hud"><div id="me"><p><span id="nm" data-en="Little demon">Nhóc quỷ</span><span id="lv">Lv.1</span></p><div class="bar" id="hp"><i></i><b></b></div><div class="bar" id="xp"><i></i></div></div>
 <div id="purse"><span data-i="i_gold" data-s="1.2"></span><span id="gold">0</span><span data-i="c_gem" data-s="1.2"></span><span id="gem">0</span></div></div>
 <div id="st"><h1 id="stn" data-en="Stage 1-1">Ải 1-1</h1><div class="bar" id="way"><i></i><b></b></div><span id="el"></span></div>
@@ -35,7 +35,7 @@
 const LANG=(()=>{try{return localStorage.getItem('trumcuoi.lang')||(localStorage.getItem('trumcuoi.v1')||/^vi/i.test(navigator.language)?'vi':'en')}catch(e){return'vi'}})();
 document.documentElement.lang=LANG;
 if(LANG==='en')document.querySelectorAll('[data-en]').forEach(e=>e.hasAttribute('aria-label')?e.setAttribute('aria-label',e.dataset.en):e.textContent=e.dataset.en);
-for(const f of['sprites.js?v=20270102003136',...(LANG==='en'?['data.en.js?v=20270102003136','core.en.js?v=20270102003136','ui.en.js?v=20270102003136']:['data.js?v=20270102003136','core.js?v=20270102003136','ui.js?v=20270102003136'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
+for(const f of['sprites.js?v=20270102005954',...(LANG==='en'?['data.en.js?v=20270102005954','core.en.js?v=20270102005954','ui.en.js?v=20270102005954']:['data.js?v=20270102005954','core.js?v=20270102005954','ui.js?v=20270102005954'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
 </script>
 </body>
 </html>
