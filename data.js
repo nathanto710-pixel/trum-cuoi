@@ -1,5 +1,5 @@
 // Trum Cuoi: everything that is content or a number to tune. Rules are in core.js.
-const EVO=[['Nhóc quỷ',1],['Lính lác',10],['Kẻ cướp',25],['Chiến binh',45],['Đấu sĩ',70],['Hiệp sĩ quỷ',95],['Kỵ sĩ xương',120],['Sát thủ đêm',145],['Băng quỷ',170],['Tướng quỷ',195],['Long quỷ',220],['Lôi quỷ',245],['Quỷ vương',270],['Ma Vương',0,1],['Ma Thần',0,5]];
+const EVO=[['Nhóc quỷ',1],['Lính lác',10],['Kẻ cướp',25],['Chiến binh',45],['Đấu sĩ',70],['Hiệp sĩ quỷ',95],['Kỵ sĩ xương',120],['Sát thủ đêm',145],['Băng quỷ',170],['Tướng quỷ',195],['Long quỷ',220],['Lôi quỷ',245],['Quỷ vương',270],['Ma Vương',315,1],['Ma Thần',365,5]];
 const EVO_MUL=[1,1.5,2.2,3.1,4.2,5.6,7.3,9.3,11.7,14.5,18,22,27,40,70],CLEAVE=[.4,.45,.5,.55,.6,.65,.7,.7,.75,.75,.8,.8,.85,.9,1];
 // hp, atk, seconds between hits, reach, reward; flags explain the trick in the foe book
 const MOBS={
@@ -274,11 +274,13 @@ const BLESS=[{k:'atk',n:'Móng Nhọn',i:'i_atk',d:'+30% sức đánh',f:b=>b.at
 const DOORS=[{k:'mob',n:'Phòng Thường',i:'ga',d:'Một bầy quái'},{k:'elite',n:'Phòng Tinh Anh',i:'rl4',d:'Khó hơn, thưởng gấp đôi'},{k:'rest',n:'Suối Nghỉ',i:'i_reg',d:'Ít quái, hồi 30% máu, không thưởng'}];
 // ---- the seal board: 3 by 3. A different neighbour helps, a full line of one kind doubles
 const SEALS=[{k:'atk',t:'sức đánh',v:5,c:'r5'},{k:'hp',t:'máu',v:5,c:'r1'},{k:'boss',t:'lên boss',v:4,c:'r4'},{k:'skill',t:'chiêu',v:4,c:'r2'},{k:'cdmg',t:'chí mạng',v:6,c:'r3'},{k:'gold',t:'vàng',v:6,c:'r4'}],SEALMAX=9,sealVal=(k,l)=>SEALS.find(q=>q.k===k).v*1.42**(l-1),CELL_AT=[34,34,34,36,40,45,50,58,66],NEAR=[[1,3],[0,2,4],[1,5],[0,4,6],[1,3,5,7],[2,4,8],[3,7],[4,6,8],[5,7]],ROWS=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+// three medals a boss, kept for good: beaten, no trick missed, under 30 seconds
+const MEDAL=[{b:1,t:'Hạ được nó'},{b:2,t:'Không trượt trò nào'},{b:4,t:'Xong trong 30 giây'}],MEDV=2,medN=m=>(m&1)+(m>>1&1)+(m>>2&1);
 // when each page of the menu opens (farthest stage reached)
 const OPEN={soul:3,pt:4,tree:5,relic:10,rune:10,core:30,spirit:13,dun:8,tower:10,raid:12,reb:20,pet:2,chest:3,skill:3,gear:3,cos:3,book:2,store:6,gen:20,maze:24,seal:34};
 const TOWER=['vuaga','bo','gau','hiepsi','saucat','nhenchua','cay','yeti','rong','phale','anubis','mamut','vua','daithiensu','mattroi','bachtuoc','vuabien','chobadau','quyvuong','echtinh','mangxa','comay','hoangdemay','mengoai','hoden','manxanh','nguoiviet'];
 const PET_AT=[120,600,3000,12000,50000];   // kills of one kind for each star
 const HERO_X=66,EDGE=292,LANES=[-20,-7,7,20],RST=10*REGIONS.length;
-const CROWD={hp:1.45,ease:[.88,.94,.99],atk:.13,rw:.16};
-const BAL={hp0:24,hpG:[2.9,2.25,1.95],atk0:4.2,atkG:[2.2,1.9,1.68],gold0:4.4,goldG:1.47,exp0:6,expG:1.33,need0:22,needG:1.105,bossHp:16,chiefHp:7.5,bossAtk:3.1,bossTime:60,rageTime:10};
+const CROWD={hp:1.45,ease:[.88,.94,.99],atk:.13,rw:.16,soft:.965};
+const BAL={hp0:24,hpG:[2.9,2.25,1.91,1.99,1.94],atk0:4.2,atkG:[2.2,1.9,1.66,1.70,1.67],gold0:4.4,goldG:1.47,exp0:6,expG:1.33,need0:22,needG:1.105,bossHp:16,chiefHp:7.5,bossAtk:3.1,bossTime:60,upHp:1.015,upAtk:1.02,rageTime:10};
 const sum=a=>Object.values(a).reduce((x,y)=>x+y,0),stars=k=>PET_AT.filter(x=>k>=x).length,recruits=s=>Object.values(s.kills).filter(k=>k>=PET_AT[0]).length;
