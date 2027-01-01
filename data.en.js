@@ -251,8 +251,8 @@ const DUNGEONS=[
  {k:'dice',n:'Goblin Casino',i:'c_dice',t:'dice',r:8,w:['quylun14','quylun12 daulau6','quylun18 daulau4'],d:'These goblins cheat'}];
 const cnt=o=>sum({a:0,...o}),top_=(n,t)=>({t,p:s=>s.top,m:n,top:1});
 const QUESTS=[
- {t:'Raise Attack to 5',p:s=>s.up.atk,m:5,go:'stat',a:'up:atk'},
- {t:'Raise HP to 5',p:s=>s.up.hp,m:5,go:'stat',a:'up:hp'},
+ {t:'Upgrade Attack 5 times',p:s=>s.up.atk,m:5,go:'stat',a:'up:atk'},
+ {t:'Upgrade HP 5 times',p:s=>s.up.hp,m:5,go:'stat',a:'up:hp'},
  top_(2,'Clear stage 1-2'),
  {t:'Use Shuriken 2 times',p:s=>s.n.sk,m:2,el:'#sk [data-s="0"]',gem:20},
  {...top_(3,'Beat Chicken King at 1-3'),gem:30,it:{book:12}},

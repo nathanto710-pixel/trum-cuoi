@@ -250,8 +250,8 @@ const DUNGEONS=[
  {k:'dice',n:'Sòng Quỷ',i:'c_dice',t:'xúc xắc',r:8,w:['quylun14','quylun12 daulau6','quylun18 daulau4'],d:'Lũ quỷ lùn ăn gian'}];
 const cnt=o=>sum({a:0,...o}),top_=(n,t)=>({t,p:s=>s.top,m:n,top:1});
 const QUESTS=[
- {t:'Nâng Sức đánh lên 5',p:s=>s.up.atk,m:5,go:'stat',a:'up:atk'},
- {t:'Nâng Máu lên 5',p:s=>s.up.hp,m:5,go:'stat',a:'up:hp'},
+ {t:'Nâng Sức đánh 5 lần',p:s=>s.up.atk,m:5,go:'stat',a:'up:atk'},
+ {t:'Nâng Máu 5 lần',p:s=>s.up.hp,m:5,go:'stat',a:'up:hp'},
  top_(2,'Qua ải 1-2'),
  {t:'Tung Phi Tiêu 2 lần',p:s=>s.n.sk,m:2,el:'#sk [data-s="0"]',gem:20},
  {...top_(3,'Hạ Vua Gà ở ải 1-3'),gem:30,it:{book:12}},
