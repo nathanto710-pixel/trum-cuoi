@@ -281,6 +281,8 @@ const TWIST=[{k:'hp',n:'Da Dày',d:'máu +60%'},{k:'atk',n:'Nanh Sắc',d:'đán
 const HUNT=[{n:'Dễ',lv:-8,tw:1,m:3,c:'r1'},{n:'Khó',lv:-2,tw:2,m:7,c:'r4'},{n:'Tử thần',lv:4,tw:3,m:14,c:'r5'}];
 const GOODS=[{k:'key',i:'c_key',t:'Chìa hầm',at:0,m:4,n:()=>3},{k:'stone',i:'c_stone',t:'Đá',at:0,m:3,n:t=>Math.round(40*1.035**t)},{k:'book',i:'c_book',t:'Sách chiêu',at:0,m:3,n:t=>Math.round(15*1.025**t)},{k:'gem',i:'c_gem',t:'Kim cương',at:0,m:5,n:()=>100},{k:'dust',i:'c_dust',t:'Bụi cổ vật',at:0,m:5,n:t=>15+Math.floor(t/3)},{k:'egg',i:'c_egg',t:'Trứng',at:0,m:5,n:()=>5},{k:'dice',i:'c_dice',t:'Xúc xắc',at:16,m:4,n:()=>15},{k:'rune',i:'e_fire',t:'Ngọc cấp 3',at:0,m:6,n:()=>1},{k:'gen',i:'c_gen',t:'Mảnh tướng',at:20,m:7,n:()=>8},{k:'seal',i:'n_atk',t:'Ấn cấp 3',at:34,m:7,n:()=>1}];
 const brewCost=n=>5+2*n,BREWV=1;
+// the streak: every good guard or beaten trick adds, a miss or a death takes 3 away. Never saved
+const STK={max:10,atk:.05,def:.03,pay:.06,miss:3};
 // three medals a boss, kept for good: beaten, no trick missed, under 30 seconds
 const MEDAL=[{b:1,t:'Hạ được nó'},{b:2,t:'Không trượt trò nào'},{b:4,t:'Xong trong 30 giây'}],MEDV=2,medN=m=>(m&1)+(m>>1&1)+(m>>2&1);
 // when each page of the menu opens (farthest stage reached)
