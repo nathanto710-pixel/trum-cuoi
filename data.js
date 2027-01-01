@@ -72,6 +72,8 @@ const BOSSES={
  chobadau:{n:'Chó Ba Đầu',hp:2,atk:1.7,cd:2.3,reach:84,bw:42,mv:['combo','sig','slam','weak'],adds:0,t:'Giữ cổng, mỗi đầu một kiểu cắn'},
  quyvuong:{n:'Quỷ Vương Cũ',hp:2.8,atk:1.75,cd:2.1,reach:60,bw:20,mv:['combo','sig','charge','sig','slam','sig'],adds:1,t:'Kẻ từng cười cây gậy khô'},
  bong:{n:'Bóng của chính mình',hp:1.1,atk:1.1,cd:2.6,reach:54,bw:16,mv:['slam','sig','combo'],adds:0,t:'Hạ nó để lên dạng mới'}};
+// how hard the tricks are: speed = base + reg per region + nth per repeat + mad, never over cap (or its own limit); pain multiplies every hit from a miss, one trick never takes more than most of full health
+const SIGT={base:1.15,reg:.07,nth:.2,mad:.2,cap:2.5,pain:1.6,most:.9,heal:.012,hatch:3,lim:{mash:1.6,rise:1.6,fall:1.4},duel:.4};
 // one trick per boss. k is how it is played:
 // objs = tap things before they go off, pick = find the right one, order = tap in order, bar = stop the pointer, mash = tap fast,
 // hold = keep a finger down, release = let go at the right moment, duel = wait for the signal, rush = block a charge, beat = tap each ring

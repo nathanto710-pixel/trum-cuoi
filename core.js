@@ -139,22 +139,23 @@ class Game{
  weak(b,j){b.wk[j].hit=1;this.s.n.weak++;this.emit('weak',{x:b.x+b.wk[j].x,y:b.y+b.wk[j].y,n:b.wk.filter(p=>!p.hit).length});this.hit(b,this.atk()*3.5*(1+.25*this.rel(10)),true,true);if(b.hp>0&&b.wk.every(p=>p.hit)){b.wk=null;b.stun=Math.max(b.stun,2.4);b.vul=2.4;this.emit('down',{x:b.x,t:'weak'});this.addRage(20)}return 'weak'}
  release(){this.holding=false;const b=this.boss();if(b?.sg?.k==='release'&&b.sg.p>0)this.sigLet(b)}
  // ---- the tricks. Places are on screen: x from the left, y up from the fighting line
- startSig(f){const id=f.k==='bong'?'bong':Object.keys(BOSSES).find(k=>k===f.k);let q=SIGS[id];if(!q)return;if(q.k==='mix')q=MIXED[q.of[(f.mix=(f.mix??-1)+1)%q.of.length]];const nth=f.su||0;f.su=nth+1;const g={...q,t:0,ok:0,bad:0,rate:Math.min(2.1,1+.055*Math.min(12,Math.floor((this.lvl-1)/10))+.16*Math.min(3,nth)+(f.mad?.15:0)),first:!this.s.seen[id+q.k]},R=(a,b)=>a+this.rnd()*(b-a),hx=this.hx||HERO_X;this.s.seen[id+q.k]=1;
+ startSig(f){const id=f.k==='bong'?'bong':Object.keys(BOSSES).find(k=>k===f.k);let q=SIGS[id];if(!q)return;if(q.k==='mix')q=MIXED[q.of[(f.mix=(f.mix??-1)+1)%q.of.length]];const nth=f.su||0;f.su=nth+1;const g={...q,t:0,ok:0,bad:0,rate:Math.min(SIGT.cap,SIGT.lim[q.rise?'rise':q.fall?'fall':q.k]||9,SIGT.base+SIGT.reg*Math.min(12,Math.floor((this.lvl-1)/10))+SIGT.nth*Math.min(3,nth)+(f.mad?SIGT.mad:0)),first:!this.s.seen[id+q.k]},R=(a,b)=>a+this.rnd()*(b-a),hx=this.hx||HERO_X;this.s.seen[id+q.k]=1;
   if(g.k==='objs'){if(g.fall||g.rise)g.num+=2*Math.min(2,nth);else if(g.miss==='hatch')g.num+=Math.min(1,nth);g.o=[];for(let i=0;i<g.num;i++){const o={t:-(g.gap||0)*i,life:g.life+(g.gap||g.all?0:i*.25)};if(g.bind){const a=i/g.num*6.28+.5;o.x=hx+Math.cos(a)*25;o.y=-26+Math.sin(a)*24}else if(g.fall){o.x=hx-30+((i*37)%70);o.y0=-88;o.y1=-8;o.y=o.y0}else if(g.rise){o.x=28+((i*67+20)%165);o.y=-4-((i*29)%34)}else if(g.sp==='x_fruit'){o.x=f.x-34+i*22;o.y=-62+((i*3)%2)*22}else{o.x=hx+34+i*30;o.y=-2+((i*2)%3)*9-8}g.o.push(o)}if(g.bind)this.bound=true}
   if(g.k==='pick'){g.T=g.swap?6.2:4.2;g.c=[];for(let i=0;i<g.num;i++)g.c.push({x:hx+34+i*46,y:g.swap?-34:-6,s:i});g.right=Math.floor(this.rnd()*g.num);g.sw=g.swap?3:0;g.ready=g.swap?2.6:.7;f.hide=true}
   if(g.k==='order'){g.o=[];const at=[[-4,-60],[40,-22],[-34,-24],[46,-72]];for(let i=0;i<g.num;i++)g.o.push({x:hx+78+at[i][0]+R(-4,4),y:at[i][1]+R(-4,4)});for(let i=g.num-1;i>0;i--){const j=Math.floor(this.rnd()*(i+1));[g.o[i],g.o[j]]=[g.o[j],g.o[i]]}g.ready=g.mem?.5+g.num*.55:.5;g.T=g.ready+(g.mem?5:4);g.i=0}
   if(g.k==='bar'){g.T=9;g.z=.5;g.w=.17;g.v=.85}
   if(g.k==='release'){g.T=9;g.p=0;g.z=.62;g.w=.13}
   if(g.k==='hold'){g.up=0;g.down=0;g.tick=0}
-  if(g.k==='duel'){g.sig=R(1.3,3.1);g.T=g.sig+Math.max(.44,g.win-.05*nth)*g.rate}
+  if(g.k==='duel'){g.sig=R(1.3,3.1);g.T=g.sig+Math.max(SIGT.duel,g.win-.05*nth)*g.rate}
   if(g.k==='rush'){g.left=g.num;g.ph='out';g.home=f.x;g.hits=0}
   if(g.k==='beat'){g.o=[];for(let i=0;i<g.num;i++)g.o.push({h:[1,0,2,1,2,0,1,2][(i*3+f.mi)%8],at:1+i*.62});g.T=1+g.num*.62+.4}
   f.sg=g;f.anim='idle';f.at=0;this.guardT=0;this.emit('sig',{id,k:g.k,n:g.n,first:g.first})}
  // won or lost: winning knocks the boss down, losing hurts by how much was missed
  sigEnd(f,win,part=1){const g=f.sg;if(!g)return;f.sg=null;f.hide=false;this.bound=false;f.cd=f.d.cd*.7;if(g.k==='rush')f.x=Math.max(g.home,f.x>g.home+40?g.home:f.x);
   if(win){this.s.n.sig++;f.stun=3;f.vul=3;this.addRage(25);this.emit('down',{x:f.x,t:'sig'});this.hit(f,this.atk()*7*(1+.25*this.rel(10)),true,true)}
-  else{this.emit('sigbad',{k:f.k});if(part>0){this.hurt(f.atk*2.1*part*(f.mad?1.2:1),f.x);this.emit('slam',{k:f.k})}}}
- sigHurt(f,z){this.hurt(f.atk*z,f.x);this.emit('slam',{k:f.k})}
+  else{this.emit('sigbad',{k:f.k});if(part>0){this.sigPain(g,f.atk*2.1*part*(f.mad?1.2:1),f.x);this.emit('slam',{k:f.k})}}}
+ sigPain(g,d,x){const room=Math.max(0,SIGT.most*this.maxhp()-(g.took||0));d=Math.min(d*SIGT.pain,room/(this.form>0?.5:1));g.took=(g.took||0)+d*(this.form>0?.5:1);this.hurt(d,x)}
+ sigHurt(f,z){this.sigPain(f.sg,f.atk*z,f.x);this.emit('slam',{k:f.k})}
  sigTap(f,x,y){const g=f.sg,near=(o,r)=>Math.hypot(o.x-x,o.y-y)<r,hx=this.hx||HERO_X;
   if(g.k==='objs'){let b=null,q=27;for(const o of g.o){const d=Math.hypot(o.x-x,o.y-y);if(!o.z&&o.t>=0&&d<q){q=d;b=o}}if(b){b.z=1;g.ok++;this.emit('sigok',{x:b.x,y:b.y})}return 'sig'}
   if(g.k==='mash'){g.ok++;this.emit('sigok',{x:hx-8+this.rnd()*16,y:-20-this.rnd()*20,small:1});if(g.ok>=g.need)this.sigEnd(f,true);return 'sig'}
@@ -171,9 +172,9 @@ class Game{
  sigStep(f,dt){const g=f.sg,hx=this.hx||HERO_X;dt*=g.rate;g.t+=dt;
   // the reflex soul can answer a trick by itself, once per trick
   if(!g.self&&g.t>1.2){g.self=1;if(this.rnd()<this.b.guard*.6){this.emit('guard',{x:f.x,self:1});return this.sigEnd(f,true)}}
-  if(g.k==='objs'){for(const o of g.o){if(o.z)continue;o.t+=dt;if(o.t<0)continue;if(g.fall)o.y=o.y0+(o.y1-o.y0)*Math.min(1,o.t/o.life)**1.6;if(g.miss==='heal')f.hp=Math.min(f.max,f.hp+f.max*.007*dt);
-     if(o.t>=o.life){o.z=2;g.bad++;if(g.miss==='hatch'){for(let i=0;i<2;i++)this.foes.push(this.foe('ga',0,Math.floor(this.rnd()*4)%4,o.x+i*12+20));this.emit('hatch',{x:o.x,y:o.y})}else if(g.miss==='hit'&&!g.all)this.sigHurt(f,.55);if(this.state!=='fight')return}}
-   if(f.sg&&g.o.every(o=>o.z))this.sigEnd(f,g.bad===0||g.num>5&&g.bad===1,g.all&&g.miss==='hit'?g.bad/g.num:0);return}
+  if(g.k==='objs'){for(const o of g.o){if(o.z)continue;o.t+=dt;if(o.t<0)continue;if(g.fall)o.y=o.y0+(o.y1-o.y0)*Math.min(1,o.t/o.life)**1.6;if(g.miss==='heal')f.hp=Math.min(f.max,f.hp+f.max*SIGT.heal*dt);
+     if(o.t>=o.life){o.z=2;g.bad++;if(g.miss==='hatch'){for(let i=0;i<SIGT.hatch;i++)this.foes.push(this.foe('ga',0,Math.floor(this.rnd()*4)%4,o.x+i*12+20));this.emit('hatch',{x:o.x,y:o.y})}else if(g.miss==='hit'&&!g.all)this.sigHurt(f,.55);if(this.state!=='fight')return}}
+   if(f.sg&&g.o.every(o=>o.z))this.sigEnd(f,g.bad===0||g.num>5&&g.bad===1,(g.miss==='hit'?g.all?1:0:.7)*g.bad/g.num);return}
   if(g.k==='mash'){if(g.t>=g.T)this.sigEnd(f,false,1-.5*g.ok/g.need);return}
   if(g.k==='pick'){if(g.swap&&g.t<g.ready){const n=Math.floor((g.t-.7)/.6);if(n>=0&&n<3&&n!==g.sn){g.sn=n;const a=n%3,b=(n+1+Math.floor(this.rnd()*2))%3;const A=g.c[a],B=g.c[b];if(A!==B){[A.tx,B.tx]=[B.x0??B.x,A.x0??A.x];A.x0=A.tx;B.x0=B.tx}}for(const o of g.c)if(o.tx!==undefined)o.x+=(o.tx-o.x)*Math.min(1,dt*9)}if(g.t>=g.T)this.sigEnd(f,false);return}
   if(g.k==='order'||g.k==='bar'||g.k==='duel'){if(g.t>=g.T)this.sigEnd(f,false);return}
