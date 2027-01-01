@@ -166,13 +166,13 @@ class Game{
  startSig(f){const id=f.k==='bong'?'bong':Object.keys(BOSSES).find(k=>k===f.k);let q=SIGS[id];if(!q)return;if(q.k==='mix')q=MIXED[q.of[(f.mix=(f.mix??-1)+1)%q.of.length]];const nth=f.su||0;f.su=nth+1;const g={...q,t:0,ok:0,bad:0,rate:Math.min(SIGT.cap,SIGT.lim[q.rise?'rise':q.fall?'fall':q.k]||9,SIGT.base+SIGT.reg*Math.min(12,Math.floor((this.lvl-1)/10))+SIGT.nth*Math.min(3,nth)+(f.mad?SIGT.mad:0)),first:!this.s.seen[id+q.k]},R=(a,b)=>a+this.rnd()*(b-a),hx=this.hx||HERO_X;this.s.seen[id+q.k]=1;
   if(g.k==='objs'){if(g.fall||g.rise)g.num+=2*Math.min(2,nth);else if(g.miss==='hatch')g.num+=Math.min(1,nth);g.o=[];for(let i=0;i<g.num;i++){const o={t:-(g.gap||0)*i,life:g.life+(g.gap||g.all?0:i*.25)};if(g.bind){const a=i/g.num*6.28+.5;o.x=hx+Math.cos(a)*25;o.y=-26+Math.sin(a)*24}else if(g.fall){o.x=hx-30+((i*37)%70);o.y0=-88;o.y1=-8;o.y=o.y0}else if(g.rise){o.x=28+((i*67+20)%165);o.y=-4-((i*29)%34)}else if(g.sp==='x_fruit'){o.x=f.x-34+i*22;o.y=-62+((i*3)%2)*22}else{o.x=hx+34+i*30;o.y=-2+((i*2)%3)*9-8}g.o.push(o)}if(g.bind)this.bound=true}
   if(g.k==='pick'){g.T=g.swap?6.2:4.2;g.c=[];for(let i=0;i<g.num;i++)g.c.push({x:hx+34+i*46,y:g.swap?-34:-6,s:i});g.right=Math.floor(this.rnd()*g.num);g.sw=g.swap?3:0;g.ready=g.swap?2.6:.7;f.hide=true}
-  if(g.k==='order'){g.o=[];const at=[[-4,-60],[40,-22],[-34,-24],[46,-72]];for(let i=0;i<g.num;i++)g.o.push({x:hx+78+at[i][0]+R(-4,4),y:at[i][1]+R(-4,4)});for(let i=g.num-1;i>0;i--){const j=Math.floor(this.rnd()*(i+1));[g.o[i],g.o[j]]=[g.o[j],g.o[i]]}g.ready=g.mem?.5+g.num*.55:.5;g.T=g.ready+(g.mem?5:4);g.i=0}
+  if(g.k==='order'){g.o=[];const at=[[-4,-60],[40,-22],[-34,-24],[46,-72],[4,-96]];for(let i=0;i<g.num;i++)g.o.push({x:hx+78+at[i][0]+R(-4,4),y:at[i][1]+R(-4,4)});for(let i=g.num-1;i>0;i--){const j=Math.floor(this.rnd()*(i+1));[g.o[i],g.o[j]]=[g.o[j],g.o[i]]}g.ready=g.mem?.5+g.num*.55:.5;g.T=g.ready+(g.mem?g.num*1.25:4)+(g.num>4?.8:0);g.i=0}
   if(g.k==='bar'){g.T=9;g.z=.5;g.w=.17;g.v=.85}
   if(g.k==='release'){g.T=9;g.p=0;g.z=.62;g.w=.13}
   if(g.k==='hold'){g.up=0;g.down=0;g.tick=0}
   if(g.k==='duel'){g.sig=R(1.3,3.1);g.T=g.sig+Math.max(SIGT.duel,g.win-.05*nth)*g.rate}
   if(g.k==='rush'){g.left=g.num;g.ph='out';g.home=f.x;g.hits=0}
-  if(g.k==='beat'){g.o=[];for(let i=0;i<g.num;i++)g.o.push({h:[1,0,2,1,2,0,1,2][(i*3+f.mi)%8],at:1+i*.62});g.T=1+g.num*.62+.4}
+  if(g.k==='beat'){g.o=[];for(let i=0;i<g.num;i++)g.o.push({h:g.hs?(i*3+f.mi)%g.hs:[1,0,2,1,2,0,1,2][(i*3+f.mi)%8],at:1+i*.62});g.T=1+g.num*.62+.4}
   f.sg=g;f.anim='idle';f.at=0;this.guardT=0;this.emit('sig',{id,k:g.k,n:g.n,first:g.first})}
  // won or lost: winning knocks the boss down, losing hurts by how much was missed
  sigEnd(f,win,part=1){const g=f.sg;if(!g)return;f.sg=null;f.hide=false;this.bound=false;f.cd=f.d.cd*.7;if(g.k==='rush')f.x=Math.max(g.home,f.x>g.home+40?g.home:f.x);
@@ -192,7 +192,7 @@ class Game{
   return 'sig'}
  sigLet(f){const g=f.sg;if(Math.abs(g.p-g.z)<=g.w){g.ok++;this.emit('sigok',{x:120,y:-50});g.w*=.8;g.z=.45+this.rnd()*.4;g.p=0;if(g.ok>=g.need)this.sigEnd(f,true)}else{g.p=0;g.bad++;this.emit('sigbad',{k:f.k});if(g.bad>=2)this.sigEnd(f,false)}}
  sigBar(g){return .5+.5*Math.sin(g.t*g.v*3.4)}
- sigHead(f,h){return[{x:f.x-36,y:-44},{x:f.x-24,y:-72},{x:f.x+12,y:-90}][h]}
+ sigHead(f,h){return f.k==='mangxa'?[{x:f.x-44,y:-24},{x:f.x-34,y:-54},{x:f.x-18,y:-84},{x:f.x+4,y:-100},{x:f.x+32,y:-90}][h]:[{x:f.x-36,y:-44},{x:f.x-24,y:-72},{x:f.x+12,y:-90}][h]}
  sigStep(f,dt){const g=f.sg,hx=this.hx||HERO_X;dt*=g.rate;g.t+=dt;
   // the reflex soul can answer a trick by itself, once per trick
   if(!g.self&&g.t>1.2){g.self=1;if(this.rnd()<this.b.guard*.6){this.emit('guard',{x:f.x,self:1});return this.sigEnd(f,true)}}
