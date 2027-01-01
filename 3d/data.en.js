@@ -261,7 +261,7 @@ const QUESTS=[
  {t:'Reach Lv.10, take a new form',p:s=>s.form,m:1,go:'evo',a:'trial',gem:50},
  {t:'Equip Twin Blades',p:s=>s.wpn.includes('dao')||cnt(s.wm)>(s.wm.gay||0)?1:0,m:1,go:'wp',a:'wield:dao',gem:20},
  top_(9,'Clear stage 1-9'),
- {t:'Equip 1 inner skill',p:s=>s.pas.length,m:1,go:'pas',a:'pas:',gem:20},
+ {t:'Equip 1 passive',p:s=>s.pas.length,m:1,go:'pas',a:'pas:',gem:20},
  {...top_(10,'Beat the Knight at 1-10'),gem:80},
  top_(11,'Clear stage 2-1'),
  {t:'Open a chest once',p:s=>s.n.pull,m:1,go:'chest',a:'open',gem:60},

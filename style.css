@@ -117,6 +117,26 @@ nav button .px{align-self:end}nav button{grid-template-rows:22px 12px}
 @media(max-width:410px){#subs{padding:0 2px}#subs button{font-size:11.5px;padding:0 3px;min-width:26px}}
 @media(max-width:374px){#subs button{font-size:10.5px;padding:0 2px}}
 #subs button.sh{grid-auto-flow:column;place-content:center;gap:0}
+/* the menu can be pulled up to see a whole page */
+#menu{transition:flex-basis .22s cubic-bezier(.2,.8,.2,1)}.tall #menu{flex-basis:56%}.tall #fold svg{transform:none}
+.tall #quest,.tall #st .l2,.tall #pop.slim{display:none}
+#menu::before{content:"";position:absolute;left:50%;top:-9px;width:44px;height:4px;margin-left:-22px;border-radius:2px;background:#ffffffb8;box-shadow:0 1px 3px #000a;z-index:3}
+#menu{background:linear-gradient(#1b1e27,#12141a);box-shadow:0 -1px 0 #ffffff24,0 -10px 24px #0006}#fold{background:#1b1e27}
+/* soft light on everything that can be pressed */
+.row,.cell,.hero,.seg,.chips button{background:linear-gradient(#282c38,#1e212a);box-shadow:inset 0 1px 0 #ffffff14}
+.row.sel,.cell.sel{box-shadow:inset 0 0 0 2px var(--gold),0 0 14px #ffc94033}
+.cell:disabled,.cell.off,.row.off{background:#181a21;box-shadow:none}
+.buy,.go,.tier.all,.cell.on{background:linear-gradient(#ffdb78,#f6b429);box-shadow:inset 0 1px 0 #fff8,0 2px 0 #a86f10}.buy.no,.go.no,.tier.all.no{background:linear-gradient(#383d4b,#2b2f3b);box-shadow:inset 0 1px 0 #ffffff1c,0 2px 0 #14161c}.go.red{background:linear-gradient(#ff6a78,#dd3549);box-shadow:inset 0 1px 0 #fff6,0 2px 0 #7c1624}
+.buy:active,.go:active{transform:translateY(2px);box-shadow:none}
+.full{background:linear-gradient(#4a3c20,#2c2618)}.nd.cap.full{background:#55202f}.cell.bo{background:linear-gradient(#6a2638,#401824)}.cell.bo.on{background:linear-gradient(#ffdb78,#f6b429)}
+.back{background:none;box-shadow:none}
+nav{background:linear-gradient(#14161d,#0a0b0e);box-shadow:0 -1px 0 #ffffff1a}nav button.on{background:linear-gradient(#3a3320,#20222b);box-shadow:inset 0 2px 0 var(--gold)}nav button{height:46px}nav button{grid-template-rows:26px 12px}nav button.on .px,nav button.on .i3{transform:translateY(-1px) scale(1.16)}
+/* rarity glows from inside the tile */
+.b0{--r:#8a90a8}.b1{--r:#5fc25c}.b2{--r:#3f9ae8}.b3{--r:#a85cf0}.b4{--r:#ffb02e}.b5{--r:#ff4a4a}.b6{--r:#ff8af0}
+.cell.b0,.cell.b1,.cell.b2,.cell.b3,.cell.b4,.cell.b5,.cell.b6,.row.b0,.row.b1,.row.b2,.row.b3,.row.b4,.row.b5,.row.b6{box-shadow:inset 0 0 0 1.5px var(--r);background:radial-gradient(circle at 50% 34%,color-mix(in srgb,var(--r) 42%,#1c1f28),#171920 72%)}
+.row.b0,.row.b1,.row.b2,.row.b3,.row.b4,.row.b5,.row.b6{background:linear-gradient(90deg,color-mix(in srgb,var(--r) 34%,#1c1f28),#1c1f28 60%)}
+.cell.far.b0,.cell.far.b1,.cell.far.b2,.cell.far.b3,.cell.far.b4,.cell.far.b5,.cell.far.b6{background:#1a1c23!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--r) 45%,#1a1c23)}
+.art{display:grid;place-items:center;height:42px;filter:drop-shadow(0 2px 3px #0009)}.tier{min-height:92px;padding-top:6px}
 #hand{z-index:7}#hand b{z-index:1;opacity:1}
 #hand.lf b{left:auto;right:100%;top:50%;transform:translate(-9px,-50%)}
 #fold{position:absolute;right:0;top:0;width:38px;height:31px;display:grid;place-items:center;z-index:2;background:var(--panel)}#fold svg{width:16px;height:8px}#subs{padding-right:38px!important}
