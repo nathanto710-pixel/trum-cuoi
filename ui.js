@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102005954',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102012822',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const fmt=n=>{n=Math.floor(n);if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
 const time=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h} giờ ${m} phút`:m?`${m} phút`:`${s} giây`};
@@ -129,7 +129,7 @@ function draw(dt){
   // the blow is coming: a red patch grows under the demon, wider for a special
   if(b.anim==='atk'&&!b.hit){const u=b.at/b.w,r=(b.ul?44:26)*u;c.save();c.translate(R(HX()*k),R((GY+oy)*k));c.scale(1,.34);c.fillStyle=`rgba(255,60,50,${.12+.25*u})`;c.beginPath();c.arc(0,0,r*k,0,7);c.fill();c.lineWidth=R((b.ul?3:2)*k);c.strokeStyle='#ff5a4a';c.beginPath();c.arc(0,0,(b.ul?44:26)*k,0,7);c.stroke();c.restore()}
   if(b.sd>0){const x0=V/2-62,y0=GY+12;rect(x0-2,y0-2,128,14,'#0c0d11');rect(x0,y0,124,10,'#2b2f3b');rect(x0,y0,124*b.sd/b.sdMax,10,'#7fe9ff');rect(x0,y0+12,124*b.chT/b.chMax,3,'#ff5a4a');text('PHÁ KHIÊN!',V/2,y0-5,13,'#fff')}}
- if(intro){intro.t+=dt;const u=intro.t/intro.d,w=Math.min(1,u*6)*(u>.85?(1-u)/.15:1),y=GY-70;c.fillStyle='#0c0d11e6';c.fillRect(0,R((y-20*w+oy)*k),cv.width,R(44*w*k));if(w>.6){const dx=(1-Math.min(1,u*5))*80;text(intro.n,V/2+dx,y+4,19,'#ffc531');if(intro.s)text(intro.s,V/2-dx,y+17,11,'#fff')}if(u>=1)intro=null}
+ if(intro){nums=nums.filter(n=>n.z<14);intro.t+=dt;const u=intro.t/intro.d,w=Math.min(1,u*6)*(u>.85?(1-u)/.15:1),y=GY-70;c.fillStyle='#0c0d11e6';c.fillRect(0,R((y-20*w+oy)*k),cv.width,R(44*w*k));if(w>.6){const dx=(1-Math.min(1,u*5))*80;text(intro.n,V/2+dx,y+4,19,'#ffc531');if(intro.s)text(intro.s,V/2-dx,y+17,11,'#fff')}if(u>=1)intro=null}
  if(flashT>0){flashT-=dt;c.setTransform(1,0,0,1,0,0);c.fillStyle=`rgba(255,246,224,${calm?.1:Math.min(.42,flashT*1.3)})`;c.fillRect(0,0,cv.width,cv.height)}
 }
 // ---------- what the rules report
@@ -237,7 +237,7 @@ const FX={
  gold(){during(1.1,u=>{for(let i=0;i<24;i++){const p=(u*1.7+i*.618)%1,x=HX()+(i*43)%220,y=GY+20-130*(1-p*p);spr('coin','i',Math.floor(T*14+i)%4,x,y,{al:p>.9?0:1});if(p>.86&&Math.random()<.2)burst(x,GY+18,2,'light',{sp:50})}});shock(HX()+100,GY,150,'light',.7,5);seq(8,.1,()=>{const[x,y]=spot();fx.push({t:0,d:.35,draw:u=>star_(x,y-20,9*Math.sin(u*3.1),'light',1)})});tune([988,1318,988,1568],.06)}};
 // what each weapon leaves in the air
 const SW={gay(v){slash(HX()+10,GY-18,32,-1.9,1.15,11,'light',.22);if(v.c)flash(v.x,GY+v.y-14,22,'light')},
- dao(v){const q=v.at[0],f=g.swN%2?1:-1;cut(q.x-2,mid(q),q.b?56:36,f*.62,'ice',.17,0,3.4);cut(q.x+4,mid(q)+3,q.b?44:28,f*.45,'steel',.17,.04,2.6)},
+ dao(v){const q=v.at[0];if(!q)return;const f=g.swN%2?1:-1;cut(q.x-2,mid(q),q.b?56:36,f*.62,'ice',.17,0,3.4);cut(q.x+4,mid(q)+3,q.b?44:28,f*.45,'steel',.17,.04,2.6)},
  riu(v){slash(HX()+6,GY-12,54,-2.9,2.5,20,'fire',.32,.5);slash(HX()+6,GY-12,42,-2.9,2.5,9,'light',.3,.5,.03);dust(HX()+44,GY+4,2)},
  cung(v){const y=GY+v.y-16,x0=HX()+14;fx.push({t:0,d:.18,draw:u=>{const x=x0+u*210;fOn=true;X.globalAlpha=.75*(1-u*.5);X.fillStyle='#b04af0';X.fillRect(Math.max(x0,x-70),y-.9,Math.min(70,x-x0),1.8);X.globalAlpha=1;X.fillStyle='#ffe0ff';X.fillRect(Math.max(x0,x-30),y-.4,Math.min(30,x-x0),.9);glow(x,y,8,'#e89aff',1)}});flash(x0,y,12,'dark',.1);beep(700,.05,.02,'square',300)},
  hai(v){slash(HX()+12,GY-22,62,-2.3,1.4,24,'dark',.3,.74);slash(HX()+12,GY-22,56,-2.2,1.3,8,'pink',.26,.74,.03)},
