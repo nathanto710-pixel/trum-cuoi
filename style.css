@@ -164,3 +164,4 @@ nav button.hid{visibility:hidden}nav button.lk{color:#fff}
 .bsh{display:grid;filter:brightness(0) drop-shadow(0 0 2px #ff8a9a)}
 
 .mor{margin:10px 0 2px;text-align:center}.mor summary{list-style:none;cursor:pointer;color:#fff8ea;font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:10px}.mor summary::-webkit-details-marker{display:none}.mor[open] summary{display:none}.mor p{font-size:12.5px;text-align:left}
+.slot{position:relative}.slot small{white-space:nowrap}.slot small b{position:absolute;top:2px;right:5px;font-size:11px;text-shadow:0 1px 2px #000,0 0 3px #000}

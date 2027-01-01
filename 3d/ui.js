@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102082238',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102082654',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -122,7 +122,7 @@ function draw(dt){
  for(const q of nums){q.t+=dt;const u=q.t/q.d;text(q.s,q.x,q.y-18*(1-(1-u)**2),q.z*(u<.16?1.45-u*2.8:u>.8?1-(u-.8)*1.5:1),q.c)}nums=nums.filter(q=>q.t<q.d);lanes(dt);
  if((potT+=dt)>.45&&pot>=1){num('+'+fmt(pot),HX()-6,GY-46,'#ffd23e',10,.8);pot=0;potT=0}
  airborne(dt);S3.end(dt);const b=g.boss();
- if(comboT>0){comboT-=dt;if(combo>=5&&!b)text(combo+' liên tiếp',V-8,GY-72,11,combo>=50?'#ff8a3c':combo>=20?'#ffd23e':'#fff','right')}else combo=0;
+ if(comboT>0){comboT-=dt;if(combo>=5&&!b)text(combo+' liên tiếp',V-8,GY-57,11,combo>=50?'#ff8a3c':combo>=20?'#ffd23e':'#fff','right')}else combo=0;
  if(b){
   // the blow is coming: a red patch grows under the demon, wider for a special
   if(b.anim==='atk'&&!b.hit&&!b.ul){const u=b.at/b.w,r=(b.ul?44:26)*u;c.save();c.translate(R(HX()*k),R((GY+oy)*k));c.scale(1,.34);c.fillStyle=`rgba(255,60,50,${.12+.25*u})`;c.beginPath();c.arc(0,0,r*k,0,7);c.fill();c.lineWidth=R((b.ul?3:2)*k);c.strokeStyle='#ff5a4a';c.beginPath();c.arc(0,0,(b.ul?44:26)*k,0,7);c.stroke();c.restore()}
