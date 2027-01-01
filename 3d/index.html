@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=20270102053056">
+<link rel="stylesheet" href="../style.css?v=20270102053317">
 <style>/* big moments of the 3D edition: a boss shows its face, a new form is born */
 #vs{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;--c:#ff5a2a}
 #vs .bg{position:absolute;inset:0;background:#08050cb8;animation:vsf 1.35s both}
@@ -59,6 +59,9 @@
 #rg p{margin:8px 0 0;font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000;animation:rgt .5s 1.05s both}
 @keyframes rgi{0%{transform:scale(60);animation-timing-function:cubic-bezier(.3,0,.6,1)}30%,40%{transform:scale(0);animation-timing-function:cubic-bezier(.5,0,.3,1)}100%{transform:scale(60)}}@keyframes rgo{0%,86%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}@keyframes rgt{0%{opacity:0;transform:translateY(10px)}}@keyframes rgh{0%{opacity:0;transform:scale(1.7)}}@keyframes rgl{0%{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){#rg *{animation-duration:.01s!important;animation-delay:0s!important}#rg .ir{display:none}}
+/* short battle view (menu pulled up): smaller land title */
+#rg{container-type:size}
+@container (max-height:330px){#rg h3{font-size:26px}#rg small{font-size:11px}#rg p{font-size:11px}#rg div{margin-top:4%}}
 </style>
 <style>#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#view{position:relative}#gl{background:#140a18}#fx{display:none}#cv{pointer-events:none}#subs .i3{display:none}#subs button.sh .i3{display:inline-block}.i3{position:relative;display:inline-block;object-fit:contain;vertical-align:middle;image-rendering:auto}</style>
 </head>
@@ -110,7 +113,7 @@ return{ready(){const p=document.getElementById('pop'),ok=document.getElementById
 const LANG=(()=>{try{return localStorage.getItem('trumcuoi.lang')||'en'}catch(e){return'en'}})();
 document.documentElement.lang=LANG;
 if(LANG==='en')document.querySelectorAll('[data-en]').forEach(e=>e.hasAttribute('aria-label')?e.setAttribute('aria-label',e.dataset.en):e.textContent=e.dataset.en);
-const PVER='?v=20270102053056';window.PVER_=PVER;window.PF={};for(const f of['models.json','m/clips.bin','m/props.bin','m/land.bin','m/arms.bin'])PF[f]=fetch(f+PVER);for(const f of['three.min.js','vfx.js?v=20270102053056','r3.js?v=20270102053056','clay.js?v=20270102053056','fx3.js?v=20270102053056','stage.js?v=20270102053056','snd3.js?v=20270102053056','../sprites.js?v=20270102053056',...(LANG==='en'?['data.en.js?v=20270102053056','core.en.js?v=20270102053056','ui.en.js?v=20270102053056']:['data.js?v=20270102053056','core.js?v=20270102053056','ui.js?v=20270102053056'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
+const PVER='?v=20270102053317';window.PVER_=PVER;window.PF={};for(const f of['models.json','m/clips.bin','m/props.bin','m/land.bin','m/arms.bin'])PF[f]=fetch(f+PVER);for(const f of['three.min.js','vfx.js?v=20270102053317','r3.js?v=20270102053317','clay.js?v=20270102053317','fx3.js?v=20270102053317','stage.js?v=20270102053317','snd3.js?v=20270102053317','../sprites.js?v=20270102053317',...(LANG==='en'?['data.en.js?v=20270102053317','core.en.js?v=20270102053317','ui.en.js?v=20270102053317']:['data.js?v=20270102053317','core.js?v=20270102053317','ui.js?v=20270102053317'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
 </script>
 </body>
 </html>

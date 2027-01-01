@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102053056',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102053317',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
 const time=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h} h ${m} min`:m?`${m} min`:`${s} seconds`};
@@ -140,8 +140,10 @@ const big=(h,v,p,img)=>pop(h,`<span class="r1">Power ${fmt(v.a)} → ${fmt(v.b)}
 const LANE=[{q:[]},{q:[]}];const say=(s,c,z,d)=>{const L=LANE[z>=15?0:1];if(L.n&&L.n.s===s){L.n.t=Math.min(L.n.t,.2);return}if(L.q.length>1)L.q.shift();L.q.push({s,c,z:z>=15?Math.min(z,18):12,d:Math.min(d,1.5),t:0})};
 const lanes=dt=>{LANE.forEach((L,i)=>{if(L.n){L.n.t+=dt;if(L.n.t>=L.n.d||L.q.length&&L.n.t>.45)L.n=null}if(!L.n&&L.q.length)L.n=L.q.shift();const q=L.n;if(!q||intro)return;const u=q.t/q.d;text(q.s,V/2,GY-(i?86:101),q.z*(q.t<.12?1.35-q.t*2.9:u>.85?1-(u-.85)*3:1),q.c)})};
 const num=(s,x,y,c,z=13,d=.75)=>{s=String(s);if(x===V/2)return say(s,c,z,d);const D=/^[\d.]/.test(s);if(D){let b=x,e=Math.max(y,GY-58),m=1e9;for(let i=0;i<7;i++){const X1=x+(i?(Math.random()-.5)*64:0),Y1=Math.max(GY-60,y+(i?(Math.random()-.5)*34:0));let o=0;for(const q of nums)if(q.D&&q.t<q.d*.8)o+=Math.max(0,1-Math.abs(q.x-X1)/30)*Math.max(0,1-Math.abs(q.y-Y1)/11);if(o<m){m=o;b=X1;e=Y1}if(!o)break}if(m>.55&&z<12)return;x=b;y=e}else if(Math.abs(x-HX())<32){const G=s[0]==='-'?'-':s[0]==='+'?'+':'n';nums=nums.filter(q=>q.G!==G);nums.push({s,x:HX()+(G==='-'?-16:G==='+'?4:2),y:GY-(G==='n'?58:G==='+'?46:34),c,z:Math.min(z,12),d,t:0,G});return}nums.push({s,x,y,c,z,d,t:0,D});if(nums.length>22)nums.shift()};
-const wait=[],pop=(...a)=>{if(popT>0){if(wait.length<6)wait.push(a)}else show(...a)},next=()=>{popT=0;$('pop').hidden=true;if(wait.length)show(...wait.shift())};
-const show=(h,p,img='',sec=2.4,btn='',fn=null)=>{const e=$('pop');e.innerHTML=`${img}<h2>${h}</h2><p>${p}</p>${btn?`<button class="go" id="ok">${btn}</button>`:''}`;e.hidden=false;e.classList.toggle('full',!!btn);e.classList.toggle('slim',!btn);popT=btn?1e9:sec;if(btn)$('ok').onclick=()=>{wake();next();fn?.()}};
+// quietT: until then notices wait their turn (a big title is on screen)
+let quietT=0,cur_=null;const quiet_=s=>{quietT=T+s;if(popT>0&&cur_){wait.unshift(cur_);popT=0;$('pop').hidden=true}};
+const wait=[],pop=(...a)=>{if(popT>0||T<quietT){if(wait.length<6)wait.push(a)}else show(...a)},next=()=>{popT=0;$('pop').hidden=true;if(wait.length&&T>=quietT)show(...wait.shift())};
+const show=(h,p,img='',sec=2.4,btn='',fn=null)=>{cur_=[h,p,img,sec,btn,fn];const e=$('pop');e.innerHTML=`${img}<h2>${h}</h2><p>${p}</p>${btn?`<button class="go" id="ok">${btn}</button>`:''}`;e.hidden=false;e.classList.toggle('full',!!btn);e.classList.toggle('slim',!btn);popT=btn?1e9:sec;if(btn)$('ok').onclick=()=>{wake();next();fn?.()}};
 // light, sparks, blades of air: everything that flashes in a fight.
 // It is painted small (2 dots for each map unit, the same size as the dots of the figures) and laid over the scene twice, so it glows without going blurry.
 const FQ=2,fcv=document.createElement('canvas'),X=fcv.getContext('2d');let fOn=false,ps=[],decals=[],dim=0,dimC='10,6,24';
@@ -504,7 +506,7 @@ function daily(){const d=today();if(g.newDay(d)){const n=g.s.login.n,x=g.loginGi
 let last=performance.now(),acc=0,ui=0,pu=0,sv=0,hid=0;
 let freeze=0,slowF=0,lite=false;
 function play(dt){const stopped=!$('ask').hidden||popT>1e8;if(freeze>0){freeze-=dt}else if(!stopped){acc+=dt*(g.s.fast?2:1);while(acc>=1/60){g.step(1/60);acc-=1/60}}T+=dt;lunge-=dt;shown=0;for(const v of g.ev)on[v.ev]?.(v);g.ev.length=0;
- if(popT>0){popT-=dt;if(popT<=0)next()}draw(dt);if((ui+=dt)>.1){ui=0;refresh()}if((pu+=dt)>.3){pu=0;const q=QUESTS[g.s.q];if(L_&&(L_.hit&&(!q||q.p(g.s)>=q.m||q.a!==L_.a)||q&&L_.el&&q.p(g.s)>=q.m))L_=null;auto_();draw_()}music();if((sv+=dt)>4){sv=0;daily();save(Date.now()-lastCloud>20000)}}
+ if(popT>0){popT-=dt;if(popT<=0)next()}else if(wait.length&&T>=quietT)next();draw(dt);if((ui+=dt)>.1){ui=0;refresh()}if((pu+=dt)>.3){pu=0;const q=QUESTS[g.s.q];if(L_&&(L_.hit&&(!q||q.p(g.s)>=q.m||q.a!==L_.a)||q&&L_.el&&q.p(g.s)>=q.m))L_=null;auto_();draw_()}music();if((sv+=dt)>4){sv=0;daily();save(Date.now()-lastCloud>20000)}}
 function frame(now){requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.25,(now-last)/1000));last=now;if(!document.hidden){play(dt);if(dt>.001&&dt<.24){slowF=slowF*.985+(dt>.03?1:0)*.015;if(!lite_&&T>6&&slowF>.55){lite_=lite=true;size()}}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();save(true)}else{last=performance.now();const h=hid;bootT=g.s.t;if(h)goneFor((Date.now()-h)/1000);hid=0;pull()}});
 addEventListener('pagehide',()=>save(true));
