@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102084935',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102090405',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -139,7 +139,7 @@ let shown=0,ouch=0,ouchT=0,nq=0,bd_=0,bdT=0,hitfx_=v=>on.hitfx(v),pot=0,potT=0,c
 const big=(h,v,p,img)=>pop(h,`<span class="r1">Power ${fmt(v.a)} → ${fmt(v.b)} (x${(v.b/v.a).toFixed(1).replace('.','.')})</span><br>${p}`,img,0,'Awesome!');
 // words never pile up: news has two fixed lines in the middle (loud and quiet), one line over the demon's head, and every damage number looks for a free spot
 const LANE=[{q:[]},{q:[]}];const say=(s,c,z,d)=>{const L=LANE[z>=15?0:1];if(L.n&&L.n.s===s){L.n.t=Math.min(L.n.t,.2);return}if(L.q.length>1)L.q.shift();L.q.push({s,c,z:z>=15?Math.min(z,18):12,d:Math.min(d,1.5),t:0})};
-const lanes=dt=>{LANE.forEach((L,i)=>{if(L.n){L.n.t+=dt;if(L.n.t>=L.n.d||L.q.length&&L.n.t>.45)L.n=null}if(!L.n&&L.q.length)L.n=L.q.shift();const q=L.n;if(!q||intro)return;const u=q.t/q.d;text(q.s,V/2,Math.max(GY-(i?86:101),(vh<230?i?64:50:0)-oy),q.z*(q.t<.12?1.35-q.t*2.9:u>.85?1-(u-.85)*3:1),q.c)})};
+const lanes=dt=>{if(popT>0)return;LANE.forEach((L,i)=>{if(L.n){L.n.t+=dt;if(L.n.t>=L.n.d||L.q.length&&L.n.t>.45)L.n=null}if(!L.n&&L.q.length)L.n=L.q.shift();const q=L.n;if(!q||intro)return;const u=q.t/q.d;text(q.s,V/2,Math.max(GY-(i?86:101),(vh<230?i?64:50:0)-oy),q.z*(q.t<.12?1.35-q.t*2.9:u>.85?1-(u-.85)*3:1),q.c)})};
 const NSPOT=[[0,0],[.5,-.6],[-.5,-.6],[1,0],[-1,0],[0,-1.1],[0,1.1],[1,-1.1],[-1,-1.1],[1,1.1],[-1,1.1],[1.6,-.5],[-1.6,-.5]];
 const num=(s,x,y,c,z=13,d=.75)=>{s=String(s);if(x===V/2)return say(s,c,z,d);const D=/^[\d.]/.test(s);if(D){const W=s.length*z*.31+3,y0=Math.max(y,GY-58),live=nums.filter(q=>q.t<q.d*.86);let b=null,bo=1e9,hit=null;for(const[dx,dy]of NSPOT){const X1=Math.max(W,Math.min(V-W,x+dx*W*2)),Y1=Math.max(vh<230?Math.max(GY-64,54-oy):GY-64,y0+dy*(z+1));let o=0;const H=[];for(const q of live){const w=W+q.s.length*q.z*.31+1,h=(z+q.z)*.5,u=q.t/q.d,now=q.y-18*(1-(1-u)**2),ox=1-Math.abs(q.x-X1)/w,oy=Math.max(1-Math.abs(q.y-Y1)/h,1-Math.abs(now-Y1)/h);if(ox>0&&oy>0){o+=ox*oy*(!q.D?6:q.z>=z?3:1);H.push(q)}}if(o<bo){bo=o;b=[X1,Y1];hit=H}if(!o)break}if(bo>.05){if(z<12||hit.some(q=>!q.D||q.z>=z))return;for(const q of hit)q.t=q.d}x=b[0];y=b[1]}else if(Math.abs(x-HX())<32){const G=s[0]==='-'?'-':s[0]==='+'?'+':'n';{const X=HX()+(G==='-'?-16:G==='+'?4:2),Y=GY-(G==='n'?58:G==='+'?46:34);nums=nums.filter(q=>q.G!==G&&!(q.D&&Math.abs(q.x-X)<(s.length*12+q.s.length*q.z)*.31+2&&Math.abs(q.y-Y)<13))}nums.push({s,x:HX()+(G==='-'?-16:G==='+'?4:2),y:GY-(G==='n'?58:G==='+'?46:34),c,z:Math.min(z,12),d,t:0,G});return}nums.push({s,x,y,c,z,d,t:0,D});if(nums.length>22)nums.shift()};
 // quietT: until then notices wait their turn (a big title is on screen)
