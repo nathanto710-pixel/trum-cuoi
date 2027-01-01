@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=20270102013924">
-<style>#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#view{position:relative}#gl{background:#140a18}#fx{display:none}#cv{pointer-events:none}.i3{position:relative;display:inline-block;object-fit:contain;vertical-align:middle;image-rendering:auto}</style>
+<link rel="stylesheet" href="../style.css?v=20270102024107">
+<style>#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#view{position:relative}#gl{background:#140a18}#fx{display:none}#cv{pointer-events:none}#subs .i3{display:none}#subs button.sh .i3{display:inline-block}.i3{position:relative;display:inline-block;object-fit:contain;vertical-align:middle;image-rendering:auto}</style>
 </head>
 <body>
 <main id="app">
@@ -36,7 +36,7 @@
 const LANG=(()=>{try{return localStorage.getItem('trumcuoi.lang')||(localStorage.getItem('trumcuoi.v1')||/^vi/i.test(navigator.language)?'vi':'en')}catch(e){return'vi'}})();
 document.documentElement.lang=LANG;
 if(LANG==='en')document.querySelectorAll('[data-en]').forEach(e=>e.hasAttribute('aria-label')?e.setAttribute('aria-label',e.dataset.en):e.textContent=e.dataset.en);
-for(const f of['three.min.js','vfx.js?v=20270102013924','r3.js?v=20270102013924','clay.js?v=20270102013924','stage.js?v=20270102013924','../sprites.js?v=20270102013924',...(LANG==='en'?['data.en.js?v=20270102013924','core.en.js?v=20270102013924','ui.en.js?v=20270102013924']:['data.js?v=20270102013924','core.js?v=20270102013924','ui.js?v=20270102013924'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
+for(const f of['three.min.js','vfx.js?v=20270102024107','r3.js?v=20270102024107','clay.js?v=20270102024107','stage.js?v=20270102024107','../sprites.js?v=20270102024107',...(LANG==='en'?['data.en.js?v=20270102024107','core.en.js?v=20270102024107','ui.en.js?v=20270102024107']:['data.js?v=20270102024107','core.js?v=20270102024107','ui.js?v=20270102024107'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
 </script>
 </body>
 </html>
