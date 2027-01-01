@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),KEY='trumcuoi.v1',VER='?v=20270101160138',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),KEY='trumcuoi.v1',VER='?v=20270101160232',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=n=>{n=Math.floor(n);if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
 const time=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h} giờ ${m} phút`:m?`${m} phút`:`${s} giây`};
 const src=f=>`art/${f}.png${VER}`;
@@ -262,5 +262,8 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.2
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();save(true)}else{last=performance.now();const h=hid;bootT=g.s.t;if(h)goneFor((Date.now()-h)/1000);hid=0;pull()}});
 addEventListener('pagehide',()=>save(true));
 skills();draw_(true);daily();if(!first)pop('Nhóc quỷ nhỏ nhất địa ngục','Bị cả làng cười vì chỉ có một cây gậy khô. Hôm nay nó quyết định sẽ thành trùm cuối. Bắt đầu từ... mấy con gà.',icon('p0',4,130),0,'Đi thôi');if(first?.v===1)pop('Thế giới lớn hơn rồi!','Giờ có 9 vùng, 47 loại quái, 19 boss biết ra chiêu. Thêm đồ, đệ tử, trang phục, hầm ngục và chuyển sinh. Tiến trình cũ vẫn giữ.',icon('p13',2,150),0,'Vào xem');if(first?.t)goneFor((Date.now()-first.t)/1000);refresh();requestAnimationFrame(frame);
+// a newer version on the link: load it at the start, or offer it during play
+const fresh_=async boot=>{if(!VER)return;try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim(),mine=VER.slice(3);if(!/^\d{14}$/.test(v)||v<=mine)return;let tried='';try{tried=sessionStorage.getItem('trum.ver')}catch{}const go=()=>{try{sessionStorage.setItem('trum.ver',v)}catch{}save(true);location.replace(location.pathname+'?'+v)};if(boot&&tried!==v)go();else if(!boot)pop('Có bản mới!','Tải lại để chơi bản mới nhất. Tiến trình vẫn giữ.',icon('chest',4,70),0,'Tải lại',go)}catch{}};
+fresh_(true);setInterval(()=>fresh_(false),9e5);
 window.trum={get g(){return g},play,open_,ACT};
 }
