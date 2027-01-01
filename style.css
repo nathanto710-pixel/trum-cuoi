@@ -108,3 +108,5 @@ nav button{position:relative;height:48px;border-radius:12px;font-size:11px;white
 @media(max-height:620px){nav button{height:42px}#menu{flex-basis:200px}#sk{padding:5px 10px}#sk button{max-height:38px}}
 @media(max-width:374px){#subs{padding:0 3px}#subs button{font-size:10.5px;padding:0 2px;min-width:28px}.tier small,.cell small{font-size:10px}.nm{font-size:10px}nav button{font-size:10px}.row{gap:9px}}
 nav button .px{align-self:end}nav button{grid-template-rows:22px 12px}
+@media(max-width:410px){#subs{padding:0 2px}#subs button{font-size:11.5px;padding:0 3px;min-width:26px}}
+@media(max-width:374px){#subs button{font-size:10.5px;padding:0 2px}}
