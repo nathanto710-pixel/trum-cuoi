@@ -1,7 +1,7 @@
 // Trum Cuoi: the rules. No drawing and no page access here, so sim.js can play it by itself.
 const fresh=()=>({v:2,t:0,gold:0,exp:0,lv:1,form:0,st:1,best:0,top:0,auto:true,push:true,retry:true,snd:true,mus:true,up:{atk:0,hp:0,reg:0,spd:0,crit:0,cdmg:0,gold:0},
  soulc:0,stone:0,book:0,gem:0,core:0,key:5,keyT:0,
- inv:{},glv:{w:0,a:0,h:0,b:0,r:0,n:0},chest:0,log:[],sk:[],slots:[0,1,2,3],soul:{},cores:{},kills:{},team:[],cos:[],look:-1,dun:{gold:0,stone:0,book:0,soul:0,rune:0,egg:0,dice:0},reb:0,pt:{},tree:{},sp:{},spOn:[],egg:0,dice:0,opt:{},qv:QV,gen:{},genOn:[],seal:{},grid:[0,0,0,0,0,0,0,0,0],mzT:{d:'',n:0},mzBest:0,med:{},hunt:{d:'',l:[],got:[]},mk:0,mkt:{d:'',l:[],got:[],r:0},brew:0,rune:{},sock:{},dust:0,relic:[],tower:0,raid:{d:'',n:0,best:0},seen:{},fast:false,
+ inv:{},glv:{w:0,a:0,h:0,b:0,r:0,n:0},chest:0,log:[],sk:[],slots:[0,1,2,3],soul:{},cores:{},kills:{},team:[],cos:[],look:-1,dun:{gold:0,stone:0,book:0,soul:0,rune:0,egg:0,dice:0},reb:0,pt:{},tree:{},sp:{},spOn:[],egg:0,dice:0,opt:{},qv:QV,gen:{},genOn:[],seal:{},grid:[0,0,0,0,0,0,0,0,0],mzT:{d:'',n:0},mzBest:0,med:{},hunt:{d:'',l:[],got:[]},mk:0,mkt:{d:'',l:[],got:[],r:0},brew:0,ngt:0,cas:{},casT:0,nm:{},rune:{},sock:{},dust:0,relic:[],tower:0,raid:{d:'',n:0,best:0},seen:{},fast:false,
  q:0,day:{d:'',c:{},got:{}},login:{d:'',n:0},ach:{},rage:0,play:0,won:false,n:{kill:0,sk:0,rage:0,guard:0,gear:0,die:0,boss:0,brk:0,pull:0,dun:0,enh:0,merge:0,sup:0,weak:0,elite:0,thief:0,sig:0,hunt:0}});
 // old saves load too: version 1 kept one best item per slot and had ten stages
 function loadSave(o){const f=fresh();if(!o||typeof o!=='object'||!(o.v===1||o.v===2))return f;const keep=f.v;
@@ -32,7 +32,7 @@ class Game{
   {const S=this.seals();for(const k in S)p[k]*=1+S[k]/100;const F=this.squad();p.atk*=1+F.atk/100;p.hp*=1+F.hp/100}for(const q of SOULS)a[q.k]+=q.v*(s.soul[q.k]||0);for(const i of s.cos)a[COSTUMES[i].b]+=COSTUMES[i].v;
   const R=this.runes();for(const q of R.list)a[q.e.b]+=runeVal(q.l);for(const q of R.links)if(q.s==='all'){a.atk+=q.x;a.hp+=q.x}else a[q.s]+=q.x;
   let own=0;for(const G of GEAR){const r=this.bestOf(G.k);if(r>=0)a[G.b]+=this.gearVal(G,r);for(let q=0;q<7;q++)if(s.inv[G.k+q]!==undefined)own+=RVAL[q]*.06}
-  for(const k in s.kills)own+=stars(s.kills[k])*4;s.sk.forEach(l=>own+=(l||0)*2);own+=s.form*5;for(const i in s.sp)own+=3*spStar(s.sp[i]);for(const k in s.gen)own+=5*genStar(s.gen[k]);for(const k in s.med)own+=MEDV*medN(s.med[k]);own+=BREWV*s.brew;a.atk+=own;a.hp+=own;
+  for(const k in s.kills)own+=stars(s.kills[k])*4;s.sk.forEach(l=>own+=(l||0)*2);own+=s.form*5;for(const i in s.sp)own+=3*spStar(s.sp[i]);for(const k in s.gen)own+=5*genStar(s.gen[k]);for(const k in s.med)own+=MEDV*medN(s.med[k]);own+=BREWV*s.brew+ROOM[0].v*(s.cas.throne||0);a.atk+=own;a.hp+=own;
   const c={};for(const k in a)c[k]=1+a[k]/100;for(const k of['atk','hp','gold','exp'])c[k]*=1+(CORES.find(q=>q.k===k).v*(s.cores[k]||0))/100;
   const base=(1+.05*(s.lv-1))*EVO_MUL[s.form]*1.4**Math.min(s.reb,60);const set=1+R.set/100;c.atk*=base*set;c.hp*=base*set;for(const k in p)c[k]*=p[k];c.el=R.main;c.reg=c.hp*(1+T('l2')/100);c.guard=Math.min(.6,a.guard/100);c.own=own;return this.c=c}
  // gems now in the gear, the pairs they make and the bonus for many of one kind
@@ -94,7 +94,7 @@ class Game{
  canRune(){const s=this.s;return Object.entries(s.rune).some(([id,n])=>+id.match(/\d+/)[0]<RUNEMAX&&(n>=3||n===2&&Object.values(s.sock).includes(id)))}
  mergeRunes(){const s=this.s;let n=0;for(let l=1;l<RUNEMAX;l++)for(const e of ELEM){const id=e.k+l,up=e.k+(l+1);for(const g in s.sock)if(s.sock[g]===id&&(s.rune[id]||0)>=2){s.rune[id]-=2;s.sock[g]=up;n++}while((s.rune[id]||0)>=3){s.rune[id]-=3;s.rune[up]=(s.rune[up]||0)+1;n++}}if(n){this.stale();this.emit('merge',{n})}return n}
  // blows are stronger against the element they beat, weaker against the one that beats them
- foeEl(){return this.mode==='raid'?null:this.mode==='hunt'?GEN[this.hk.k]?.[0]:this.mode==='dun'?'dark':this.mode==='tower'?ELEM[(this.floor-1)%6].k:this.mode==='maze'?ELEM[(this.mz.r+1)%6].k:this.mode==='trial'?null:REGIONS[regionOf(this.lvl)].e}
+ foeEl(){return this.mode==='raid'?null:this.mode==='night'?REGIONS[this.nr].e:this.mode==='hunt'?GEN[this.hk.k]?.[0]:this.mode==='dun'?'dark':this.mode==='tower'?ELEM[(this.floor-1)%6].k:this.mode==='maze'?ELEM[(this.mz.r+1)%6].k:this.mode==='trial'?null:REGIONS[regionOf(this.lvl)].e}
  counter(){const a=this.b.el,f=this.foeEl();if(!a||!f)return 1;return elem(a).beat===f?COUNTER:elem(f).beat===a?COUNTERED:1}
  rel(i){return this.s.relic[i]||0}
  upRelic(i){const l=this.rel(i);if(l>=RELMAX||this.s.dust<relCost(l))return false;this.s.dust-=relCost(l);while(this.s.relic.length<12)this.s.relic.push(0);this.s.relic[i]=l+1;return true}
@@ -115,6 +115,15 @@ class Game{
  buyGood(j,d){const s=this.s,M=this.market(d),q=GOODS[M.l[j]];if(!this.openHunt()||!q||M.got.includes(j)||s.mk<q.m||q.k==='key'&&s.key>=20)return null;s.mk-=q.m;M.got.push(j);const n=q.n(s.top);let id=null;
   if(q.k==='key')s.key=Math.min(20,s.key+n);else if(q.k==='rune'){id=ELEM[Math.floor(this.rnd()*6)%6].k;this.addRune(id,3)}else if(q.k==='seal'){id=SEALS[Math.floor(this.rnd()*6)%6].k;this.addSeal(id,3)}else if(q.k==='gen'){id=this.pickN(Object.keys(GEN).filter(k=>s.med[k]),1)[0];this.addGen(id,n)}else s[q.k]+=n;return{k:q.k,n,id}}
  drink(){const s=this.s,p=brewCost(s.brew);if(!this.openHunt()||s.mk<p)return false;s.mk-=p;s.brew++;this.keepHp();return true}
+ // the castle and its nightmares
+ openCastle(){return this.s.top>=OPEN.castle}
+ goldHour(){const n=Math.max(1,this.s.best),w=wavesOf(n).flat();return .35*90*(sum(w.map(k=>MOBS[k].rw*CROWD.rw))+4)*this.scale(n).gold*this.b.gold}
+ roomHour(q){const l=this.s.cas[q.k]||0;return q.k==='gold'?this.goldHour()*.1*l:q.h?q.h(l,this.s.top):0}
+ casHours(now){const s=this.s;if(!s.casT||s.casT>now)s.casT=now;return Math.min(CASH,(now-s.casT)/36e5)}
+ collect(now){const s=this.s,h=this.casHours(now),o={};if(!this.openCastle())return null;for(const q of ROOM){const n=Math.floor(this.roomHour(q)*h);if(n<1)continue;o[q.k]=n;if(q.k==='soul')s.soulc+=n;else s[q.k]+=n}if(!Object.keys(o).length)return null;s.casT=now;return o}
+ build(k,now){const q=ROOM.find(q=>q.k===k),s=this.s,l=s.cas[k]||0;if(!q||!this.openCastle()||l>=q.max||s.ngt<q.c(l))return false;this.collect(now);this.casHours(now);s.ngt-=q.c(l);s.cas[k]=l+1;this.keepHp();return true}
+ nightOk(r){return this.openCastle()&&r>=0&&r<REGIONS.length&&this.s.top>=(r+1)*10}
+ night(r){if(!this.nightOk(r)||this.mode!=='stage')return false;const t=this.s.nm[r]||0;this.mode='night';this.nr=r;this.lvl=nightLv(r,t);this.begin(Object.values(REGIONS[r].b).map(k=>[k]));this.emit('night',{r,t});return true}
  // the boss of the day
  openRaid(){return this.s.top>=12}
  raidOf(d){const n=d.split('-').reduce((a,x)=>a*31+ +x,7);return RAID[n%RAID.length]}
@@ -275,6 +284,7 @@ class Game{
  win(){const s=this.s;if(this.mode==='maze')return this.mazeWin();if(this.mode==='dun'){const k=this.dk,f=++s.dun[k],p=this.dunPay(k,f);this.pay(k,p);this.day('dun');s.n.dun++;this.emit('dunwin',{k,f,p});return this.enter(s.st)}
   if(this.mode==='tower'){const p=this.towerPay(this.floor);s.tower=this.floor;s.gem+=p.gem;s.dust+=p.dust;s.dice+=p.dice;this.addGen(this.waves[0][0],3);this.emit('towerwin',{f:this.floor,...p});return this.enter(s.st)}
   if(this.mode==='hunt'){const q=this.hk,m=HUNT[q.i].m,n=2*(q.i+1);if(!s.hunt.got.includes(q.i))s.hunt.got.push(q.i);s.mk+=m;s.n.hunt++;this.addGen(q.k,n);this.emit('huntwin',{k:q.k,m,n});return this.enter(s.st)}
+  if(this.mode==='night'){const r=this.nr,t=s.nm[r]||0,n=nightPay(r,t);s.nm[r]=t+1;s.ngt+=n;this.emit('nightwin',{r,t:t+1,n});return this.enter(s.st)}
   if(this.mode==='trial'){s.form++;this.stale();this.emit('evo',{e:s.form});return this.enter(s.st)}
   const n=s.st,first=s.best<n,rec=s.top<n;if(first){s.best=n;if(rec){s.top=n;const g=bossAt(n)?30:6;s.gem+=g;this.emit('clear',{n,g,boss:bossAt(n)});SKILLS.forEach((k,i)=>{if(k.at===n){const o=this.slotsOpen();for(let q=0;q<o;q++)if(!this.owned(s.slots[q])||s.slots[q]===undefined)s.slots[q]=i;if(!s.slots.slice(0,o).includes(i)&&s.slots.slice(0,o).length<o)s.slots.push(i);this.emit('steal',{i})}});if(n===RST){s.won=true;this.emit('won',{})}}}
   const h=this.hp/this.maxhp(),f=this.form;this.fails=first?0:this.fails;this.enter(s.push?n+1:n);this.hp=this.maxhp()*Math.min(1,h+.4);this.form=f}
