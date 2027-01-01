@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102062444',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102062747',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -482,7 +482,7 @@ let skKey='';function refresh(){const s=g.s,mh=g.maxhp();{const p=g.power();if(!
  const nx=s.best+1,ag=g.mode==='stage'&&!s.push&&s.st<nx&&g.state!=='dead';$('again').hidden=!ag||popT>0;if(ag)set($('again'),`Đánh ải ${stageName(nx)}${s.retry&&g.back>0?` (${Math.ceil(g.back)})`:''}`);
  {const q=s.slots.join()+g.slotsOpen()+g.opened('rage')+g.opened('combo')+g.owned(32);if(skKey!==q){skKey=q;skills()}}document.querySelectorAll('#sk [data-s]').forEach((e,i)=>{const d=g.cd[i],q=SKILLS[s.slots[i]];e.querySelector('.cd').style.transform=`scaleY(${q?Math.min(1,d/q.cd):0})`;set(e.querySelector('.t'),d>0?''+Math.ceil(d):'')});
  const r=$('rage'),f=g.form>0?g.form/BAL.rageTime:s.rage/100;r.querySelector('.fill').style.transform=`scaleY(${f})`;r.classList.toggle('full',s.rage>=100||g.form>0);set(r.querySelector('.t'),g.form>0?''+Math.ceil(g.form):'');$('auto').classList.toggle('on',s.auto);$('auto').setAttribute('aria-pressed',s.auto);$('auto').lastChild.textContent!==(s.auto?'bật':'tắt')&&($('auto').lastChild.textContent=s.auto?'bật':'tắt');
- const q=QUESTS[s.q],Q=$('quest');Q.hidden=!q;if(q){const v=Math.min(q.m,q.p(s)),d=v>=q.m,h=d?'Xong! Nhận':q.top?`đang ${stageName(Math.max(1,s.st))}`:`${v}/${q.m}`;Q.classList.toggle('done',d);set(Q.firstElementChild,q.t);const hh=`${h} ${q.gem?icon('c_gem',1.3,17)+q.gem:icon('i_gold',1.3,17)+fmt(g.questGold())}`;if(Q._h!==hh){Q._h=hh;Q.lastElementChild.innerHTML=hh}}
+ const q=QUESTS[s.q],Q=$('quest');Q.hidden=!q;if(q){const v=Math.min(q.m,q.p(s)),d=v>=q.m,h=d?'Xong! Nhận':q.top?`đang ${stageName(Math.max(1,s.st))}`:`${v}/${q.m}`;Q.classList.toggle('done',d);set(Q.firstElementChild,d?'':q.t);Q.firstElementChild.hidden=d;const hh=`${h} ${q.gem?icon('c_gem',1.3,17)+q.gem:icon('i_gold',1.3,17)+fmt(g.questGold())}`;if(Q._h!==hh){Q._h=hh;Q.lastElementChild.innerHTML=hh}}
  $('fast').classList.toggle('on',s.fast);$('fast').hidden=s.top<2&&!s.fast;$('todo').hidden=!g.opened('daily');$('fast').setAttribute('aria-pressed',s.fast);
  const fe=g.foeEl(),me=g.b.el,cm=g.cm;put('el',(g.opened('rune')&&fe?`${icon('e_'+fe,1.5,17)}<span>${elem(fe).n}${cm>1?' <b class="r1">khắc</b>':cm<1?' <b class="r5">bị khắc</b>':''}</span>`:'')+(g.mod?`<span class="r4">${g.mod.n}</span>`:'')+(g.stk>0?`<span class="r1">Chuỗi ${g.stk}</span>`:''));
  $('sw').style.display=s.snd?'':'none';$('sw').style.fill=s.mus===false?'#8d6fb0':'#ffc531'}
