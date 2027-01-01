@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=20270102051908">
+<link rel="stylesheet" href="../style.css?v=20270102052220">
 <style>/* big moments of the 3D edition: a boss shows its face, a new form is born */
 #vs{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;--c:#ff5a2a}
 #vs .bg{position:absolute;inset:0;background:#08050cb8;animation:vsf 1.35s both}
@@ -99,7 +99,7 @@ return{ready(){const p=document.getElementById('pop'),ok=document.getElementById
 const LANG=(()=>{try{return localStorage.getItem('trumcuoi.lang')||'en'}catch(e){return'en'}})();
 document.documentElement.lang=LANG;
 if(LANG==='en')document.querySelectorAll('[data-en]').forEach(e=>e.hasAttribute('aria-label')?e.setAttribute('aria-label',e.dataset.en):e.textContent=e.dataset.en);
-const PVER='?v=20270102051908';window.PVER_=PVER;window.PF={};for(const f of['models.json','m/clips.bin','m/props.bin','m/land.bin','m/arms.bin'])PF[f]=fetch(f+PVER);for(const f of['three.min.js','vfx.js?v=20270102051908','r3.js?v=20270102051908','clay.js?v=20270102051908','fx3.js?v=20270102051908','stage.js?v=20270102051908','snd3.js?v=20270102051908','../sprites.js?v=20270102051908',...(LANG==='en'?['data.en.js?v=20270102051908','core.en.js?v=20270102051908','ui.en.js?v=20270102051908']:['data.js?v=20270102051908','core.js?v=20270102051908','ui.js?v=20270102051908'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
+const PVER='?v=20270102052220';window.PVER_=PVER;window.PF={};for(const f of['models.json','m/clips.bin','m/props.bin','m/land.bin','m/arms.bin'])PF[f]=fetch(f+PVER);for(const f of['three.min.js','vfx.js?v=20270102052220','r3.js?v=20270102052220','clay.js?v=20270102052220','fx3.js?v=20270102052220','stage.js?v=20270102052220','snd3.js?v=20270102052220','../sprites.js?v=20270102052220',...(LANG==='en'?['data.en.js?v=20270102052220','core.en.js?v=20270102052220','ui.en.js?v=20270102052220']:['data.js?v=20270102052220','core.js?v=20270102052220','ui.js?v=20270102052220'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
 </script>
 </body>
 </html>
