@@ -5,7 +5,11 @@ const FR=`precision highp float;varying vec2 p;varying vec2 uvq;varying vec4 vB;
 float h(vec2 i){i=mod(i,289.);return fract(sin(dot(i,vec2(12.9898,78.233)))*43758.5453);}
 float n(vec2 x){vec2 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 x){return n(x)*.55+n(x*2.1+7.)*.3+n(x*4.3+3.)*.15;}
-void main(){int ty=int(vC.x+.5);float sd=vC.y,al=vC.z,u=vB.w;vec3 col=vec3(0.);float dk=0.;
+// thin licking threads instead of round blobs
+float rd(vec2 x){return 1.-abs(2.*n(x)-1.);}
+float lick(vec2 q){float a=n(q*.8+11.)-.5;q+=vec2(a*.5,a*1.3);return rd(q)*.55+rd(q*vec2(1.9,2.3)+5.)*.3+rd(q*vec2(3.7,4.9)+2.)*.15;}
+vec3 burn_(float h,vec3 a,vec3 b,vec3 c){vec3 k=mix(c*.55,c*1.5,smoothstep(.0,.16,h));k=mix(k,b*1.9,smoothstep(.13,.36,h));return mix(k,a*1.9,smoothstep(.5,.85,h));}
+void main(){int ty=int(vC.x+.5);float sd=vC.y,al=min(vC.z,4.),u=vB.w;vec3 col=vec3(0.);float dk=0.;
  if(ty==0){ // crescent: a razor edge outside, torn streaks behind it
   vec2 q=vec2(p.x,p.y/vC.w);float L=length(q),dir=sign(vB.y-vB.x),sp=abs(vB.y-vB.x),t=mod((atan(q.y,q.x)-vB.x)*dir,6.2831853)/sp;if(t>1.)discard;
   float hd=min(1.,u*3.);hd=1.-(1.-hd)*(1.-hd);float tl=max(0.,(u-.22)/.78);tl=1.-(1.-tl)*(1.-tl);float s=(t-tl)/max(.02,hd-tl);if(s<0.||s>1.)discard;
@@ -29,17 +33,24 @@ void main(){int ty=int(vC.x+.5);float sd=vC.y,al=vC.z,u=vB.w;vec3 col=vec3(0.);f
  }else if(ty==5){float L=length(uvq);float g=max(0.,1.-L);col=c1*(g*g*.9+pow(g,7.)*1.6);
  }else if(ty==6){ // spark
   float k=abs(uvq.y),x=uvq.x*.5+.5;col=(c1*(1.-k)*1.6+c0*smoothstep(.6,0.,k)*2.6)*x*smoothstep(1.,.86,x);
- }else if(ty==7){ // flame, base at the bottom
-  float y=uvq.y*.5+.5;float x=uvq.x+(fb(vec2(y*2.4-uT*2.1+sd,sd))-.5)*1.3*y;float f=fb(vec2(x*2.2+sd*5.,y*2.6-uT*2.6+sd));float w=(1.-y)*.95*smoothstep(0.,.1,y);float k=smoothstep(0.,.5,w-abs(x)+(f-.55)*1.1);k*=smoothstep(1.,.6,y);
-  col=c2*k*1.1+c1*k*k*1.8+c0*pow(k,6.)*1.7*(1.-y);dk=k*.35;
+ }else if(ty==7){ // flame: separate tongues that climb, split and tear off. base at the bottom
+  float y=uvq.y*.5+.5,x=uvq.x+(n(vec2(y*2.2-uT*2.2,sd))-.5)*.75*y;
+  float top=.3+.75*n(vec2(x*2.3+sd*7.,uT*1.7+sd))*(1.-x*x*.75);float f=lick(vec2(x*2.6+sd*3.,y*1.5-uT*2.7));
+  float h=(top-y)*1.25+(f-.55)*1.15-pow(abs(x),3.)*.75-(1.-al)*.6-uvq.x*uvq.x*max(0.,.3-y)*4.;h*=smoothstep(.0,.07,y)*smoothstep(1.,.85,y)*smoothstep(1.,.8,abs(uvq.x));
+  float k=smoothstep(.02,.09,h);col=burn_(h,c0,c1,c2)*k;dk=k*.8;al=1.;
  }else if(ty==8){ // drifting fog, darkens or lightens towards c1
   float L=length(uvq);float f=fb(p*.022+vec2(uT*.05+sd,sd));float k=smoothstep(1.,.1,L)*smoothstep(.25,.8,f);col=c1*k;dk=k;
  }else if(ty==9){ // soft light lying on the ground / shaft
   float L=length(uvq);col=c1*pow(max(0.,1.-L),1.6);
- }else if(ty==11){ // a tongue of energy, burning out from the rim inwards
-  float L=length(uvq);float f=fb(uvq*1.9+sd*5.+vec2(-uT*1.5,uT*2.));float k=smoothstep(u*.95+.1,u*.95+.3,f*.95+.4*(1.-L))*smoothstep(1.,.55,L);col=(mix(c1*1.5,c2*1.1,smoothstep(.1,.75,u+L*.5))*k*(.45+.9*f)+c0*pow(k*(1.-L),3.)*1.2*(1.-u))*.95;dk=k*.5;
+ }else if(ty==11){ // one torn lick of fire, stretched along its flight
+  float x=uvq.x*.5+.5;float f=lick(vec2(x*1.7+sd*5.-uT*2.,uvq.y*1.5+sd));float w=sqrt(max(0.,x))*pow(max(0.,1.-x),.45)*1.25;
+  float h=(w-abs(uvq.y))*1.1+(f-.55)*.9-u*.95;float k=smoothstep(.02,.1,h);col=burn_(h*1.1,c0,c1,c2)*k;dk=k*.7;
+ }else if(ty==12){ // a roaring jet of fire from a mouth; vB.x = how far the front has come
+  float x=uvq.x*.5+.5,w=mix(.07,.8,pow(x,.8));float a=n(vec2(x*3.-uT*3.4,sd))-.5;float yy=(uvq.y+a*.5*x)/w;
+  float f=lick(vec2(x*4.2-uT*4.6,yy*1.25+sd));float h=(1.-abs(yy))*.95+(f-.55)*1.5*(.35+x)-x*.42-(1.-al)*1.3;h=min(h,(vB.x-x)*3.+(f-.5)*.9);h*=smoothstep(1.,.88,x);
+  float k=smoothstep(.02,.1,h);col=burn_(h,c0,c1,c2)*k;dk=k*.85;al=1.;
  }else if(ty==10){ // torn smoke: normal paint, eaten away with age
-  float L=length(uvq);float f=fb(uvq*1.7+sd*7.+u);float k=smoothstep(u*.8+.05,u*.8+.35,f+.55*(1.-L))*smoothstep(1.,.7,L);col=mix(c2,c1,smoothstep(.2,-.6,uvq.y+f*.5-.3))*k*.9;dk=k*.9;}
+  float L=length(uvq);float f=fb(uvq*1.7+sd*7.+u);float f2=lick(uvq*1.3+sd*9.);float k=smoothstep(u*.7+.35,u*.7+.75,f*.55+f2*.45+.6*(1.-L))*smoothstep(1.,.6,L)*.8;col=mix(c2,c1,smoothstep(.2,-.6,uvq.y+f*.5-.3))*k*.9;dk=k*.9;}
  gl_FragColor=vec4(col*al,clamp(dk*al,0.,1.));}`;
 const layer=world=>{const g=new T3.InstancedBufferGeometry();g.setAttribute('position',new T3.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));g.setIndex([0,1,2,0,2,3]);const A={};for(const[k,s]of[['iA',4],['iB',4],['iC',4],['iD',4],['k0',3],['k1',3],['k2',3]]){const a=new T3.InstancedBufferAttribute(new Float32Array(MAX*s),s);a.setUsage(T3.DynamicDrawUsage);g.setAttribute(k,a);A[k]=a}
  const m=new T3.ShaderMaterial({transparent:true,depthWrite:false,depthTest:world,side:2,blending:T3.CustomBlending,blendSrc:T3.OneFactor,blendDst:T3.OneMinusSrcAlphaFactor,uniforms:{uT:{value:0},uV:{value:new T3.Vector2(290,247)},uY:{value:0}},
