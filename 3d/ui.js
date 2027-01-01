@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102070052',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102071028',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -42,7 +42,7 @@ const bossSheet=k=>k&&BOSSES[k]&&SPR.ents[k]&&sheet(SPR.ents[k].f);
 // ---------- canvas: GY is the line the hero stands on
 const GY=158,cv=$('cv'),c=cv.getContext('2d'),V=290,TZ=1.3;
 let k=1,vh=200,oy=0,lo=62,shake=0,T=0,corpses=[],parts=[],nums=[],fx=[],flashT=0,intro=null,lunge=0,hop=[0,0,0];
-let lite_=false;const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(lite_?1.5:3,devicePixelRatio||1);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);k=cv.width/V;vh=cv.height/k;lo=vh<230?64:Math.max(80,Math.min(122,vh*.28));oy=Math.round(vh-lo-GY);c.imageSmoothingEnabled=false;S3.size(r.width,r.height,Math.min(lite_?1.3:2,devicePixelRatio||1),lite_,lo)};
+let lite_=false;const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(lite_?1.5:3,devicePixelRatio||1);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);k=cv.width/V;vh=cv.height/k;lo=vh<230?64:Math.max(80,Math.min(122,vh*.28))+Math.min(110,Math.max(0,vh-400)*.4);oy=Math.round(vh-lo-GY);c.imageSmoothingEnabled=false;S3.size(r.width,r.height,Math.min(lite_?1.3:2,devicePixelRatio||1),lite_,lo)};
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const R=Math.round;
 const Z=2; // dots in the drawings for each map unit
@@ -404,13 +404,13 @@ const TABS=[['me','Nhân vật',[['stat','Nâng cấp','i_atk'],['pt','Tiềm n�
 const KIDS={tower:['chal','Tháp','c_dust'],maze:['chal','Mê Cung','c_maze'],raid:['chal','Trùm thế giới','s10'],hunt:['chal','Truy nã','c_hunt'],castle:['chal','Lâu đài','c_castle'],opt:[()=>home(selG),'Thuộc tính phụ','c_dice']};
 const home=k=>k==='w'?'wp':k==='r'||k==='n'?'acc':'arm',PARTS={wp:['w'],arm:['a','h','b'],acc:['r','n']},kidsOf=p=>Object.keys(KIDS).filter(k=>KIDS[k][0]===p);
 let kid=null;const at_=k=>{for(let i=0;i<TABS.length;i++){const j=TABS[i][2].findIndex(q=>q[0]===k);if(j>=0)return[i,j]}},upOf=k=>{const p=KIDS[k]?.[0];return typeof p==='function'?p():p},inBag=k=>{selG=PARTS[k].includes(selG)?selG:PARTS[k][0]};
-const TI={me:'p3',sk:'s2',eq:'g_w3',al:'ga',go:'g_b2',buy:'chest'},pageOf=k=>{if(KIDS[k])return[k,KIDS[k][1],KIDS[k][2]];const[i,j]=at_(k);return TABS[i][2][j]};
+const TI={me:'p3',sk:'s32',eq:'g_w3',al:'ga',go:'c_castle',buy:'chest'},pageOf=k=>{if(KIDS[k])return[k,KIDS[k][1],KIDS[k][2]];const[i,j]=at_(k);return TABS[i][2][j]};
 let tabI=0;const sub=TABS.map(()=>0),html={};
 const put=(id,h)=>{if(html[id]!==h){html[id]=h;$(id).innerHTML=h}};
 let press=false;
 function draw_(force){if(press&&!force)return;const t=TABS[tabI],nx=t[2].filter(q=>!g.opened(q[0])).sort((a,b)=>OPEN[a[0]]-OPEN[b[0]])[0];if(!g.opened(t[2][sub[tabI]][0])){const i=t[2].findIndex(q=>g.opened(q[0]));if(i>=0)sub[tabI]=i}
  if(kid&&upOf(kid)!==t[2][sub[tabI]][0])kid=null;const me=t[2][sub[tabI]][0];if(PARTS[me]&&!kid)inBag(me);
- const hot=hot_();put('tabs',TABS.slice(0,NAV).map((q,i)=>{const op=q[2].some(x=>g.opened(x[0])),at=Math.min(...q[2].map(x=>OPEN[x[0]]||0)),n1=!op&&TABS.slice(0,NAV).every(z=>z===q||z[2].some(x=>g.opened(x[0]))||Math.min(...z[2].map(x=>OPEN[x[0]]||0))>=at);return`<button data-act="tab:${i}" aria-pressed="${i===tabI}" class="${i===tabI?'on':''} ${op?'':n1?'lk':'hid'} ${hot.includes(i)?'dot':''}">${icon(op?TI[q[0]]:'lock',1.2,20)}${op?q[1]:'Ải '+stageName(at)}</button>`}).join(''));
+ const hot=hot_();put('tabs',TABS.slice(0,NAV).map((q,i)=>{const op=q[2].some(x=>g.opened(x[0])),at=Math.min(...q[2].map(x=>OPEN[x[0]]||0)),n1=!op&&TABS.slice(0,NAV).every(z=>z===q||z[2].some(x=>g.opened(x[0]))||Math.min(...z[2].map(x=>OPEN[x[0]]||0))>=at);return`<button data-act="tab:${i}" aria-pressed="${i===tabI}" class="${i===tabI?'on':''} ${op?'':n1?'lk':'hid'} ${hot.includes(i)?'dot':''}">${icon(op?q[0]==='me'?'h'+g.s.form:TI[q[0]]:'lock',1.2,20)}${op?q[1]:'Ải '+stageName(at)}</button>`}).join(''));
  const rk=k=>{const j=PRI.indexOf(k);return j<0?50:j},sd=t[2].map(q=>q[0]).filter(k=>g.opened(k)&&dot_(k)).sort((a,b)=>rk(a)-rk(b)).slice(0,2);$('subs').hidden=t[2].length<2;put('subs',t[2].map((q,i)=>{const op=g.opened(q[0]);if(!op&&q!==nx)return'';return`<button data-act="sub:${i}" ${op?'':'disabled'} aria-pressed="${i===sub[tabI]}" class="${i===sub[tabI]&&op?'on':op?'':'sh'} ${op&&sd.includes(q[0])?'dot':''}">${icon(op?q[2]:'lock',1.1,17)}<span>${op?q[1]:`${q[1]}: ${stageName(OPEN[q[0]])}`}</span></button>`}).join('')+`<button data-act="help" aria-label="Giải thích" style="min-width:34px;flex-grow:0;color:var(--gold)"><span style="font-size:16px;grid-row:1/3">?</span></button>`);
  put('panel',(kid?`<button class="row back" data-act="back"><span class="ic">‹</span><span class="tx"><h2>${KIDS[kid][1]}</h2></span><span>Quay lại</span></button>`:'')+V_[page()]());$('todo').classList.toggle('dot',TABS[NAV][2].some(q=>dot_(q[0])));hand()}
 const open_=k=>{k={core:'reb',gear:'wp'}[k]||k;kid=KIDS[k]?k:null;const[i,j]=at_(kid?upOf(k):k);tabI=i;sub[i]=j;$('app').classList.remove('shut');$('panel').scrollTop=0;draw_(true);tip()};
