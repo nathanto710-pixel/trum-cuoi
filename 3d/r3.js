@@ -22,7 +22,7 @@ const load=async k=>{if(packs[k])return packs[k];return packs[k]=(async()=>{cons
   g.setAttribute('position',A(p,3));const nf=new Float32Array(q.n*3);for(let i=0;i<q.n;i++)for(let j=0;j<3;j++)nf[i*3+j]=N[i*4+j]/127;g.setAttribute('normal',A(nf,3));
   g.setAttribute('aC',A(new Uint8Array(b,q.c,q.n*4),4,true));g.setAttribute('aM',A(new Uint8Array(b,q.m,q.n*4),4,true));g.setAttribute('skinIndex',A(new Uint8Array(b,q.i,q.n*4),4));g.setAttribute('skinWeight',A(new Uint8Array(b,q.w,q.n*4),4,true));g.setIndex(A(new Uint16Array(b,q.f,q.k),1));
   g.boundingSphere=new T3.Sphere(new T3.Vector3(0,40,0),200);let sg=null;if(q.sk){sg=new T3.BufferGeometry();for(const a of['position','normal','skinIndex','skinWeight'])sg.setAttribute(a,g.attributes[a]);sg.setIndex(A(new Uint16Array(b,q.sf,q.sk),1));sg.boundingSphere=g.boundingSphere}geos[n]={g,q,sg}}ready=true;for(const f of LOADS)f(k)})()};
-const packOf=n=>/^h\d+$/.test(n)?n:n==='_'?null:Object.keys(meta||{}).find(k=>meta[k][n]);
+const packOf=n=>/^[hk]\d+$/.test(n)?n:n==='_'?null:Object.keys(meta||{}).find(k=>meta[k][n]);
 const has=n=>{if(geos[n])return true;const p=meta&&packOf(n);if(p)load(p);return false};
 const SHM=new T3.MeshBasicMaterial({colorWrite:false,depthWrite:false});
 // a dark ink line around the big ones
