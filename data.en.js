@@ -165,7 +165,7 @@ const SKILLS=[
  {n:'Verdict',b:'anubis',cd:16,exec:.2,z:'light',k:'judge',d:'Anyone under 20% HP dies'},
  {n:'Fire Breath',b:'rong',cd:17,ticks:5,z:'fire',k:'fire',d:'5 waves of fire'},
  {n:'Emperor Blade',b:'vua',cd:18,z:'slash',k:'king',d:'One cut across the battlefield'},
- {n:'Blizzard',b:'yeti',cd:17,ticks:4,stun:.8,m:'ice',k:'snow',d:'4 waves of ice, each one stalls them'},
+ {n:'Blizzard',b:'yeti',cd:17,ticks:4,stun:.8,m:'ice',k:'snow',d:'4 waves of ice, each one stuns'},
  {n:'Trample',b:'mamut',cd:18,push:40,stun:1,z:'smash',k:'stomp',d:'Mammoths stampede across'},
  {n:'Wings of Light',b:'daithiensu',cd:22,heal:.35,ward:3,z:'light',k:'wings',d:'Heal 35% HP, 3 seconds immortal'},
  {n:'Sunburst',b:'mattroi',cd:26,stun:1.2,z:'fire',k:'sun',d:'Blows up the whole screen'},
@@ -181,7 +181,7 @@ const SKILLS=[
  {n:'Mini Black Hole',b:'hoden',cd:20,ticks:5,pull:1,m:'curse',k:'hole',d:'Pulls all in, crushes 5 times'},
  {n:'Spam',b:'manxanh',cd:19,stun:1,ward:2,z:'bolt',k:'pops',d:'Windows burst everywhere, 2 seconds immortal'},
  {n:'Delete Forever',b:'nguoiviet',cd:28,exec:.35,z:'bolt',k:'erase',d:'Anyone under 35% HP vanishes'},
- {n:'Roar',b:'trex',cd:20,stun:1.5,buff:[.5,8],k:'roar',d:'Stalls all, +50% attack for 8 seconds'},
+ {n:'Roar',b:'trex',cd:20,stun:1.5,buff:[.5,8],k:'roar',d:'Stuns all, +50% attack for 8 seconds'},
  {n:'Eruption',b:'nuilua',cd:20,ticks:4,z:'fire',k:'erupt',d:'Lava rocks fall 4 times'},
  {n:'Ice Cream Party',b:'banhkem',cd:18,heal:.2,stun:1,m:'ice',k:'snow',d:'Cold cream pours down, heals 20% HP'},
  {n:'Sticky Candy',b:'nuhoang',cd:16,stun:2.5,pull:1,m:'bind',k:'web',d:'Glues the pack for 2.5 seconds'},
@@ -221,9 +221,9 @@ const WEAPONS=[
  {k:'dao',n:'Twin Blades',at:7,a7:5,spd:2.3,dmg:.62,full:1,max:3,cl:.5,crit:.12,z:'bite',d:'Fast stabs, many crits, hits few',w:'Bosses',bar:[5,2,1]},
  {k:'riu',n:'Whirl Axe',at:12,spd:.72,dmg:1.3,full:7,max:16,cl:.8,push:12,z:'slash',d:'Spins around, knocks the pack back',w:'Big packs',bar:[2,3,5]},
  {k:'cung',n:'Demon Crossbow',at:22,spd:1.15,dmg:1,range:110,line:1,max:12,cl:1,z:'bolt',d:'Shoots through the line, safer',w:'Staying alive',bar:[3,3,3]},
- {k:'hai',n:'Scythe',at:34,spd:.85,dmg:1.15,reach:16,full:4,max:11,cl:.7,exec:.15,leech:.004,z:'slash',d:'Kills enemies under 15% HP, drains HP',w:'Tanky enemies',bar:[2,4,4]},
+ {k:'hai',n:'Scythe',at:34,spd:.85,dmg:1.15,reach:16,full:4,max:11,cl:.7,exec:.15,leech:.004,z:'slash',d:'Finishes enemies under 15% HP, steals HP',w:'Tanky enemies',bar:[2,4,4]},
  {k:'bua',n:'Thunder Hammer',at:48,spd:.5,dmg:2.9,full:3,max:14,cl:.45,stun:.7,z:'smash',d:'Very slow, very strong, stuns an area',w:'Bosses, tanky enemies',bar:[1,5,3]},
- {k:'truong',n:'Fire Staff',at:66,spd:.9,dmg:.85,range:110,blast:46,max:14,cl:1,skill:.5,z:'fire',d:'Exploding fireballs, skills 50% stronger',w:'Skill builds',bar:[2,2,4]},
+ {k:'truong',n:'Fire Staff',at:66,spd:.9,dmg:.85,range:110,blast:46,max:14,cl:1,skill:.5,z:'fire',d:'Exploding fireballs, skills hit 50% harder',w:'Skill builds',bar:[2,2,4]},
  {k:'xich',n:'Hell Chain',at:88,spd:.95,dmg:.95,reach:90,full:9,max:18,cl:.7,pull:10,z:'bite',d:'Whips half the screen, pulls enemies in',w:'Big packs',bar:[3,3,5]}];
 const WP=Object.fromEntries(WEAPONS.map(w=>[w.k,w])),WM_AT=[100,500,2000,8000,25000,80000,250000],WMV=10,wmLv=n=>WM_AT.filter(x=>(n||0)>=x).length;
 const GEAR=[{k:'w',n:'Weapon',b:'atk',t:'attack',f:1},{k:'a',n:'Armor',b:'hp',t:'HP',f:1},{k:'h',n:'Helmet',b:'hp',t:'HP',f:.7},{k:'b',n:'Boots',b:'gold',t:'gold',f:.45},{k:'r',n:'Ring',b:'cdmg',t:'crit damage',f:.6},{k:'n',n:'Necklace',b:'exp',t:'EXP',f:.35}];
@@ -342,7 +342,7 @@ const elem=k=>ELEM.find(e=>e.k===k),foeOf=k=>ELEM.find(e=>e.beat===k);
 const RELICS=[
  {n:'Hourglass',d:l=>`Adds ${4*l} seconds to boss fights`},{n:'Vampire Fang',d:l=>`Each hit heals ${(.3*l).toFixed(1)}% HP`},{n:'Golden Egg',d:l=>`${3*l}% of enemies drop 5x gold`},{n:'Phoenix Feather',d:l=>`Revive once per stage with ${20*l}% HP`},
  {n:'Pack Bell',d:l=>`Minions hit harder by ${40*l}%`},{n:'Wind Boots',d:l=>`Run faster by ${12*l}%`},{n:'Hawk Eye',d:l=>`Counter chance against bosses + ${3*l}%`},{n:'Fury Mark',d:l=>`Start stages with ${8*l}% rage`},
- {n:'Old Claw',d:l=>`Full-power hits strike more enemies: ${l} `},{n:'Forbidden Book',d:l=>`Skills recharge faster by ${4*l}%`},{n:'Broken Crown',d:l=>`Counters hit harder by ${25*l}%`},{n:'Dragon Heart',d:l=>`Demon Form lasts longer by ${l} seconds`}];
+ {n:'Old Claw',d:l=>`Full-power hits reach more enemies: ${l} `},{n:'Forbidden Book',d:l=>`Skills recharge faster by ${4*l}%`},{n:'Broken Crown',d:l=>`Counters hit harder by ${25*l}%`},{n:'Dragon Heart',d:l=>`Demon Form lasts longer by ${l} seconds`}];
 const RELMAX=5,relCost=l=>[12,20,40,80,150][l];
 // ---- points from levels: one a level, spent by hand, the limit grows with the form
 const PTS=[{k:'str',n:'Might',i:'i_atk',b:'atk',v:2,t:'attack'},{k:'vit',n:'Vitality',i:'i_hp',b:'hp',v:2,t:'HP'},{k:'hit',n:'Edge',i:'cdmg',b:'cdmg',v:2,t:'crit damage'},{k:'wis',n:'Mind',i:'s2',b:'skill',v:2,t:'skill damage'},{k:'luck',n:'Luck',i:'i_gold',b:'gold',v:2,t:'gold'}],ptCap=f=>15+12*f;
@@ -426,21 +426,21 @@ const TIP={pas:['Nothing to press, they always work',['Press Equip to carry one'
  skill:['Skills fire by themselves when ready',['Touch a skill, then press Use','Levels belong to the Slot: swapping skills loses nothing','Feeling lazy? Tap Auto fill']],
  wp:['Rarity gives damage, type gives fighting style',['Use stones to enhance your weapon','Got 5 of the same? Tap Merge all','Scroll down for types: one for packs, one for bosses']],
  evo:['New form: double power and a new ability',['Train to the needed level','Tap Challenge and beat your shadow']],
- pet:['Beat enough enemies and they join you',['Beat 120 of a kind and it follows you','Tap its picture to bring it along']],
+ pet:['Beat enough enemies and they join you',['Beat 120 of a kind to recruit it','Tap its picture to bring it along']],
  arm:['Armor and helmet add HP. Boots add gold',['The best piece is worn automatically','Got 5 the same? Tap Merge all']],acc:['Rings and necklaces',['Merge and enhance just like armor']],chal:['Tower, Maze, World Boss, Wanted, Castle',['A red dot means you have tries left']],
- soul:['Power bought with souls, kept forever',['Enemies and bosses drop souls','Raise Warrior Soul first']],
+ soul:['Spend souls on power you keep forever',['Enemies and bosses drop souls','Raise Warrior Soul first']],
  chest:['Open chests with diamonds to get gear',['10 items each time','Open more to level the chest up for better gear']],
  pt:['Each level gives 1 point to spend',['Might hits harder, Vitality lives longer','Made a mistake? You can reset']],
  dun:['Use keys to get just what you need',['1 key per run, clear it in 60 seconds','Tap Sweep on floors you have beaten','1 key every 20 minutes']],
- tower:['A boss on each floor, free to play',['Climb floors for relic dust','Losing costs nothing, come back stronger']],
+ tower:['A boss on each floor, free to play',['Climb floors for relic dust','Losing costs nothing, try again any time']],
  relic:['12 relics, each changes one rule',['Get dust in the Tower','Forge the ones that fit your style']],
- tree:['Three branches, not enough points for all',['Each new stage gives 1 talent point','Go deep in one branch, the last node is very strong']],
+ tree:['Three branches, not enough points for all',['Each new stage gives 1 talent point','Go deep in one branch: the last talent is very strong']],
  cos:['Each costume gives 20% power forever',['Each one adds its own stat too','Wear any of them, the others still count']],
  spirit:['Spirits fly with you, each has its own magic',['Hatch eggs, repeats add stars','Only the one you carry uses its magic']],
  opt:['Roll dice to add stats to gear',['Lock a good line, then roll again','Rarer gear has more lines']],
  raid:['One boss a day, 3 tries, you cannot lose',['More damage in 60 seconds means more rewards']],
- gen:['Beaten bosses jump in to help',['Pick generals to send to battle','2 generals of one element are stronger']],
- rune:['Socket runes in gear, the weapon rune sets your element',['Pick a gear slot, tap a rune','Use the element the region fears','3 the same merge into a higher level']],
+ gen:['Beaten bosses jump in to help',['Pick generals to send to battle','2 generals of the same element are stronger']],
+ rune:['Socket runes in gear, the weapon rune sets your element',['Pick a gear slot, tap a rune','Use the element the region fears','Merge 3 of the same into a higher level']],
  maze:['Go room by room, pick a blessing each time',['2 runs a day','You keep the loot even if you fall']],
  hunt:['Old bosses return with special rules',['Beat them for dark coins']],shop:['Spend dark coins',['Demon Potions add power forever','New goods every day']],
  reb:['Start over, but much stronger',['Do it when you are stuck for long','You only lose gold, stages and gold-bought stats']],core:['Spend cores from rebirth',['Each core raises a mark, kept forever']],
