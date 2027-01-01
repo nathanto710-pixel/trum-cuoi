@@ -184,3 +184,12 @@ nav button.hid{visibility:hidden}nav button.lk{color:#fff}
 @media(prefers-reduced-motion:reduce){.chs,.chs *,.lt .cell,.cht{animation-duration:.01s!important;animation-delay:0s!important}}
 .chi{display:block;width:92px;height:92px;background:url(art/chest.webp) 0 0/900% 100%}
 .chs.egg .cb{background-image:url(art/egg.webp)}
+.chs.forge .cb{background-image:url(art/forge.webp);animation-duration:.5s;animation-delay:.1s}
+.chs.forge .ry{animation-delay:.34s,.34s}.chs.forge:after{animation-delay:.3s}.chs.forge{animation:chk .2s .33s linear}
+.forge~.lt .cell{animation-delay:calc(.45s + var(--i)*.055s)}.forge~.cht{animation-delay:.4s}
+/* sparks off an upgrade button */
+.spk{position:fixed;z-index:8;pointer-events:none}
+.spk u{position:absolute;inset:-2px;border-radius:12px;box-shadow:0 0 0 2px #fff3c0,0 0 18px 5px #ffb52e;animation:spu .38s ease-out both}
+.spk i{position:absolute;width:4px;height:17px;margin:-8px -2px;border-radius:2px;background:linear-gradient(#fff8d8,#ffb52e 55%,#ff6a1000);transform:rotate(var(--a));animation:spi .46s cubic-bezier(.2,.6,.5,1) both}
+@keyframes spu{from{opacity:1}to{opacity:0;transform:scale(1.14,1.3)}}
+@keyframes spi{55%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--a)) scaleY(.5)}}
