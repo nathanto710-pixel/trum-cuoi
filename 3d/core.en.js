@@ -350,7 +350,7 @@ class Game{
    if(m==='charge'){f.sd=f.sdMax=f.max*.085;f.chT=f.chMax=5;this.emit('charge',{k:f.k})}}}
  // ---- away from the game
  awayMax(){return 10*3600}
- away(sec){sec=Math.min(sec,this.awayMax());if(sec<60)return null;const s=this.s,n=Math.max(1,s.best),w=wavesOf(n).flat(),rw=sum(w.map(k=>MOBS[k].rw*CROWD.rw))+4,e=.35*sec/40,z=this.scale(n),g=e*rw*z.gold*this.b.gold*(1+(this.b.away-1)),x=e*rw*z.exp*this.b.exp*.6,so=this.opened('soul')?Math.round(e*w.length*.16*1.055**n):0;const lv=s.lv;s.gold+=g;s.soulc+=so;const k=w[0];for(const k of new Set(w))s.kills[k]=(s.kills[k]||0)+Math.round(e*w.filter(q=>q===k).length*.5);this.exp(x);this.stale();this.ev=this.ev.filter(v=>v.ev!=='lvup');return{sec,g,so,lv:s.lv-lv}}
+ away(sec){sec=Math.min(sec,this.awayMax());if(sec<60)return null;const s=this.s,n=Math.max(1,s.best),w=wavesOf(n).flat(),rw=sum(w.map(k=>MOBS[k].rw*CROWD.rw))+4,e=.35*sec/40,z=this.scale(n),g=e*rw*z.gold*this.b.gold*(1+(this.b.away-1)),x=e*rw*z.exp*this.b.exp*.6,so=this.opened('soul')?Math.round(e*w.length*.16*1.055**n):0;const lv=s.lv;s.gold+=g;s.soulc+=so;const k=w[0];for(const k of new Set(w))s.kills[k]=(s.kills[k]||0)+Math.round(e*w.filter(q=>q===k).length*.5);this.exp(x);this.stale();this.ev=this.ev.filter(v=>v.ev!=='lvup');return{sec,g,x,so,l0:lv,lv:s.lv-lv,full:sec>=this.awayMax()}}
 }
 Game.ids=0;
 if(typeof module!=='undefined')module.exports={Game};

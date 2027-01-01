@@ -144,3 +144,9 @@ nav button.hid{visibility:hidden}nav button.lk{color:#fff}
 /* two skills that belong together */
 .pair{display:flex;align-items:center;gap:6px;flex:none}.pair .sg{width:36px;height:36px;border-radius:10px}.pair b{font-size:16px;color:var(--gold)}.pair.big .sg{width:64px;height:64px;border-radius:16px}.pair.big{gap:12px;justify-content:center}.pair.big b{font-size:26px}
 .ic.rd{border-radius:10px;background:#14161c}
+
+/* welcome back card */
+.away{display:grid;justify-items:center;gap:10px;width:100%}.aw1{width:124px;height:124px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 40%,#5a2a3c,#1a1016);box-shadow:0 0 0 3px var(--gold),0 0 30px #ffb02a55;display:grid;justify-items:center}.aw1{align-items:center}.aw1>img:not(.i3){width:122px;height:128px;object-fit:cover;object-position:50% 8%}
+.away h2{margin:2px 0 0}.aw2{width:82%;height:20px}.aw2 i{background:linear-gradient(#ffd97a,#e0a02c)!important}.aw2 b{color:#fff}.aw2 b{font-size:12.5px;line-height:20px}.awf{color:#fff;font-size:13px;margin:0}.aw3{display:flex;justify-content:center;gap:8px;width:100%}.aw3 .cell{flex:1;max-width:116px;min-height:96px;display:grid;justify-items:center;align-content:start;gap:3px;padding:10px 4px;animation:awp .45s var(--d) both cubic-bezier(.2,1.5,.4,1)}.aw3 b{font-size:16px;color:var(--gold)}.aw3 small{font-size:12px;color:#fff}
+.aw4{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800}.aw4 i{width:34px;height:10px;background:var(--gold);clip-path:polygon(0 30%,65% 30%,65% 0,100% 50%,65% 100%,65% 70%,0 70%)}.aw4 b{color:#8df07a;font-size:20px}.away .go{min-width:190px;margin-top:4px}
+@keyframes awp{0%{opacity:0;transform:scale(.5)}}@media(prefers-reduced-motion:reduce){.aw3 .cell{animation:none}}
