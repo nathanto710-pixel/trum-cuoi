@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102090405',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102090931',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -93,7 +93,7 @@ function draw(dt){
  DT=dt;dS=Math.max(-20,Math.min(60,s-lastS));lastS=s;fxBegin();marks(dt,dS);for(const p of ps)p.x-=dS;
  if(dim>0){dim-=dt*1.1;S3.dim(Math.min(1,Math.max(0,dim)))}
  const sh=()=>{};const sh_=(x,y,w)=>{c.fillStyle='#0a061430';c.beginPath();c.ellipse(x*k,(y+oy)*k,(w+1.5)*k,(w*.26+1)*k,0,0,7);c.fill();c.fillStyle='#0a061440';c.beginPath();c.ellipse(x*k,(y+oy)*k,w*.72*k,w*.2*k,0,0,7);c.fill();return;c.fillStyle='#00000044';c.fillRect(R((x-w)*k),R((y-1+oy)*k),R(w*2*k),R(2*k));c.fillRect(R((x-w+2)*k),R((y-2+oy)*k),R((w*2-4)*k),R(4*k))};
- const crowd=g.foes.filter(f=>f.hp>0&&f.x<V+80).sort((a,b)=>a.y-b.y);for(const f of crowd){f.ps=pose(f);if(!f.hide)sh(f.x+f.ps.x*.8,GY+f.y,(f.boss?f.d.chief?17:26:f.el?13:9)*(1+f.ps.y*.025))}sh(HX(),GY,g.form>0?16:11);
+ const crowd=g.foes.filter(f=>f.hp>0&&(f.x<V+80||f.boss)).sort((a,b)=>a.y-b.y);for(const f of crowd){f.ps=pose(f);if(!f.hide)sh(f.x+f.ps.x*.8,GY+f.y,(f.boss?f.d.chief?17:26:f.el?13:9)*(1+f.ps.y*.025))}sh(HX(),GY,g.form>0?16:11);
  for(const b of corpses){b.t+=dt;if(b.boss){b.x-=dS;const r=Math.min(1,b.t/.45);if(b.t<2)S3.dead(b,r,b.t>1.4?Math.max(0,1-(b.t-1.4)/.5):1,GY)}else{const gy=GY+b.ly;b.x+=b.sp*dt-dS;b.vy+=520*dt;b.y+=b.vy*dt;if(b.y>=gy){b.y=gy;if(b.vy>60){b.vy*=-.34;b.sp*=.45;dust(b.x,gy,1)}else{b.vy=0;b.sp*=.8}}const e=Math.min(1,b.t/.3),a=b.t>.5?1-(b.t-.5)/.4:1;if(b.t>.5&&!b.z){b.z=1;burst(b.x,gy-5,lite?2:4,'dark',{k:'dot',sp:26,up:34,g:-30,d:.6,r:2})}S3.dead(b,e,a,GY)}}
  corpses=corpses.filter(b=>b.t<(b.boss?2:.9));
  barN=0;const foe=f=>{const fy=GY+f.y,n=f.boss?bossEnt(f):f.k,o={};if(f.d.chief)o.sc=1.85;if(f.el)o.sc=1.45;else if(!f.boss)o.sc=(g.mod?.sc||1)*MS;if(f.thief){o.sc=1.15;if(f.left<=0)o.flip=1}if(f.k==='bong'){o.flip=1;o.tint='dark';o.sc=1}let a=f.anim,i;if(a==='atk'){i=atkFrame(f.at,f.boss?f.w:.42,f.boss?f.w+.7:.85);if(f.k==='cung'&&i>2)i=5}else i=Math.floor((T+f.id*.3)*6)%6;if(a==='idle'&&f.sd>0)i=2,a='atk';
@@ -681,8 +681,8 @@ const KCOL=['#d8a04a','#ff6a2a','#4a7ad8','#a86aff','#e0343a','#ff5a4a','#5affb0
 const face=n=>'f/p_'+n+'.webp'+VER,seenF={},preF=n=>{if(!seenF[n]){seenF[n]=new Image;seenF[n].src=face(n)}};
 const showF=(n,t,s)=>{document.getElementById('vs')?.remove();const e=document.createElement('div');e.id='vs';e.style.setProperty('--c',FACE[n]||'#d8481e');e.innerHTML=`<div class="bg"></div><div class="bd"></div><div class="im"><img src="${face(n)}" alt=""></div><div class="tx"><b>BOSS</b><h3>${t}</h3><p>${s}</p></div>`;$('view').append(e);setTimeout(()=>e.remove(),1400)};
 on.boss=(f0=>v=>{f0(v);const f=g.boss();if(!f||v.chief)return;const c=(BKIT[f.k]||['','dust'])[1],p=SP[c]?c:'dust',X_=()=>Math.min(f.x,206)+14,own=f.k!=='bong',dl=own?1.15:0;let hit=0;
- if(own){intro=null;freeze=Math.max(freeze,dl);showF(f.k,BOSSES[f.k].n,cardT_()||BOSSES[f.k].t||'')}f.leap=3.4;
- act(1.5,(u,t)=>{if(f.hp<=0)return;const k=Math.min(1,t/.62);f.leap=k<1?(1-k*k)*3.4:0;if(k<1)F3.mark(X_(),f.y,20+34*k,6,P3.shadow,{al:.9*k});else if(!hit){hit=1;blast3(X_(),f.y,74,p,{toss:0,sh:.9,n:22,d:1.1,pw:1.3,cd:2.4});freeze=Math.max(freeze,.07);beep(52,.5,.12,'sawtooth',24)}if(t>.62&&t<1.5){const q=(t-.62)/.88;F3.mark(X_(),f.y,60+90*q,0,P3[p],{u:q,al:1-q})}},dl)})(on.boss);
+ if(own){intro=null;freeze=Math.max(freeze,dl);showF(f.k,BOSSES[f.k].n,cardT_()||BOSSES[f.k].t||'')}f.leap=5.6;
+ act(1.5,(u,t)=>{if(f.hp<=0)return;const k=Math.min(1,t/.62);f.leap=k<1?(1-k*k)*5.6:0;if(k<1)F3.mark(X_(),f.y,20+34*k,6,P3.shadow,{al:.9*k});else if(!hit){hit=1;blast3(X_(),f.y,74,p,{toss:0,sh:.9,n:22,d:1.1,pw:1.3,cd:2.4});freeze=Math.max(freeze,.07);beep(52,.5,.12,'sawtooth',24)}if(t>.62&&t<1.5){const q=(t-.62)/.88;F3.mark(X_(),f.y,60+90*q,0,P3[p],{u:q,al:1-q})}},dl)})(on.boss);
 // a new land: the screen closes, opens on the new place, and its name comes up large
 const LAND_C=['#ff7a2a','#3affc0','#a86aff','#ffb04a','#ff6a4a','#8ad8ff','#ffe08a','#3ae0ff','#ff3a1a','#a8f05a','#ffb04a','#8a9aff','#ff4ab0','#8af05a','#ff9ad0'];
 const showR=(r,t)=>{quiet_(3.2);const nm=`Region ${r+1}`;document.getElementById('rg')?.remove();const e=document.createElement('div');e.id='rg';e.style.setProperty('--c',LAND_C[r%15]);e.innerHTML=`<i class="ir"></i><div><small>${nm}</small><h3>${REGIONS[r].n}</h3><s></s><p>${t?'Much harder than last time':REGIONS[r].s}</p></div>`;$('view').append(e);setTimeout(()=>e.remove(),3400);tune([196,294,392,587],.13)};

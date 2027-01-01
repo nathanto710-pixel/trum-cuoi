@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102090405',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102090931',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -96,7 +96,7 @@ function draw(dt){
  DT=dt;dS=Math.max(-20,Math.min(60,s-lastS));lastS=s;fxBegin();marks(dt,dS);for(const p of ps)p.x-=dS;
  if(dim>0){dim-=dt*1.1;c.fillStyle=`rgba(${dimC},${Math.min(.52,Math.max(0,dim)*.62)})`;c.fillRect(0,0,cv.width,cv.height)}
  const sh=(x,y,w)=>{c.fillStyle='#0a061430';c.beginPath();c.ellipse(x*k,(y+oy)*k,(w+1.5)*k,(w*.26+1)*k,0,0,7);c.fill();c.fillStyle='#0a061440';c.beginPath();c.ellipse(x*k,(y+oy)*k,w*.72*k,w*.2*k,0,0,7);c.fill();return;c.fillStyle='#00000044';c.fillRect(R((x-w)*k),R((y-1+oy)*k),R(w*2*k),R(2*k));c.fillRect(R((x-w+2)*k),R((y-2+oy)*k),R((w*2-4)*k),R(4*k))};
- const crowd=g.foes.filter(f=>f.hp>0&&f.x<V+80).sort((a,b)=>a.y-b.y);for(const f of crowd){f.ps=pose(f);if(!f.hide)sh(f.x+f.ps.x*.8,GY+f.y,(f.boss?f.d.chief?17:26:f.el?13:9)*(1+f.ps.y*.025))}sh(HX(),GY,g.form>0?16:11);
+ const crowd=g.foes.filter(f=>f.hp>0&&(f.x<V+80||f.boss)).sort((a,b)=>a.y-b.y);for(const f of crowd){f.ps=pose(f);if(!f.hide)sh(f.x+f.ps.x*.8,GY+f.y,(f.boss?f.d.chief?17:26:f.el?13:9)*(1+f.ps.y*.025))}sh(HX(),GY,g.form>0?16:11);
  for(const b of corpses){b.t+=dt;if(b.boss){b.x-=dS;const r=Math.min(1,b.t/.45);if(b.t<1.3||Math.floor(b.t*14)%2)spr(b.k,'idle',0,b.x+r*12,GY+b.ly+r*4,{rot:r*1.5,cy:b.cy*.5,sc:b.sc,tint:b.t<.14?'white':b.dark?'dark':0})}else{const gy=GY+b.ly;b.x+=b.sp*dt-dS;b.vy+=520*dt;b.y+=b.vy*dt;if(b.y>=gy){b.y=gy;if(b.vy>60){b.vy*=-.34;b.sp*=.45;dust(b.x,gy,1)}else{b.vy=0;b.sp*=.8}}const e=Math.min(1,b.t/.3),a=b.t>.5?1-(b.t-.5)/.4:1;if(b.t>.5&&!b.z){b.z=1;burst(b.x,gy-5,lite?2:4,'dark',{k:'dot',sp:26,up:34,g:-30,d:.6,r:2})}spr(b.k,'idle',0,b.x,b.y,{rot:1.5*e,cy:7*e,sc:b.sc,al:a,tint:b.t<.07?'white':0})}}
  corpses=corpses.filter(b=>b.t<(b.boss?2:.9));
  barN=0;const foe=f=>{const fy=GY+f.y,n=f.boss?bossEnt(f):f.k,o={};if(f.d.chief)o.sc=1.85;if(f.el)o.sc=1.45;else if(!f.boss)o.sc=(g.mod?.sc||1)*MS;if(f.thief){o.sc=1.15;if(f.left<=0)o.flip=1}if(f.k==='bong'){o.flip=1;o.tint='dark';o.sc=1}let a=f.anim,i;if(a==='atk'){i=atkFrame(f.at,f.boss?f.w:.42,f.boss?f.w+.7:.85);if(f.k==='cung'&&i>2)i=5}else i=Math.floor((T+f.id*.3)*6)%6;if(a==='idle'&&f.sd>0)i=2,a='atk';
