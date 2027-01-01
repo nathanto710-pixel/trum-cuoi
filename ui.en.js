@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102024107',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102025951',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
 const time=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60;return h?`${h} h ${m} min`:m?`${m} min`:`${s} seconds`};
@@ -136,7 +136,7 @@ function draw(dt){
 // ---------- what the rules report
 let shown=0,ouch=0,ouchT=0,nq=0,pot=0,potT=0,combo=0,comboT=0,lastPing=0,popT=0,backT=0;
 const big=(h,v,p,img)=>pop(h,`<span class="r1">Power ${fmt(v.a)} → ${fmt(v.b)} (x${(v.b/v.a).toFixed(1).replace('.','.')})</span><br>${p}`,img,0,'Awesome!');
-const num=(s,x,y,c,z=13,d=.75)=>{nums.push({s,x,y,c,z,d,t:0});if(nums.length>26)nums.shift()};
+const num=(s,x,y,c,z=13,d=.75)=>{if(/^\d/.test(s)&&y<GY-40){y=GY-40+Math.random()*16;x+=Math.random()*34-17}nums.push({s,x,y,c,z,d,t:0});if(nums.length>26)nums.shift()};
 const wait=[],pop=(...a)=>{if(popT>0){if(wait.length<6)wait.push(a)}else show(...a)},next=()=>{popT=0;$('pop').hidden=true;if(wait.length)show(...wait.shift())};
 const show=(h,p,img='',sec=2.4,btn='',fn=null)=>{const e=$('pop');e.innerHTML=`${img}<h2>${h}</h2><p>${p}</p>${btn?`<button class="go" id="ok">${btn}</button>`:''}`;e.hidden=false;e.classList.toggle('full',!!btn);e.classList.toggle('slim',!btn);popT=btn?1e9:sec;if(btn)$('ok').onclick=()=>{wake();next();fn?.()}};
 // light, sparks, blades of air: everything that flashes in a fight.
@@ -249,7 +249,7 @@ const SW={gay(v){slash(HX()+10,GY-18,32,-1.9,1.15,11,'light',.22);if(v.c)flash(v
 const STRIKE={trex:['x_foot',1,2.2,'dust'],nuilua:['x_lava',3,1.6,'fire'],banhkem:['s29',1,3,'pink'],nuhoang:['s30',2,2.4,'pink'],rong:['s9',5,2.6,'fire'],mattroi:['s14',1,4,'fire'],yeti:['s11',3,2,'ice'],mamut:['s12',1,3,'dust'],cay:['s4',4,1.8,'heal'],phale:['s6',3,2,'ice'],nhenchua:['s5',1,3.4,'dark'],gau:['s3',1,3.2,'blood'],saucat:['s7',1,3.4,'dust'],anubis:['s8',1,3,'light'],hiepsi:['s2',1,3,'light'],vua:['s10',1,3.4,'light'],daithiensu:['s2',2,2.6,'light'],bo:['s1',1,2.8,'dust'],vuaga:['feather',7,1.4,'steel'],bong:['s8',1,2.4,'dark'],bachtuoc:['s15',2,3,'water'],vuabien:['s16',2,3,'water'],chobadau:['s17',2,2.2,'fire'],quyvuong:['s18',1,3.6,'blood'],echtinh:['s19',1,3.4,'pink'],mangxa:['s20',3,2,'poison'],comay:['s21',1,3.4,'steel'],hoangdemay:['s22',2,2.6,'steel'],mengoai:['s23',1,4,'dark'],hoden:['s24',1,3.6,'dark'],manxanh:['x_pop',3,1.2,'bolt'],nguoiviet:['s26',1,4,'bolt']};
 const strike=(kk,big)=>{const q=STRIKE[kk]||['hit',1,1.6,'light'],x0=HX(),c_=q[3];flash(x0+6,GY-14,big?70:40,c_,.24);shock(x0+4,GY,big?110:60,c_,.45,big?7:4.5);burst(x0+6,GY-14,big?24:12,c_,{sp:big?200:140});dust(x0,GY,big?8:4,1.5);if(big)crack(x0+4,GY,40);for(let i=0;i<q[1];i++){const dx=(i-(q[1]-1)/2)*17;fx.push({t:-i*.04,d:.5,draw:u=>{if(u<0)return;const f=q[0]==='feather',z=q[2]*(big?1.5:1)*Math.min(1,u*8)*(1+.15*Math.sin(Math.min(1,u*5)*3.1));spr(q[0],'i',0,x0+4+dx+(f?u*dx*2:0),GY-14-(f?u*30:0),{sc:z,al:u>.5?(1-u)*2:1,rot:q[0]==='s11'||q[0]==='s7'?u*3:f?u*6+i:0})}})}};
 const on={
- dmg(v){const B=v.boss;if(B||shown<3){num(fmt(Math.max(1,v.d)),v.x+(B?-12+Math.random()*24:shown*5),B?GY-56-(nq=(nq+1)%3)*13:GY+v.y-SPR.ents[v.k].oy*.9-shown*3,v.shield?'#7fe9ff':v.crit?'#ffd23e':'#fff',B?(v.crit?15:12):v.crit?12:9,.5)}if(shown<5){const y=GY+v.y-(B?26:13),e_=g.b.el,col=v.crit?'light':e_&&RAMP[e_]?e_:'steel';burst(v.x-4,y,v.crit?7:3,col,{sp:v.crit?150:95,a0:-1.1,a1:.9,d:.26,r:1.6});flash(v.x-4,y,v.crit?20:10,col,.12);if(v.crit)fx.push({t:0,d:.16,draw:u=>star_(v.x-4,y,15*(1-u),col,1-u)})}if(!shown)beep(v.crit?300:190,.06,.03,'square',90);shown++;if(v.crit&&B)shake=Math.max(shake,.08)},
+ dmg(v){const B=v.boss;if(B||shown<1||v.crit&&shown<2){num(fmt(Math.max(1,v.d)),v.x+(B?-12+Math.random()*24:shown*5),B?GY-56-(nq=(nq+1)%3)*13:GY+v.y-SPR.ents[v.k].oy*.9-shown*3,v.shield?'#7fe9ff':v.crit?'#ffd23e':'#fff',B?(v.crit?15:12):v.crit?12:9,.5)}if(shown<5){const y=GY+v.y-(B?26:13),e_=g.b.el,col=v.crit?'light':e_&&RAMP[e_]?e_:'steel';burst(v.x-4,y,v.crit?7:3,col,{sp:v.crit?150:95,a0:-1.1,a1:.9,d:.26,r:1.6});flash(v.x-4,y,v.crit?20:10,col,.12);if(v.crit)fx.push({t:0,d:.16,draw:u=>star_(v.x-4,y,15*(1-u),col,1-u)})}if(!shown)beep(v.crit?300:190,.06,.03,'square',90);shown++;if(v.crit&&B)shake=Math.max(shake,.08)},
  block(v){num('BLOCK',v.x,GY+v.y-42,'#9fd4ff',9,.5)},revive(v){num('GET UP!',v.x,GY+v.y-40,'#8df07a',10,.8)},
  kill(v){const f=v.f,B=f.boss;if(B&&f.k!=='bong'&&!f.chief)for(let i=0;i<9;i++)parts.push({coin:['c_gem','c_stone','c_soul','c_book'][i%4],gy:GY+f.y,x:f.x,y:GY-30,vx:(Math.random()-.5)*130,vy:-120-Math.random()*90,t:0,d:1.3+i*.04,z:i,zz:1});
   corpses.push({k:f.k==='bong'?'h'+Math.min(14,g.s.form+1):f.k,dark:f.k==='bong',sc:f.chief?1.85:f.el?1.45:B?1:MS,x:f.x,ly:f.y,y:GY+f.y-4,vy:-105-Math.random()*70,sp:60+Math.random()*90,t:0,boss:B,cy:SPR.ents[f.k]?.oy||50});if(corpses.length>24)corpses.shift();puff(f.x,GY+f.y-14,B?26:5,['#fff','#ffe9a0','#cfd6ea'],B?80:45);
@@ -258,15 +258,15 @@ const on={
  hurt(v){if(v.soft)return;ouch+=v.d;if(T-ouchT>.3){ouchT=T;num('-'+fmt(Math.max(1,ouch)),HX()-20,GY-32,'#ff7a6a',11);ouch=0;beep(120,.1,.04,'sawtooth',60)}},
  ward(){num('IMMUNE',HX(),GY-50,'#fff0a0',11,.5)},
  // the special is called out by name while the boss winds up
- ult(v){num(v.n+'!',V/2,GY-60,'#ff8a7a',17,1.5);tune([330,392,330],.08,.05);shake=Math.max(shake,.15)},
+ ult(v){num(v.n+'!',V/2,GY-98,'#ffb0a0',15,1.5);tune([330,392,330],.08,.05);shake=Math.max(shake,.15)},
  slam(v){strike(v.k);shake=.35;fx.push({t:0,d:.35,draw:u=>{for(const d of[-1,1])for(let i=0;i<3;i++)rect(HX()+30+d*u*(26+i*9),GY-8*(1-u),4,8*(1-u),'#ffe9c0')}});beep(80,.25,.08,'sawtooth',35)},
  wind(){beep(240,.3,.03,'triangle',420)},
  charge(){shake=.2;tune([196,233,277,330],.1,.04)},boom(v){strike(v.k,1);flashT=.4;shake=.8;num('TOO LATE!',V/2,GY-66,'#ff5a4a',17,1.3);beep(45,.7,.12,'sawtooth',25)},
- down(v){flashT=.25;freeze=.12;shake=.4;num(v.t==='break'?'STAGGERED!':v.t==='sig'?'TRICK BROKEN!':'DOWN!',V/2,GY-66,'#7fe9ff',23,1.3);puff(v.x,GY-36,24,['#fff','#7fe9ff'],120);tune([659,988,1318,1760],.06)},
+ down(v){flashT=.25;freeze=.12;shake=.4;num(v.t==='break'?'STAGGERED!':v.t==='sig'?'TRICK BROKEN!':'DOWN!',V/2,GY-98,'#7fe9ff',16,1.1);puff(v.x,GY-36,24,['#fff','#7fe9ff'],120);tune([659,988,1318,1760],.06)},
  mad(v){shake=.4;num('ENRAGED!',V/2,GY-66,'#ff5a4a',20,1.2);tune([220,208,196,185],.08)},adds(){num('Calling more guards!',V/2,GY-62,'#ffb0a0',14,1.2);beep(330,.2,.04)},
- guard(v){backT=.35;shock(HX()+10,GY-20,70,'ice',.35,5,0,1);flash(HX()+22,GY-22,46,'ice',.2);burst(HX()+22,GY-22,16,'ice',{sp:200,a0:-1.3,a1:1.3});num('COUNTER!',V/2,GY-70,'#7fe9ff',20,1.1);flashT=.14;shake=.2;freeze=.09;puff(HX()+22,GY-22,16,['#fff','#7fe9ff'],90);tune([880,1320],.06)},
+ guard(v){backT=.35;shock(HX()+10,GY-20,70,'ice',.35,5,0,1);flash(HX()+22,GY-22,46,'ice',.2);burst(HX()+22,GY-22,16,'ice',{sp:200,a0:-1.3,a1:1.3});num('COUNTER!',HX()+4,GY-58,'#7fe9ff',11,.8);flashT=.14;shake=.2;freeze=.09;puff(HX()+22,GY-22,16,['#fff','#7fe9ff'],90);tune([880,1320],.06)},
  pet(v){hop[v.i]=.35},
- skill(v){const q=SKILLS[v.i];cast(ELC[q.z||q.m]||(q.heal?'heal':'light'),q.cd);FX[q.k](v);num(SKILLS[v.i].n,V/2,GY-66,'#ffe98a',18,1)},tick(){shake=Math.max(shake,.1)},
+ skill(v){const q=SKILLS[v.i];cast(ELC[q.z||q.m]||(q.heal?'heal':'light'),q.cd);FX[q.k](v);num(SKILLS[v.i].n,84,GY-74,'#ffe98a',13,.9)},tick(){shake=Math.max(shake,.1)},
  form(v){if(v.on){dim=1;shock(HX(),GY,190,'fire',.7,10);shock(HX(),GY,110,'blood',.55,6,.08);burst(HX(),GY-20,34,'fire',{sp:240,r:2.6,d:.7});crack(HX(),GY,44);fx.push({t:0,d:.7,draw:u=>pillar_(HX(),GY,70*(1-u),'fire',1-u)})}flashT=.2;puff(HX(),GY-30,26,['#ffc23c','#ff7a2a','#d8323a'],110);if(v.on){shake=.4;num('DEMON FORM!',V/2,GY-66,'#ff8a3c',28,1.3);tune([196,262,330,523],.07)}},
  lvup(v){fx.push({t:0,d:.7,draw:u=>pillar_(HX(),GY,34*(1-u),'light',.8*(1-u),GY-90)});for(let i=0;i<8;i++)P(HX()+(Math.random()-.5)*26,GY,{vy:-60-Math.random()*50,d:.8,r:2,c:'light',dr:0});num('Reached Lv.'+v.lv,HX()+4,GY-58,'#8ff0ff',13,1);beep(784,.12,.03,'square',1046)},
  evo(v){flashT=.5;big(`You are now ${EVO[v.e][0]}!`,v,`New: ${FORMP[v.e]}`,icon('p'+v.e,2.4,140));tune([392,494,587,784,988],.1)},

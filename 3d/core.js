@@ -225,9 +225,9 @@ class Game{
  // share of the stream already beaten
  way(){return this.isBossWave()?1:this.state!=='fight'?0:1-(this.stream.length+this.live().length)/Math.max(1,this.total0||1)}
  spawnBoss(k){const z=this.scale(this.lvl);let d,n,key=k;
-  if(k==='chief'){const R=REGIONS[regionOf(this.lvl)].m,m=MOBS[R[(stepOf(this.lvl)*2+1)%Math.min(R.length,2+Math.ceil(stepOf(this.lvl)/3))]];key=R[(stepOf(this.lvl)*2+1)%Math.min(R.length,2+Math.ceil(stepOf(this.lvl)/3))];d={n:'Đầu đàn '+m.n,hp:BAL.chiefHp/BAL.bossHp,atk:.7,cd:3,reach:46,bw:14,mv:stepOf(this.lvl)%2?['slam']:['slam','weak'],adds:0,chief:1}}
+  if(k==='chief'){const R=REGIONS[regionOf(this.lvl)].m,m=MOBS[R[(stepOf(this.lvl)*2+1)%Math.min(R.length,2+Math.ceil(stepOf(this.lvl)/3))]];key=R[(stepOf(this.lvl)*2+1)%Math.min(R.length,2+Math.ceil(stepOf(this.lvl)/3))];d={n:'Đầu đàn '+m.n,hp:BAL.chiefHp/BAL.bossHp,atk:.7,cd:3,reach:46,bw:14,mv:['sig','slam','slam'],adds:0,chief:1}}
   else d=BOSSES[k];n=k==='bong'?.9:1;
-  const late=Math.min(1,.6+this.lvl/50)+Math.min(2,this.lvl/70),hp=z.hp*BAL.bossHp*(d.chief?1:late)*(d.chief?d.hp:this.bossF(key,'hp',this.lvl))*n*(this.mode==='maze'?1.12**this.mz.r:1),f={k:key,d:{...d,boss:1},hp,max:hp,atk:z.atk*BAL.bossAtk*(d.chief?.7:this.bossF(key,'atk',this.lvl))*this.mb.foe*Math.min(1,.45+this.lvl/36),gold:z.gold*(d.chief?5:14),exp:z.exp*(d.chief?4:12),x:EDGE+50,y:2,ln:-1,cd:1.6,anim:'idle',at:0,stun:0,fl:0,sh:0,hit:true,mi:0,vul:0,id:++Game.ids,boss:1};
+  const late=Math.min(1,.6+this.lvl/50)+Math.min(2,this.lvl/70),hp=z.hp*BAL.bossHp*(d.chief?1:late)*(d.chief?d.hp:this.bossF(key,'hp',this.lvl))*n*(this.mode==='maze'?1.12**this.mz.r:1),f={k:key,d:{...d,boss:1},hp,max:hp,atk:z.atk*BAL.bossAtk*(d.chief?.7:this.bossF(key,'atk',this.lvl))*this.mb.foe*Math.min(1,.45+this.lvl/36),gold:z.gold*(d.chief?5:14),exp:z.exp*(d.chief?4:12),x:EDGE+50,y:2,ln:-1,cd:1.6,anim:'idle',at:0,stun:0,fl:0,sh:0,hit:true,mi:Math.max(0,d.mv.indexOf('sig')),vul:0,id:++Game.ids,boss:1};
   {const z=this.sp('freeze');if(z&&!d.chief)f.stun=1.5+.6*z}this.foes=[f];if(this.tw('hp'))f.hp=f.max*=1.6;if(this.tw('atk'))f.atk*=1.4;if(this.tw('fast'))f.d.cd*=.65;this.timer=this.tmax=(this.tw('time')?35:BAL.bossTime)+4*this.rel(0);this.emit('boss',{k:key,n:d.n,chief:d.chief,t:d.t})}
  // a boss is measured against the usual one of its region, the curve of the stages does the rest
  bossF(k,w,n){return .8+.2*Math.min(1.5,(BOSSES[k][w]||1)/(BOSSES[REGIONS[regionOf(n)].b[5]||'gau']?.[w]||1))}
@@ -335,7 +335,7 @@ class Game{
    if(f.at>=f.w+(f.combo>1?.12:.7)){if(f.combo>1){f.combo--;f.at=0;f.hit=false;f.w=.62;this.emit('wind',{k:f.k})}else{f.combo=0;f.anim='idle';f.at=0;f.cd=d.cd*(f.mad?.6:1)*.8}}return}
   if(f.x>want+1)f.x=Math.max(want,f.x-34*dt);f.cd-=dt;
   if(f.cd<=0&&f.x-hx<=d.reach+8){const m=d.mv[f.mi++%d.mv.length];
-   if(m!=='charge'){const u=m==='sig';f.anim='atk';f.at=0;f.hit=false;f.ok=0;f.combo=m==='combo'?3:0;f.ul=u;f.w=u?1.7:m==='combo'?.95:1.1;if(u){const q=SIGS[f.k];this.emit('ult',{k:f.k,n:Array.isArray(q)?q[(f.mix=(f.mix??-1)+1)%q.length]:q})}else this.emit('wind',{k:f.k,m})}
+   if(m!=='charge'){const u=m==='sig';f.anim='atk';f.at=0;f.hit=false;f.ok=0;f.combo=m==='combo'?3:0;f.ul=u;f.w=u?1.7:m==='combo'?.95:1.1;if(u){const q=SIGS[f.k]||'Đòn Nặng';this.emit('ult',{k:f.k,n:Array.isArray(q)?q[(f.mix=(f.mix??-1)+1)%q.length]:q})}else this.emit('wind',{k:f.k,m})}
    if(m==='charge'){f.sd=f.sdMax=f.max*.085;f.chT=f.chMax=5;this.emit('charge',{k:f.k})}}}
  // ---- away from the game
  awayMax(){return 10*3600}
