@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Trùm Cuối</title>
-<meta name="claude:search" content="Trùm Cuối is a pixel-art idle RPG for phones, played in portrait. A little demon runs, cuts down whole crowds of farm animals and villagers and loots by itself through ten stages while the player buys upgrades, blocks boss attacks by tapping, steals boss skills and grows into stronger forms. Similar to side-scrolling idle games such as Slayer Legend.">
+<meta name="claude:search" content="Trùm Cuối is a pixel-art idle RPG for phones, played in portrait. A little demon runs, cuts down crowds and loots by itself through seven regions, from a farm to heaven, while the player buys upgrades, blocks boss attacks by tapping, steals boss skills, merges gear, recruits beaten foes, wears costumes and is reborn stronger. Similar to side-scrolling idle games such as Slayer Legend.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -12,87 +12,24 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
-<style>
-:root{color-scheme:dark;--bg:#170d20;--panel:#2a1a3a;--card:#3b2652;--line:#150b1e;--ink:#fff8ea;--gold:#ffc531;--red:#ee3b48;--k:3}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:21px/1.1 VT323,"Courier New",monospace;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-h1,h2,p{margin:0;font-weight:400}
-.px{display:inline-block;flex:none;background:url(atlas.png?v=20270101152941) no-repeat;image-rendering:pixelated}
-#app{max-width:480px;height:100%;margin:auto;display:flex;flex-direction:column;background:var(--panel);padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
-#view{position:relative;flex:0 0 clamp(250px,45%,410px);overflow:hidden;background:#4f86d9;touch-action:manipulation}
-#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bar{position:relative;height:16px;background:#45203a;border:2px solid var(--line);overflow:hidden}
-.bar i{position:absolute;inset:0;transform-origin:0 0;background:var(--red)}
-.bar b{position:absolute;inset:0;font:17px/12px VT323,monospace;text-align:center;text-shadow:1px 1px 0 var(--line),-1px 1px 0 var(--line),1px -1px 0 var(--line),-1px -1px 0 var(--line)}
-#hud{position:absolute;inset:8px 8px auto;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
-#me{width:min(48%,200px);background:#2a1a3ae8;border:2px solid var(--line);padding:5px 7px 6px}
-#me p{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;margin-bottom:3px}
-#xp{height:8px;margin-top:3px}#xp i{background:#58c8ff}
-#purse{margin-left:auto;display:flex;align-items:center;gap:6px;background:#2a1a3ae8;border:2px solid var(--line);padding:5px 9px;font-size:25px;line-height:1;color:var(--gold)}
-#snd{pointer-events:auto;background:#2a1a3ae8;border:2px solid var(--line);width:38px;height:38px;display:grid;place-items:center}
-#snd svg{width:22px;height:22px}
-#st{position:absolute;top:82px;left:10px;pointer-events:none;font-size:25px;text-shadow:2px 2px 0 var(--line),-1px -1px 0 var(--line),1px -1px 0 var(--line),-1px 1px 0 var(--line)}
-#pips{display:inline-flex;gap:4px;margin-left:8px;vertical-align:2px}
-#pips i{width:9px;height:9px;background:#45203a;border:2px solid var(--line)}#pips i.on{background:var(--gold)}#pips i.bo{width:15px;background:#7a1830}#pips i.bo.on{background:var(--red)}
-#boss{position:absolute;top:112px;left:10px;width:min(46%,196px);pointer-events:none}
-#boss .bar{height:20px;border-color:var(--line);box-shadow:0 0 0 2px var(--gold)}#boss .bar b{line-height:16px;font-size:19px}
-#boss .tm{height:6px;border:0;margin-top:3px}#boss .tm i{background:var(--gold)}
-#again{position:absolute;right:8px;top:54px;background:var(--red);border:3px solid var(--line);padding:9px 13px;font-size:23px}
-#pop{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:#170d20d9;padding:12px;pointer-events:none}
-#pop h2{font-size:42px;line-height:.95;color:var(--gold)}#pop p{font-size:24px;max-width:17em}
-#pop button{pointer-events:auto;margin-top:6px}
-[hidden]{display:none!important}
-#sk{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr 1fr;gap:6px;padding:7px 8px;background:var(--line)}
-#sk button{position:relative;height:60px;background:var(--card);border:2px solid #5d3f80;display:grid;place-items:center;overflow:hidden;font-size:19px;line-height:1}
-#sk .lb{position:absolute;inset:auto 0 3px;font-size:18px;line-height:.9;white-space:nowrap;text-shadow:1px 1px 0 var(--line),-1px -1px 0 var(--line)}
-#sk .cd{position:absolute;inset:0;background:#170d20c9;transform-origin:0 100%}
-#sk .n{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;text-shadow:2px 2px 0 var(--line)}
-#sk .lock .px{filter:brightness(0) opacity(.55)}
-#sk #rage{border-color:#a8324a;background:#4a1830}#rage .fill{position:absolute;inset:0;background:#d8323a;transform-origin:0 100%}#rage .px{position:relative}
-#rage.full{border-color:var(--gold)}#rage.full .fill{background:#ff7a2a}
-#sk #auto.on{background:var(--gold);color:#241830;border-color:#fff0a0}
-#quest{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:5px 12px;background:#45285f;text-align:left;border-bottom:2px solid var(--line)}
-#quest span:first-child{flex:1}#quest.done{background:var(--gold);color:#241830}
-#quest .r{display:flex;align-items:center;gap:4px;white-space:nowrap}
-#panel{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px;touch-action:pan-y}
-#panel>*+*{margin-top:6px}
-.row{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);padding:7px 7px 7px 10px;min-height:60px}
-.row .ic{width:34px;display:grid;place-items:center;flex:none}.row .tx{flex:1}.row h2{font-size:24px;line-height:1}.row p{font-size:20px;margin-top:2px}
-.buy{width:108px;height:48px;background:var(--gold);color:#241830;border-bottom:4px solid #b8742c;display:flex;align-items:center;justify-content:center;gap:5px;font-size:25px;flex:none}
-.buy:active{border-bottom-width:0;padding-top:4px}.buy.no{background:#5b4470;color:#fff;border-color:#402c54}
-.go{background:var(--gold);color:#241830;border:3px solid var(--line);padding:10px 18px;font-size:25px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px}
-.seg{display:flex}.seg button{height:40px;min-width:54px;background:var(--card);border:2px solid var(--line)}.seg button.on{background:var(--ink);color:#241830}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.grid button,.grid div{background:var(--card);border:2px solid var(--line);height:64px;display:grid;place-content:center;justify-items:center;font-size:25px;line-height:1}
-.grid button small{font-size:18px}.grid button.on{background:var(--gold);color:#241830}.grid button.bo{background:#7a1f38}.grid button.bo.on{background:var(--gold)}.grid button:disabled{background:#1f122c;color:#fff;cursor:default}
-.evo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.evo div{background:var(--card);border:2px solid var(--line);height:132px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;overflow:hidden;font-size:20px;line-height:1}
-.evo div.me{border-color:var(--gold)}.evo .far .px{filter:brightness(0)}.evo .far{background:#4b3468}
-.r0{color:#fff}.r1{color:#8df07a}.r2{color:#7fd0ff}.r3{color:#e6a0ff}.r4{color:#ffc531}
-nav{display:grid;grid-template-columns:repeat(4,1fr);background:var(--line);gap:2px;padding-top:2px}
-nav button{height:52px;background:var(--panel);font-size:23px}nav button.on{background:var(--ink);color:#241830}
-#ask{position:fixed;inset:0;background:#170d20e0;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;font-size:25px}
-#ask div{display:flex;gap:10px}
-@media(max-height:620px){#sk button{height:50px}nav button{height:46px}#quest{min-height:38px}}
-</style>
+<link rel="stylesheet" href="style.css?v=20270101154957">
 </head>
 <body>
 <main id="app">
 <section id="view" aria-label="Màn đánh, chạm để đỡ đòn boss"><canvas id="cv"></canvas>
-<div id="hud"><div id="me"><p><span id="nm">Nhóc quỷ</span><span id="lv">Lv.1</span></p><div class="bar" id="hp"><i></i><b></b></div><div class="bar" id="xp"><i></i></div></div><div id="purse"><span class="px" data-i="i_gold" data-s="2"></span><span id="gold">0</span></div><button id="snd" aria-label="Bật tắt âm thanh"><svg viewBox="0 0 16 16" fill="#fff8ea"><path d="M1 5h3l5-4v14l-5-4H1z"/><path id="sw" d="M11 5h1v1h1v4h-1v1h-1zM13 2h1v2h1v8h-1v2h-1z"/></svg></button></div>
+<div id="hud"><div id="me"><p><span id="nm">Nhóc quỷ</span><span id="lv">Lv.1</span></p><div class="bar" id="hp"><i></i><b></b></div><div class="bar" id="xp"><i></i></div></div>
+<div id="purse"><span data-i="i_gold" data-s="1.7"></span><span id="gold">0</span><span data-i="c_gem" data-s="1.7"></span><span id="gem">0</span></div></div>
 <h1 id="st"><span id="stn">Ải 1-1</span><span id="pips"></span></h1>
 <div id="boss" hidden><div class="bar"><i></i><b></b></div><div class="bar tm"><i></i></div></div>
-<button id="again" hidden></button><div id="pop" hidden></div></section>
+<button id="again" hidden></button><button id="snd" aria-label="Bật tắt âm thanh"><svg viewBox="0 0 16 16" fill="#fff8ea"><path d="M1 5h3l5-4v14l-5-4H1z"/><path id="sw" d="M11 5h1v1h1v4h-1v1h-1zM13 2h1v2h1v8h-1v2h-1z"/></svg></button>
+<div id="pop" hidden></div><div id="load">Đang gọi quỷ dậy...</div></section>
 <section id="sk" aria-label="Chiêu"></section>
 <button id="quest"><span></span><span class="r"></span></button>
+<div id="subs"></div>
 <section id="panel"></section>
-<nav id="tabs"><button data-t="up" class="on">Nâng cấp</button><button data-t="map">Ải</button><button data-t="gear">Đồ</button><button data-t="evo">Tiến hóa</button></nav>
+<nav id="tabs"></nav>
 </main>
-<div id="ask" hidden><p>Xóa hết tiến trình và chơi lại từ Lv.1?</p><div><button class="go" id="yes">Xóa, chơi lại</button><button class="go" id="no">Thôi</button></div></div>
-<script src="sprites.js?v=20270101152941"></script><script src="core.js?v=20270101152941"></script><script src="ui.js?v=20270101152941"></script>
+<div id="ask" hidden></div>
+<script src="sprites.js?v=20270101154957"></script><script src="data.js?v=20270101154957"></script><script src="core.js?v=20270101154957"></script><script src="ui.js?v=20270101154957"></script>
 </body>
 </html>
