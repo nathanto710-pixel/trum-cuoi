@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102152523',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102152809',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -734,7 +734,7 @@ for(const k of['mind','mad','web','root','venom','beam']){const o=FXN[k];FXN[k]=
 Object.assign(FX,FXN);FX.web=v=>FXN.web(v,v.i===30?'pink':'steel');
 // what the demon does before a skill: light gathers, a seal opens under the feet
 const cast3=(c,cd)=>{const p=P3[{fire:'fire',ice:'ice',bolt:'bolt',light:'light',poison:'poison',dark:'dark',blood:'blood',water:'water',dust:'dust',steel:'steel',heal:'heal'}[c]||'gold'];if(cd>=15&&!calm)dim=Math.max(dim,cd>=20?.9:.55);act(.62,u=>{const x=HX();F3.mark(x,0,26+(cd>=15?10:0),1,p,{u:Math.min(1.1,u*5),al:Math.min(1,(1-u)*4)});F3.tube(x,0,0,15,21,46+(cd>=15?24:0),p,{md:2,al:fade(u,.15,.5)*.42})});S3.light(HX(),20,p[1],1.8)};
-on.skill=v=>{const q=SKILLS[v.i],c=ELC[q.z||q.m]||(q.heal?'heal':'light');cast3(c,q.cd);const n0=fx.length;SND.quiet(()=>FX[q.k](v));/* a new skill takes the stage: what is left of the last one ends quickly */skN++;for(let i=n0;i<fx.length;i++)fx[i].gen=skN;SND.skill(q.k);if(q.cd>=15)say(q.n+'!','#ffe9a0',16,1.1);else num(q.n,HX()+2,GY-58,'#ffe9a0',10,.9)};
+on.skill=v=>{const q=SKILLS[v.i],c=ELC[q.z||q.m]||(q.heal?'heal':'light');cast3(c,q.cd);const n0=fx.length;SND.quiet(()=>FX[q.k](v));/* a new skill takes the stage: what is left of the last one ends quickly */skN++;for(let i=n0;i<fx.length;i++)fx[i].gen=skN;SND.skill(q.k,v.i);if(q.cd>=15)say(q.n+'!','#ffe9a0',16,1.1);else num(q.n,HX()+2,GY-58,'#ffe9a0',10,.9)};
 // what the monsters throw: a burning dart with a tail, never a plain ball
 const SHOT={orb:P3.dark,bolt:P3.bolt,fball:P3.fire,snowball:P3.ice,page:P3.pink};
 const shot3=b=>{const p=SHOT[b.k],x=b.x,y=b.y,h=19+Math.sin(x*.11+y)*1.6;if(!p){F3.rib([[x+30,y,h],[x+4,y,h]],2.2,P3.steel,{ty:1,al:.8,fade:s=>s});return false}
