@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102133702',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102134245',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -775,7 +775,8 @@ on.boss=(f0=>v=>{f0(v);const f=g.boss();if(!f||v.chief)return;const c=(BKIT[f.k]
  act(1.5,(u,t)=>{if(f.hp<=0)return;const k=Math.min(1,t/.62);f.leap=k<1?(1-k*k)*5.6:0;if(k<1)F3.mark(X_(),f.y,20+34*k,6,P3.shadow,{al:.9*k});else if(!hit){hit=1;blast3(X_(),f.y,74,p,{toss:0,sh:.9,n:22,d:1.1,pw:1.3,cd:2.4});freeze=Math.max(freeze,.07);beep(52,.5,.12,'sawtooth',24)}if(t>.62&&t<1.5){const q=(t-.62)/.88;F3.mark(X_(),f.y,60+90*q,0,P3[p],{u:q,al:1-q})}},dl)})(on.boss);
 // a new land: the screen closes, opens on the new place, and its name comes up large
 const LAND_C=['#ff7a2a','#3affc0','#a86aff','#ffb04a','#ff6a4a','#8ad8ff','#ffe08a','#3ae0ff','#ff3a1a','#a8f05a','#ffb04a','#8a9aff','#ff4ab0','#8af05a','#ff9ad0'];
-const showR=(r,t)=>{quiet_(3.2);const nm=`Vùng ${r+1}`;document.getElementById('rg')?.remove();const e=document.createElement('div');e.id='rg';e.style.setProperty('--c',LAND_C[r%15]);e.innerHTML=`<i class="ir"></i><div><small>${nm}</small><h3>${REGIONS[r].n}</h3><s></s><p>${t?'Khó hơn lần trước nhiều':REGIONS[r].s}</p></div>`;$('view').append(e);setTimeout(()=>e.remove(),3400);tune([196,294,392,587],.13)};
+const TN=[['Nhật Thực Máu','#ff5a30'],['Cực Quang Linh Hồn','#5affd0'],['Bầu Trời Nứt','#d08aff'],['Phán Xét Vàng','#ffd060']];
+const showR=(r,t)=>{const tn=t?TN[(t-1)%4]:0;quiet_(3.2);const nm=`Vùng ${r+1}`;document.getElementById('rg')?.remove();const e=document.createElement('div');e.id='rg';e.style.setProperty('--c',LAND_C[r%15]);e.innerHTML=`<i class="ir"></i><div><small ${tn?`style="color:${tn[1]}"`:''}>${tn?'★'.repeat(Math.min(5,t))+' '+tn[0]:nm}</small><h3>${REGIONS[r].n}</h3><s></s><p>${t?(r?nm+', khó hơn lần trước':'Cả thế giới đã đổi màu'):REGIONS[r].s}</p></div>`;$('view').append(e);setTimeout(()=>e.remove(),3400);tune([196,294,392,587],.13)};
 // the old land stays until the fallen boss has had its moment; slo = seconds of slow motion left
 var hold_=null,lastR=-1,slo=0,hush=0;function heldR(r){if(hold_){if(T<hold_.t)return hold_.r;hold_=null}return lastR=r}
 on.kill=(k0=>v=>{k0(v);const f=v.f;if(!f.boss||f.chief||f.k==='bong')return;const y=f.y,X_=f.x+(f.dx||0),h=Math.max(22,Math.min(62,(f.vh||70)*.5)),p=kitOf(f)[1],c=P3[p]?p:'light';slo=1;dim=Math.max(dim,1);hush=.62;S3.dark_=.4;
