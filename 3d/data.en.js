@@ -100,7 +100,7 @@ const BOSSES={
  mamut:{n:'Mammoth',hp:1.9,atk:1.35,cd:2.9,reach:84,bw:46,mv:['slam','sig','combo','weak'],adds:1,t:'Tusks that sweep away armies'},
  daithiensu:{n:'Archangel',hp:1.6,atk:1.5,cd:2.4,reach:58,bw:20,mv:['combo','sig','weak','charge'],adds:1,t:'Bright sword, never lets you rest'},
  mattroi:{n:'Sun God',hp:2.2,atk:1.5,cd:2.5,reach:62,bw:28,mv:['slam','sig','combo','charge','sig'],adds:1,t:'The last one in the way'},
- bachtuoc:{n:'Giant Octopus',hp:1.8,atk:1.5,cd:2.5,reach:82,bw:42,mv:['slam','sig','combo','weak'],adds:1,t:'Eight arms, good luck blocking'},
+ bachtuoc:{n:'Kraken',hp:1.8,atk:1.5,cd:2.5,reach:82,bw:42,mv:['slam','sig','combo','weak'],adds:1,t:'Eight arms, good luck blocking'},
  vuabien:{n:'Sea King',hp:2,atk:1.6,cd:2.4,reach:58,bw:20,mv:['charge','sig','slam','combo'],adds:1,t:'Hates it when people fall into his house'},
  chobadau:{n:'Three-Headed Dog',hp:2,atk:1.7,cd:2.3,reach:84,bw:42,mv:['combo','sig','slam','weak'],adds:0,t:'Guards the gate, each head bites its own way'},
  quyvuong:{n:'Old Demon Lord',hp:2.8,atk:1.75,cd:2.1,reach:60,bw:20,mv:['combo','sig','charge','sig','slam','sig'],adds:1,t:'Once laughed at your old club'},
