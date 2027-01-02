@@ -85,7 +85,7 @@ const MOBS={
  linhkeo:{n:'Candy Guard',hp:3.4,atk:2.8,cd:1.5,reach:42,rw:3.6,shield:1,t:'Guards the Queen'}};
 // moves: slam = one ring, combo = three quick rings, charge = a shield to break, weak = spots to tap, adds = calls helpers
 const BOSSES={
- vuaga:{n:'Chicken King',hp:1,atk:1,cd:3.2,reach:48,bw:20,mv:['slam','sig','weak'],adds:0,t:'Leaps and stomps, the whole yard shakes'},
+ vuaga:{n:'Rooster King',hp:1,atk:1,cd:3.2,reach:48,bw:20,mv:['slam','sig','weak'],adds:0,t:'Leaps and stomps, the whole yard shakes'},
  bo:{n:'Mad Bull',hp:1.1,atk:1.1,cd:3,reach:50,bw:20,mv:['slam','sig','charge'],adds:0,t:'Scrapes the dirt, then charges'},
  hiepsi:{n:'Fallen Knight',hp:1.05,atk:1.1,cd:2.9,reach:56,bw:20,mv:['slam','sig','combo'],adds:1,t:'Three slashes in a row'},
  gau:{n:'Bear King',hp:1.1,atk:1.25,cd:2.9,reach:58,bw:24,mv:['slam','sig','weak','combo'],adds:0,t:'Stands tall and claws'},
@@ -255,7 +255,7 @@ const QUESTS=[
  {t:'Upgrade HP 5 times',p:s=>s.up.hp,m:5,go:'stat',a:'up:hp'},
  top_(2,'Clear stage 1-2'),
  {t:'Use Shuriken 2 times',p:s=>s.n.sk,m:2,el:'#sk [data-s="0"]',gem:20},
- {...top_(3,'Beat Chicken King at 1-3'),gem:30,it:{book:12}},
+ {...top_(3,'Beat Rooster King at 1-3'),gem:30,it:{book:12}},
  {t:'Upgrade skill slots 2 times',p:s=>s.n.sup,m:2,go:'skill',a:'sup',gem:20},
  {...top_(6,'Beat Mad Bull at 1-6'),gem:40},
  {t:'Reach Lv.10, take a new form',p:s=>s.form,m:1,go:'evo',a:'trial',gem:50},
