@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102190120',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102190435',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -782,6 +782,7 @@ const grown=(v,p,d)=>{const f=g.s.form,q=v.at&&v.at[0];if(f<3||!q)return;const X
  if(f>=6)act(1.1,u=>F3.mark(X+72,6*d,40+f*2,7,P3[p],{u,rz:.16*d,sq:.12,sd:g.swN%7}),.05);
  if(f>=9&&(d>0||v.c)){const n=f>=12?2:1;for(let i=0;i<n;i++)cres(X+26,150+f*3,[2,-12][i],30+f*1.5,p,.06+i*.08,.42,8+f*.3,i?-1:1);S3.light(X+80,26,P3[p][1],1.2);if(f>=12&&!lite)for(let i=0;i<5;i++){const x=X+56+i*32;act(.42,(u,t)=>p==='bolt'?F3.bolt([x,4,46],[x+6,4,0],2.4*(1-u)+.3,P3[p],{sd:i+g.swN,al:1-u,j:.2}):F3.film('flame',x,4+(i%2)*9,0,(26+f)*(1-u*.6),t*2.6+i*.3,{p:P3[p],sm:.15,al:Math.min(1,(1-u)*2.4)}),.1+i*.045)}once(.16,()=>near_(X+120,0,70).slice(0,5).forEach(f=>toss(f,45)))}};
 // a swing is wind: the grass in front lies down along the blade, the blow cuts it and the cut pieces fly
+{let oT=-9;const h0=on.hurt;on.hurt=v=>{h0?.(v);if(v.soft)return;const p=v.d/Math.max(1,g.maxhp()),b=g.boss(),w=b?Math.min(1,.45+p*4):Math.min(.8,.16+p*5);if(T-oT>(w>.6?.12:.45)){oT=T;S3.ouch=w}};const b0=on.block;on.block=v=>{b0?.(v);if(T-oT>.3){oT=T;S3.ouch=.3}}}
 const P_sp=(...a)=>P(...a);
 const mow=(v,d)=>{const q=v.at&&v.at[0];if(q)S3.ripple(q.x-8,v.c?1.1:.62);if(['cung','truong'].includes(v.k)){if(q)for(let i=1;i<7;i++){const p=R3.g2w(HX()+(q.x-HX())*i/6,q.y);LF.add(p.x,p.z,13,.3,2.2*(i%2?1:-1)*.5,1.1)}return}const h=R3.g2w(HX(),0),K=v.c?1.5:1;for(let i=0;i<9;i++){const a=-1.25+i*.31,c=Math.cos(a),s=Math.sin(a),R=34*K;LF.add(h.x+c*R,h.z+s*R*.85,22*K,c*2.4-s*d*2.2,s*2+c*d*2.4,0,0,.5)}const P=R3.g2w(HX()+30,0);LF.chip(P.x,3,P.z+10,v.c?9:5,{s:60,up:80,fx:60,fz:-d*30,w:50});if(LF.k.deep>=.4||v.c)LF.print(P.x+8,P.z,20*K,2.4,d*.5,.75);
  // steel on stone and iron: the blade strikes a line of sparks off the floor and leaves a hot scratch
