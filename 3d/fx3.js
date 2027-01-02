@@ -65,7 +65,7 @@ const ball=(x,y,h,R,P,o={})=>{if(!on||R<=0||(o.al??1)<=0)return;const m=get('bal
 void main(){float f=clamp(1.-abs(dot(nn,vv)),.001,1.);vec3 c;float k;vec2 s=vec2(atan(pp.z,pp.x)*1.5,pp.y*3.);
  if(md<.5){vec2 g=s*vec2(2.6,2.4);g.x+=step(1.,mod(g.y,2.))*.5;vec2 e=abs(fract(g)-.5);float hx=smoothstep(.4,.5,max(e.x,e.y)),w=.5+.5*sin(pp.y*5.-uT*4.);k=pow(f,2.6)+hx*(.12+.4*pow(w,6.))*(.3+f);c=c2*k*1.1+c1*pow(f,4.)*1.3+c0*pow(f,9.)*1.6;k*=.5;}
  else if(md<1.5){float n=fb_(s*2.+sd);float d=smoothstep(q.x-.12,q.x+.12,n);k=(pow(f,1.8)+.1)*d;c=c2*k*1.2+c1*pow(f,3.)*d*1.5+c0*pow(f,7.)*d*2.;k*=.4;}
- else if(md<2.5){float n=rd_(s*2.+uT*.7)*.6+rd_(s*4.6-uT*1.1)*.4;c=mix(c1*1.5,c0*1.9,smoothstep(.45,.9,n));c=mix(c,c2*1.3,smoothstep(.45,.95,f));k=1.;}
+ else if(md<2.5){float n=rd_(s*2.+uT*.7)*.6+rd_(s*4.6-uT*1.1)*.4;c=mix(c2*.5,c1*1.1,smoothstep(.3,.72,n));c=mix(c,c0*1.8,smoothstep(.74,1.,n));c=mix(c,c2*1.5,smoothstep(.45,.95,f));c+=c1*pow(f,5.)*.8;k=1.;}
  else if(md<3.5){c=c1*pow(f,7.)*2.2+c2*pow(f,3.)*.9;k=1.;}
  else{float n=fb_(s*2.4+uT*1.6+sd);vec3 l=normalize(vec3(-.5,.8,.5));float sp=pow(max(0.,dot(reflect(-l,nn),vv)),26.);c=mix(c2,c1,smoothstep(.2,.9,n*.7+f*.6))*.75+c0*(sp*1.6+pow(f,4.)*.5);k=.88;}
  gl_FragColor=vec4(cap_(c,2.4)*al,min(1.,k)*al);}`}));m.renderOrder=6;return m});
