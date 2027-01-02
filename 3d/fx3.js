@@ -69,7 +69,7 @@ void main(){float f=clamp(1.-abs(dot(nn,vv)),.001,1.);vec3 c;float k;vec2 s=vec2
  else{float n=fb_(s*2.4+uT*1.6+sd);vec3 l=normalize(vec3(-.5,.8,.5));float sp=pow(max(0.,dot(reflect(-l,nn),vv)),26.);c=mix(c2,c1,smoothstep(.2,.9,n*.7+f*.6))*.75+c0*(sp*1.6+pow(f,4.)*.5);k=.88;}
  gl_FragColor=vec4(cap_(c,2.4)*al,min(1.,k)*al);}`}));m.renderOrder=6;return m});
  const k=paint(m,P,o.al??1,o.sd||0,o.md||0);k.q.value.set(o.u||0,0,0,0);m.position.copy(at(x,y,h));m.rotation.set(o.rx||0,o.ry??now*.4,o.rz||0);m.scale.set(R*(o.wx||1),R*(o.wy||1),R*(o.wx||1))};
-// a mark lying on the ground (or hanging in the air with rx): 0 running ring, 1 seal, 2 glowing cracks, 3 frost, 4 burn, 5 pool, 6 soft light, 7 long scar, 8 web, 9 whirl, 10 warning
+// a mark lying on the ground (or hanging in the air with rx): 0 running ring, 1 seal, 2 glowing cracks, 3 frost, 4 burn, 5 pool, 6 soft light, 7 long scar, 8 web, 9 whirl, 10 warning, 11 a staring eye (u = how far it is open)
 const mark=(x,y,R,md,P,o={})=>{if(!on||R<=0||(o.al??1)<=0)return;const m=get('mark',()=>{const m=new T3.Mesh(GP||=new T3.PlaneGeometry(2,2),new T3.ShaderMaterial({...BL,uniforms:U(),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,vertexShader:'varying vec2 u;varying vec3 nn;varying vec3 vv;void main(){u=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);nn=vv=vec3(0.);}',fragmentShader:HEAD+`
 vec2 vor(vec2 x){vec2 i=floor(x),f=fract(x);float a=9.,b=9.;for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec2 g=vec2(float(z),float(y)),o=vec2(h_(i+g),h_(i+g+41.)),d=g+o-f;float l=dot(d,d);if(l<a){b=a;a=l;}else if(l<b)b=l;}return vec2(sqrt(a),sqrt(b));}
 float ln(float d,float w){return smoothstep(w,0.,abs(d));}
@@ -86,6 +86,11 @@ void main(){float L=length(u),a=atan(u.y,u.x),age=q.x;vec3 c=vec3(0.);float k=0.
  else if(md<7.5){float w=pow(max(0.,1.-u.x*u.x),.7),y=abs(u.y)/max(.001,w),s=n_(vec2(u.x*9.+sd,u.y*3.));float cr=smoothstep(1.,.35,y+.5*(s-.5))*step(u.x,age*5.-1.),ht=1.-smoothstep(.2,1.,age);c=(c2*cr+c1*pow(cr,2.)*smoothstep(.7,.1,y)*1.5+c0*smoothstep(.28,.04,y)*w*cr*1.7)*ht;k=cr*.8*smoothstep(1.,.7,age);}
  else if(md<8.5){float w=a/6.28318*12.,f=abs(fract(w)-.5)*2.;float sag=.06*(1.-f*f)*1.;float rr=(L+sag)*6.5;float g=smoothstep(.94,1.,f)*1.+smoothstep(.1,.02,abs(fract(rr)-.5))*.85;float m=step(L,age)*smoothstep(1.,.8,L);k=min(1.,g)*m;c=c1*k*.9+c0*k*k*.35;k*=.85;}
  else if(md<9.5){float s=rd_(vec2(a*1.9+6./(L+.25)-uT*q.y,L*3.+sd))*.6+rd_(vec2(a*3.8+9./(L+.3)-uT*q.y*1.3,L*7.))*.4;float m=smoothstep(.1,.3,L)*smoothstep(1.,.55,L);k=smoothstep(.42,.85,s)*m;c=c2*(k+.25*m)*1.1+c1*pow(k,2.)*1.4*(1.2-L)+c0*pow(k,4.)*smoothstep(.6,.2,L)*2.2;k=min(1.,k*.6+m*.35);}
+ else if(md>10.5){float lid=.66*(1.-u.x*u.x)*age+.002,d=lid-abs(u.y),m=smoothstep(0.,.025,d);vec2 e=u-vec2(.09*sin(uT*1.7),.03*sin(uT*2.3));float r=length(e)/.5,A=atan(e.y,e.x);
+  vec3 wh=mix(c2*.9,c0*.95,smoothstep(.0,.42,d))-c1*.0;float vn=rd_(u*3.+4.);wh=mix(wh,c2*1.1,smoothstep(.72,.9,vn)*.6);
+  float sw=smoothstep(.25,.75,.5+.5*sin(A*3.+r*11.-uT*7.)),fib=.75+.25*sin(A*46.);vec3 ir=mix(c2*.75,c1*1.25,sw)*fib+c0*pow(max(0.,1.-abs(r-.42)*4.),2.)*.7;ir*=1.-smoothstep(.86,1.,r)*.85;
+  c=mix(wh,ir,smoothstep(1.,.95,r));float pu=length(e*vec2(8.5-3.*sin(uT*3.),2.9));c=mix(vec3(.01,0.,.02),c,smoothstep(.9,1.,pu));c+=vec3(1.)*smoothstep(.075,.05,length(e-vec2(-.15,.17)))*.95;c*=.55+.45*smoothstep(0.,.16,d);
+  float g=exp(-abs(d)*13.)*smoothstep(1.,.8,L),ry=pow(.5+.5*sin(a*18.+sin(a*5.)*2.),3.)*smoothstep(1.,.45,L)*(1.-m)*age;c=c*m+c1*g*1.5+c0*g*g*.8+c1*ry*.75;k=min(1.,m+g*.45+ry*.25);}
  else{float e=ln(L-.95,.05)+ln(L-age*.95,.05);k=e*.9+smoothstep(age*.95,age*.95-.3,L)*.22;c=c1*k*.9+c2*k*.4;k*=.45;}
  gl_FragColor=vec4(cap_(c,2.2)*al,min(1.,k)*al);}`}));m.renderOrder=3;return m});
  const k=paint(m,P,o.al??1,o.sd||0,md);k.q.value.set(o.u??1,o.v||2,0,0);const p=at(x,y,o.h??.5);m.position.copy(p);m.rotation.set(o.rx??-Math.PI/2,o.ry||0,o.rz||0,o.rx===undefined?'XYZ':'YXZ');m.scale.set(R,R*(o.sq||1),1)};
