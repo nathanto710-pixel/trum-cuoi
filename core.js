@@ -329,7 +329,8 @@ class Game{
   if(this.state==='fight'&&!(this.timer>0)){const a=this.waveT;this.waveT+=dt;if(a<150&&this.waveT>=150)this.emit('angry',{})}
   const mh=this.maxhp();this.hp=Math.min(mh,this.hp+this.reg()*dt);if(this.poison>0){this.poison-=dt;this.hp=Math.max(mh*.02,this.hp-mh*.008*dt)}
   for(const q of this.dots){q.t-=dt;if(q.t<=0&&q.n>0){q.n--;q.t=.4;q.fn();this.emit('tick',{i:q.i})}}this.dots=this.dots.filter(q=>q.n>0);
-  if(this.state==='run'){this.anim='run';this.scroll+=this.run*dt;this.runT-=dt;if(this.runT<=0)this.spawn();return}
+  if(this.state==='run'){if(this.still>0){this.still-=dt;this.anim='idle';return} // the 3D stage holds the road while the winner has his moment
+   this.anim='run';this.scroll+=this.run*dt;this.runT-=dt;if(this.runT<=0)this.spawn();return}
   if(this.stream.length){this.spT-=dt;const n=this.live().length;if(this.spT<=0&&n<CAP){this.pour();this.spT=n<9?.05:n<16?.1:.2}}
   if(this.om&&this.state==='fight'&&!this.isBossWave()&&this.way()>=this.om.at)this.omen();if(this.omT>0&&(this.omT-=dt)<=0)this.starFall();
   const L=this.live();if(!L.length&&this.stream.length){this.anim='run';this.scroll+=this.run*dt;return}const W=this.wp(),big=this.form>0||s.form>=5&&this.lookId()[0]==='h'&&+this.lookId().slice(1)>=5,hx=HERO_X+(this.form>0?12:big?6:0),reach=(this.form>0?80:big?44:36)+(W.reach||0)+(W.range||0);this.hx=hx;
