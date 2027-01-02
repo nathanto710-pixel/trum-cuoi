@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102202431',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102202955',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -885,7 +885,7 @@ on.gen=v=>{bossSheet(v.k);const R=ROLE[v.r],p=EP(GEN[v.k][0]),far=['all','one','
 
 // the pictures of the skills you carry and of the next boss are made ready while nothing is happening
 const needOf={},needs=k=>needOf[k]||=[...(FX[k]?.toString()||'').matchAll(/'([a-z]+)'/g)].map(m=>m[1]).concat(k==='fire'||k==='triple'?['jet','flame']:k==='meteor'?['flame']:[]);
-setInterval(()=>{if(!g||document.hidden||!F3.ok)return;const L=['slash','claw','burst','boom','puff','cross','nova'];for(const i of g.s.slots)if(SKILLS[i]){L.push(...needs(SKILLS[i].k));const q={lick:'echtinh',stomp:'mamut',bats:'doi',web:+i===5?'nhenchua':0,bite:+i===35?'doi':0,claw:+i===3?'gau':0}[SKILLS[i].k];if(q)R3.has(q)}const b=g.boss()?.k||BOSSES[bossAt(g.s.st)]&&bossAt(g.s.st);if(PHAN[b])L.push(PHAN[b][0]);if(g.s.rage>60&&g.opened('rage'))L.push('ghost','howl','pillar');F3.want(L)},1500);
+setInterval(()=>{if(!g||document.hidden||!F3.ok)return;const L=['slash','claw','burst','boom','puff','cross','nova'];for(const i of g.s.slots)if(SKILLS[i]){L.push(...needs(SKILLS[i].k));const q={lick:'echtinh',stomp:'mamut',bats:'doi',web:+i===5?'nhenchua':0,bite:+i===35?'doi':0,claw:+i===3?'gau':0}[SKILLS[i].k];if(q)R3.has(q)}const b=g.boss()?.k||BOSSES[bossAt(g.s.st)]&&bossAt(g.s.st);if(PHAN[b])L.push(PHAN[b][0]);if(g.s.rage>60&&g.opened('rage'))L.push('ghost','howl','pillar');L.push(...({devil:['twist'],spout:['jet','pillar'],fall:['boom'],gas:['splat']}[LACT[regionOf(g.lvl)%15][0]]||[]));F3.want(L)},1500);
 
 // halfway through a stage: a star, a shrine, a herd
 const OMEN_=v=>{if(v.k==='star'){const x=HX()+112,y=2,S=['#ffffff','#8ad4ff','#3a4ad8','#1a1a58'];dim=Math.max(dim,.8);act(1,u=>F3.mark(x,y,70*u,10,S,{u:1-u,al:Math.min(1,u*3)}));act(1,(u,t)=>{const q=u**1.6,X=x+150*(1-q),h=10+260*(1-q);F3.thing('star',X,y,h-8,2.6,{rx:1.2,rz:t*9,c:'#cfeaff',gl:1.1});F3.rib([[X+110,y,h+186],[X+50,y,h+84],[X,y,h]],15,S,{ty:1,fade:k=>k});F3.rib([[X+70,y+6,h+112],[X,y+6,h]],6,P3.light,{ty:1,fade:k=>k});F3.film('nova',X,y,h,30+4*Math.sin(t*30),.3,{p:S,sm:.1,rot:t*5,dz:16});S3.light(X,Math.max(20,h),'#a8d8ff',2.2)});once(1,()=>{flashT=.16;freeze=Math.max(freeze,.1)});blast3(x,y,80,'ice',{dl:1,sh:.7,toss:230,n:26,d:1.1,pw:1.2,cd:2.4,film:'burst'});act(1.5,(u,t)=>{for(let i=0;i<7;i++){const a=i*.9+.3,k=Math.min(1,t*1.6);F3.thing('c_gem',x+Math.cos(a)*62*k,y+10+Math.sin(a)*14*k,10+Math.abs(Math.sin(t*5+i))*30*(1-u)+44*hump(k),1.5*Math.min(1,(1-u)*6),{ry:t*6+i})}},1.02);return}
