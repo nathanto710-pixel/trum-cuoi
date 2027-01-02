@@ -86,7 +86,7 @@ const MOBS={
 const BOSSES={
  vuaga:{n:'Vua Gà',hp:1,atk:1,cd:3.2,reach:48,bw:20,mv:['slam','sig','weak'],adds:0,t:'Nhảy lên giậm, rung cả sân'},
  bo:{n:'Bò Điên',hp:1.1,atk:1.1,cd:3,reach:50,bw:20,mv:['slam','sig','charge'],adds:0,t:'Cào đất, gồng rồi húc'},
- hiepsi:{n:'Hiệp Sĩ Ánh Sáng',hp:1.05,atk:1.1,cd:2.9,reach:56,bw:20,mv:['slam','sig','combo'],adds:1,t:'Chém ba nhát liền tay'},
+ hiepsi:{n:'Hiệp Sĩ Sa Ngã',hp:1.05,atk:1.1,cd:2.9,reach:56,bw:20,mv:['slam','sig','combo'],adds:1,t:'Chém ba nhát liền tay'},
  gau:{n:'Gấu Chúa',hp:1.1,atk:1.25,cd:2.9,reach:58,bw:24,mv:['slam','sig','weak','combo'],adds:0,t:'Đứng dựng lên cào'},
  cay:{n:'Thần Cây',hp:1.5,atk:1.05,cd:3.1,reach:60,bw:24,mv:['sig','slam','charge'],adds:1,t:'Gồng rễ, phải phá kịp'},
  nhenchua:{n:'Nữ Hoàng Nhện',hp:1.15,atk:1.15,cd:2.7,reach:72,bw:36,mv:['slam','sig','weak','combo'],adds:1,t:'Ôm cả ổ trứng dưới bụng'},
