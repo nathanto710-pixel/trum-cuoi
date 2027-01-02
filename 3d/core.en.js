@@ -154,6 +154,8 @@ class Game{
  day(k,n=1){const c=this.s.day.c;c[k]=(c[k]||0)+n}
  // ---- shops
  buy(k,n=1){const u=UPS[k];let b=0;while(b<n&&(!u.max||this.s.up[k]<u.max)){const c=this.cost(k);if(this.s.gold<c)break;this.s.gold-=c;const h=this.maxhp();this.s.up[k]++;if(k==='hp'&&this.hp>0)this.hp+=this.maxhp()-h;b++}if(b)this.day('up',b);return b}
+ // spends all the gold the way a careful player would: always the best value next
+ buyAll(){const W={atk:1,hp:1.2,reg:2,spd:1.1,crit:1.3,cdmg:1.6,gold:1.3},r={};let n=0;while(n++<1500){let b=null,v=1/0;for(const k in UPS){const u=UPS[k];if(u.max&&this.s.up[k]>=u.max)continue;const c=this.cost(k)*(W[k]||1);if(c<v){v=c;b=k}}if(!b||!this.buy(b,1))break;r[b]=(r[b]||0)+1}return n>1?r:null}
  soulCost(k){const q=SOULS.find(q=>q.k===k);return Math.round(q.c*q.g**(this.s.soul[k]||0))}
  buySoul(k){const q=SOULS.find(q=>q.k===k),c=this.soulCost(k),l=this.s.soul[k]||0;if(this.s.soulc<c||q.max&&l>=q.max)return false;this.s.soulc-=c;this.s.soul[k]=l+1;this.stale();return true}
  enhCost(k){return Math.round(4*1.16**this.s.glv[k])}
