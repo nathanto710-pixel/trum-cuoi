@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102200308',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102200737',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -585,7 +585,21 @@ const near_=(x,y,r)=>g.live().filter(f=>!f.hide&&Math.hypot(f.x-x,(f.y-y)*1.6)<r
 const toss=(f,v,sp=0)=>{if(f.boss)v*=.25;if((f.hh||0)<4){f.hv=v*(GRV()<1?.72:1)*(.8+Math.random()*.4);f.hs=sp||(Math.random()-.5)*5;f.hh=f.hh||.01}};
 const tone=(f,c,d=.8,a=.5)=>{f.tn={c,a:Math.min(.42,f.boss?a*.4:a*.62),t:T+d,d}};
 const GRV=()=>[1,1,1,1,1,1,1,.34,1,1,1,.38,1,1,1][regionOf(g.lvl)%15];
-const airborne=dt=>{const gv=GRV();for(const f of g.foes)if(f.hh>0){f.hv-=520*gv*dt;if(gv===.34&&f.hv<-46)f.hv=-46;f.hh+=f.hv*dt;f.hr=(f.hr||0)+f.hs*dt;if(f.hh<=0){if(f.hv<-90){dust(f.x,GY+f.y,2,.8);f.hh=.01;f.hv*=regionOf(g.lvl)%15===14?-.6:-.25;f.hs*=.3}else f.hh=f.hr=0}}else if(f.hr)f.hr=0};
+// now and then the land itself joins the fight under the thick of the crowd: geysers, whirlwinds, falling stone. Only a show of force, no damage
+const LACT=[['devil','dust','wind'],['devil','wind','heal'],['fall','dark','dust'],['devil','dust','dust'],['fall','fire','fire'],['devil','ice','ice'],['spout','light','light'],['spout','water','water'],['spout','lava','fire'],['gas','poison','poison'],['spout','steel','steel'],['fall','steel','dust'],['zap','bolt','bolt'],['devil','wind','heal'],['spout','pink','pink']];
+let laT=9;const landAct=dt=>{if((laT-=dt)>0)return;laT=1.5;if(lite||g.mode!=='stage'||g.state!=='fight'||g.boss()||intro||hold_||S3.perch||!$('ask').hidden)return;const L=g.live().filter(f=>!f.hide&&!(f.hh>0)&&f.x>HX()+40&&f.x<235);if(L.length<6)return;laT=11+Math.random()*7;
+ const m=L[Math.floor(Math.random()*L.length)],x=m.x,y=m.y*.7,s0=g.scroll,X=()=>x-(g.scroll-s0),[k,c,t_]=LACT[regionOf(g.lvl)%15],P=P3[c],hit=(r,v)=>near_(X(),y,r).forEach(f=>{toss(f,v*(.8+Math.random()*.4));if(tint3[t_])tone(f,tint3[t_],.6,.5)}),thud=n=>SND.play(n,.24,.8);
+ if(k==='spout'){act(.75,(u,t)=>{F3.mark(x,y,16+18*u,2,P,{u:u*.6,sd:x});F3.ball(x,y,2,3+5*u+Math.sin(t*40),P,{md:2,al:u})});
+  once(.75,()=>{hit(34,250);S3.blast(X(),y,46,SP[c]||c,.8);sparks(X(),y,8,12,SP[c]||'light',230);shake=Math.max(shake,.22);thud('bang');S3.light(X(),40,P[1],2.2)});
+  act(1.15,(u,t)=>{const a=fade(u,.06,.3),H=104*out_(Math.min(1,t*5))*(1-.35*u*u);for(let i=0;i<2;i++)F3.film('jet',x+(i?3:-2),y+i*3,H*.5-4,H*(i?.24:.3),t*1.3+i*.4,{p:P,sm:i?0:.4,rot:Math.PI/2,al:a,sw:i?.9:.72,dz:22+i*8});F3.film('pillar',x,y,0,62,Math.min(1,u*1.7),{p:P,sm:.6});F3.film('puff',x+4,y,H*.9,26+20*u,u,{p:P,sm:1,heat:0,al:a*.8})},.75)}
+ else if(k==='devil'){const W=c==='dust'?P3.dust:c==='ice'?['#ffffff','#dff2ff','#8ab8e0','#c8e0f0']:['#f0ffe0','#a8d878','#3a7a48','#8aa878'];const x1=Math.min(238,x+70),at=u=>x1-u*(x1-HX()-20),y_=t=>y+Math.sin(t*3)*12,done=new Set();thud('wind');
+  act(2.6,(u,t)=>{const a=fade(u,.14,.2),q=at(u),yy=y_(t),R=50*Math.min(1,t*2.2);F3.film('twist',q,yy,0,R,t*1.9,{p:W,sm:.9,al:a*.9,dz:20,sw:.85});F3.mark(q,yy,34,9,W,{v:8,al:a*.7});for(let i=0;i<5;i++){const b=t*(7+i*.5)+i*1.3,h=6+i*13,r=10+i*5;F3.thing(i%2?'rock0':'tuft',q+Math.cos(b)*r,yy+Math.sin(b)*r*.4,h,(i%2?.13:.42)*a,{rx:t*6+i,ry:t*5,rz:i})}
+   const gx=q-(g.scroll-s0);if(Math.floor(t*12)!==Math.floor((t-.017)*12))S3.push(gx,yy,46,c==='ice'?'ice':'dust',.4);for(const f of near_(gx,yy,24))if(!done.has(f.id)&&!(f.hh>0)){done.add(f.id);toss(f,170+Math.random()*70,7);if(c==='ice')tone(f,tint3.ice,.6,.4)}})}
+ else if(k==='fall'){const fire=c==='fire',rk=.34;act(.85,u=>F3.mark(x,y,12+20*u,6,P3.shadow,{al:.9*u}));act(.42,u=>{const h=230*(1-u*u),q=fire?x+90*(1-u):x;if(fire){F3.ball(q,y,h+8,11,P3.fire,{md:2});F3.rib([[q+46,y,h+66],[q+20,y,h+32],[q,y,h+8]],9,P3.fire,{ty:1,fade:s=>s})}else{F3.thing('rock0',q,y,h,rk*1.5,{rx:u*3,ry:x,c:P[2]});F3.rib([[q,y,h+70],[q,y,h+30],[q,y,h+8]],5,P3.dust,{ty:1,al:.6,fade:s=>s})}},.43);
+  once(.85,()=>{blast3(X(),y,46,fire?'fire':'dust',{toss:0,sh:.3,n:12,d:.8,pw:1});hit(40,220);thud('bang')})}
+ else if(k==='gas'){act(1.1,(u,t)=>F3.ball(x,y,4+18*u,5+20*u+Math.sin(t*12)*1.2,P3.poison,{md:0,al:.9}));act(1.1,u=>F3.mark(x,y,24+16*u,5,P3.poison,{al:.8}));once(1.1,()=>{hit(40,170);ink('splat',X(),y+4,26,52,'poison',.6);sparks(X(),y,24,14,'poison',200);S3.blast(X(),y,44,'poison',.7);thud('splash')});for(let i=0;i<4;i++)mist(x-24+i*16,y,20,30,'poison',1.1,1.1+i*.04,.7)}
+ else{act(.7,u=>F3.mark(x,y,30,2,P3.bolt,{u:u*.6}));for(let i=0;i<3;i++)once(.7+i*.13,()=>{const q=X()+[-22,16,0][i],z=y+[-8,8,0][i];S3.bolt?.(q,z);act(.24,u=>{const J=Array.from({length:8},(_,j)=>[q+(j?Math.sin(j*9+Math.floor(u*6)*5+i)*9:0),z,j*30]);F3.rib(J,4*(1-u)+1,P3.bolt,{ty:0});F3.rib(J,11*(1-u),P3.bolt,{ty:1,al:.7})});S3.blast(q,z,34,'bolt',.7);sparks(q,z,8,10,'bolt',230);S3.light(q,30,'#b8a8ff',2.4);if(i===2){hit(42,200);thud('zap')}})}};
+const airborne=dt=>{landAct(dt);const gv=GRV();for(const f of g.foes)if(f.hh>0){f.hv-=520*gv*dt;if(gv===.34&&f.hv<-46)f.hv=-46;f.hh+=f.hv*dt;f.hr=(f.hr||0)+f.hs*dt;if(f.hh<=0){if(f.hv<-90){dust(f.x,GY+f.y,2,.8);f.hh=.01;f.hv*=regionOf(g.lvl)%15===14?-.6:-.25;f.hs*=.3}else f.hh=f.hr=0}}else if(f.hr)f.hr=0};
 const tint3={fire:'#ff6a1a',lava:'#ff6a1a',ice:'#5ac8ff',bolt:'#b8a8ff',poison:'#7ae02a',dark:'#8a3aff',water:'#4ab8ff',light:'#ffe49a',gold:'#ffd24a',blood:'#ff3a2a',pink:'#ff7acc'};
 const sparks=(x,y,h,n,c,sp=150)=>burst(x,GY+y-h,lite?n*.5:n,c,{sp,g:240,up:40,d:.5,r:1.3});
 // one place is struck: a small torn flare, sparks, the monster lights up
