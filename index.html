@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="style.css?v=20270102143012">
+<link rel="stylesheet" href="style.css?v=20270102143231">
 </head>
 <body>
 <main id="app">
@@ -35,7 +35,7 @@
 const LANG=(()=>{try{return localStorage.getItem('trumcuoi.lang')||'en'}catch(e){return'en'}})();
 document.documentElement.lang=LANG;
 if(LANG==='en')document.querySelectorAll('[data-en]').forEach(e=>e.hasAttribute('aria-label')?e.setAttribute('aria-label',e.dataset.en):e.textContent=e.dataset.en);
-for(const f of['sprites.js?v=20270102143012',...(LANG==='en'?['data.en.js?v=20270102143012','core.en.js?v=20270102143012','ui.en.js?v=20270102143012']:['data.js?v=20270102143012','core.js?v=20270102143012','ui.js?v=20270102143012'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
+for(const f of['sprites.js?v=20270102143231',...(LANG==='en'?['data.en.js?v=20270102143231','core.en.js?v=20270102143231','ui.en.js?v=20270102143231']:['data.js?v=20270102143231','core.js?v=20270102143231','ui.js?v=20270102143231'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
 </script>
 </body>
 </html>
