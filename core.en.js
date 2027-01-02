@@ -148,8 +148,8 @@ class Game{
  need(){const l=this.s.lv;return Math.round(BAL.need0*BAL.needG**(l-1)*(1+.12*(l-1)))}
  cost(k,n=1){const u=UPS[k];let c=0,l=this.s.up[k];for(let i=0;i<n;i++)c+=Math.round(u.c*u.g**(l+i));return c}
  power(){const f=this.form,m=this.cm;this.form=0;this.cm=1;const p=this.atk()*this.spd()*(1+this.crit()*(this.cdmg()-1))*4+this.maxhp()/3+this.reg()*4;this.form=f;this.cm=m;return p}
- ez(n){const P=BAL.ez;let i=0;while(i<P.length-2&&n>P[i+1][0])i++;const[a,x]=P[i],[b,y]=P[i+1];return x+(y-x)*Math.min(1,Math.max(0,(n-a)/(b-a)))}
- scale(n){const e_=this.ez(n);return{hp:knot(BAL.hpK,n)*e_,atk:knot(BAL.atkK,n)*(.35+.65*e_),gold:BAL.gold0*BAL.goldG**(n-1),exp:BAL.exp0*BAL.expG**(n-1)}}
+ ez(n,P=BAL.ez){let i=0;while(i<P.length-2&&n>P[i+1][0])i++;const[a,x]=P[i],[b,y]=P[i+1];return x+(y-x)*Math.min(1,Math.max(0,(n-a)/(b-a)))}
+ scale(n){const e_=this.ez(n);return{hp:knot(BAL.hpK,n)*e_,atk:knot(BAL.atkK,n)*(.35+.65*e_)*this.ez(n,BAL.ea),gold:BAL.gold0*BAL.goldG**(n-1),exp:BAL.exp0*BAL.expG**(n-1)}}
  mob(k,n=this.lvl){const z=this.scale(n);if(this.mode!=='stage'&&n>this.s.best){const y=this.scale(Math.max(1,this.s.best));z.gold=y.gold;z.exp=y.exp}const m=MOBS[k],e=Math.max(0,1-(n-1)/20),M=this.mod||{},mz=this.mode==='maze'&&this.mz.door==='elite',R=REGIONS[regionOf(n)].m,a=sum(R.map(x=>MOBS[x].hp))/R.length,at=sum(R.map(x=>MOBS[x].atk))/R.length;return{hp:z.hp*CROWD.hp*(m.hp/a*.7+.3)*(M.hp||1)*(mz?1.9:1)*(this.mode==='maze'?1.12**this.mz.r:1),atk:z.atk*CROWD.atk*(m.atk/at*.7+.3)*(M.atk||1)*this.mb.foe*(mz?1.4:1)*(this.mode==='maze'?1.05**this.mz.r:1),gold:z.gold*m.rw*CROWD.rw*(1+4*e)*(M.gold||1),exp:z.exp*m.rw*CROWD.rw*(1+e)}}
  day(k,n=1){const c=this.s.day.c;c[k]=(c[k]||0)+n}
  // ---- shops
