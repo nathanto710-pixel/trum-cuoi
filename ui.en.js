@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102130209',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102130644',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -44,7 +44,8 @@ const bossSheet=k=>k&&BOSSES[k]&&SPR.ents[k]&&sheet(SPR.ents[k].f);
 const GY=158,cv=$('cv'),c=cv.getContext('2d'),V=290,TZ=1.3;
 let k=1,vh=200,oy=0,lo=62,shake=0,T=0,corpses=[],parts=[],nums=[],fx=[],flashT=0,intro=null,lunge=0,hop=[0,0,0];
 let lite_=false;const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(lite_?1.5:3,devicePixelRatio||1);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);k=cv.width/V;vh=cv.height/k;lo=vh<230?64:Math.max(80,Math.min(122,vh*.28));oy=Math.round(vh-lo-GY);c.imageSmoothingEnabled=false};
-const ro=new ResizeObserver(size);ro.observe(cv);size();
+// the browser reports a new size after the picture is drawn, and resizing wipes the canvas: draw again at once or the screen blinks
+const refit=()=>{size();if(T>0)draw(0)};const ro=new ResizeObserver(refit);ro.observe(cv);size();
 const R=Math.round;
 const Z=2; // dots in the drawings for each map unit
 const spr=(n,a,i,x,y,o)=>{const m=SPR.ents[n];if(!m)return;const s=sheet(m.f);if(!s.ok)return;const f=m.a[a]||m.a.idle||m.a.i,[sx,sy]=f[Math.max(0,i)%f.length],im=o?.tint?tinted(s,o.tint):s.img;
@@ -520,7 +521,7 @@ let last=performance.now(),acc=0,ui=0,pu=0,sv=0,hid=0;
 let freeze=0,slowF=0,lite=false;
 function play(dt){const stopped=!$('ask').hidden||popT>1e8;if(freeze>0){freeze-=dt}else if(!stopped){acc+=dt*(g.s.fast?2:1);while(acc>=1/60){g.step(1/60);acc-=1/60}}T+=dt;lunge-=dt;shown=0;for(const v of g.ev)on[v.ev]?.(v);g.ev.length=0;
  if(popT>0){popT-=dt;if(popT<=0)next()}else if(wait.length&&T>=quietT&&!awk())next();draw(dt);if((ui+=dt)>.1){ui=0;refresh()}if((pu+=dt)>.3){pu=0;const q=QUESTS[g.s.q];if(L_&&(L_.hit&&(!q||q.p(g.s)>=q.m||q.a!==L_.a)||q&&L_.el&&q.p(g.s)>=q.m))L_=null;auto_();draw_()}music();if((sv+=dt)>4){sv=0;daily();save(Date.now()-lastCloud>20000)}}
-function frame(now){requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.25,(now-last)/1000));last=now;if(!document.hidden){play(dt);if(dt>.001&&dt<.24){slowF=slowF*.985+(dt>.03?1:0)*.015;if(!lite_&&T>6&&slowF>.55){lite_=lite=true;size()}}}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.25,(now-last)/1000));last=now;if(!document.hidden){play(dt);if(dt>.001&&dt<.24){slowF=slowF*.985+(dt>.03?1:0)*.015;if(!lite_&&T>6&&slowF>.55){lite_=lite=true;refit()}}}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();save(true)}else{last=performance.now();const h=hid;bootT=g.s.t;if(h)goneFor((Date.now()-h)/1000);hid=0;pull()}});
 addEventListener('pagehide',()=>save(true));
 for(const n of['bg'+(reg()+1),g.lookId(),'mobs','ui'])sheet(SPR.ents[n]?.f||n);skills();draw_(true);daily();if(!first)hello();if(first?.v===1)pop('The world got bigger!',`${REGIONS.length} regions, ${Object.keys(MOBS).length} kinds of enemies, ${Object.keys(BOSSES).length-1} bosses. Your old progress is safe.`,icon('p13',2,150),0,'Take a look');if(first?.t){const z=(Date.now()-first.t)/1000;setTimeout(()=>goneFor(z),0)}refresh();requestAnimationFrame(frame);
