@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102190435',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102190915',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -259,7 +259,7 @@ const on={
  hitfx(v){const B=v.boss;if(shown<5){const y=GY+v.y-(B?26:13),e_=g.b.el,col=v.crit?'light':e_&&RAMP[e_]?e_:'steel';burst(v.x-4,y,v.crit?7:3,col,{sp:v.crit?150:95,a0:-1.1,a1:.9,d:.26,r:1.6});flash(v.x-4,y,v.crit?20:10,col,.12);if(v.crit)fx.push({t:0,d:.16,draw:u=>star_(v.x-4,y,15*(1-u),col,1-u)})}if(!shown)beep(v.crit?300:190,.06,.03,'square',90);shown++;if(v.crit&&B)shake=Math.max(shake,.08)},
  block(v){if(!nums.some(q=>q.bk&&q.t<q.d*.8)){num('BLOCK',v.x,GY+v.y-42,'#9fd4ff',9,.5);if(nums.length)nums[nums.length-1].bk=1}},revive(v){num('GET UP!',v.x,GY+v.y-40,'#8df07a',10,.8)},
  kill(v){const f=v.f,B=f.boss;if(B&&f.k!=='bong'&&!f.chief)for(let i=0;i<9;i++)parts.push({coin:['c_gem','c_stone','c_soul','c_book'][i%4],gy:GY+f.y,x:f.x,y:GY-30,vx:(Math.random()-.5)*130,vy:-120-Math.random()*90,t:0,d:1.3+i*.04,z:i,zz:1});
-  corpses.push({c:f.tn?.c,k:f.k==='bong'?'h'+Math.min(14,g.s.form+1):f.k,dark:f.k==='bong',sc:f.chief?1.85:f.el?1.45:B?1:MS,x:f.x+(f.dx||0),ly:f.y,y:GY+f.y-4,vy:-105-Math.random()*70,sp:60+Math.random()*90,t:0,boss:B,cy:SPR.ents[f.k]?.oy||50});if(corpses.length>24)corpses.shift();puff(f.x,GY+f.y-14,B?26:5,['#fff','#ffe9a0','#cfd6ea'],B?80:45);
+  corpses.push({c:f.tn?.c,z:f.z,k:f.k==='bong'?'h'+Math.min(14,g.s.form+1):f.k,dark:f.k==='bong',sc:f.chief?1.85:f.el?1.45:B?1:MS,x:f.x+(f.dx||0),ly:f.y,y:GY+f.y-4,vy:-105-Math.random()*70,sp:60+Math.random()*90,t:0,boss:B,cy:SPR.ents[f.k]?.oy||50});if(corpses.length>24)corpses.shift();puff(f.x,GY+f.y-14,B?26:5,['#fff','#ffe9a0','#cfd6ea'],B?80:45);
   if(f.k==='ga'||f.k==='vuaga')for(let i=0;i<(B?14:2);i++)parts.push({feather:1,x:f.x,y:GY+f.y-16,vx:(Math.random()-.4)*80,vy:-70-Math.random()*60,t:0,d:.9});for(let i=0;i<(B?14:1);i++)parts.push({coin:'coin',gy:GY+f.y,x:f.x,y:GY+f.y-14,vx:(Math.random()-.3)*70,vy:-90-Math.random()*60,t:0,d:.95+i*.03,z:i});if(parts.length>170)parts.splice(0,parts.length-170);pot+=v.g;combo++;comboT=2.2;if(T-lastPing>.05){lastPing=T;beep(480+Math.min(12,combo%13)*40,.06,.025,'square',900)}if(B){shake=.5;flashT=.35;freeze=.16;tune([392,523,659,784])}},
  soul(v){if(Math.random()<.5)parts.push({coin:'c_soul',gy:GY+v.y,x:v.x,y:GY+v.y-16,vx:10,vy:-80,t:0,d:1.1,z:0})},
  hurt(v){if(v.soft)return;ouch+=v.d;if(T-ouchT>.3){ouchT=T;num('-'+fmt(Math.max(1,ouch)),HX()-20,GY-32,'#ff7a6a',11);ouch=0;beep(120,.1,.04,'sawtooth',60)}},
