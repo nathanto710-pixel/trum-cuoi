@@ -74,7 +74,8 @@ const step=(t,dt,sc,lo)=>{T=t;dt=Math.min(dt,.05);if(lo!==low){low=lo;if(grass&&
  if(bits){for(let i=BT.length-1;i>=0;i--)if((BT[i].t+=dt)>BT[i].d)BT.splice(i,1);BT.forEach((p,i)=>{const f=Math.exp(-(p.l?2.6:1.2)*dt);p.b=(p.b-(p.l?70:230)*dt)*(p.l?f:1);p.a=p.a*f+(p.l?Math.sin(p.t*5+p.q)*50*dt:0);p.c*=f;p.x+=p.a*dt;p.y+=p.b*dt;p.z+=p.c*dt;if(p.y<.3){p.y=.3;p.b=0;p.a*=.8;p.c*=.8}else p.rt=(p.rt||0)+dt;e_.set(p.q+(p.rt||0)*8,p.q*2,(p.rt||0)*6+p.q);m4.compose(v_.set(p.x-scr,p.y,p.z),q_.setFromEuler(e_),s_.setScalar(p.r*Math.min(1,(p.d-p.t)*4)));bits.setMatrixAt(i,m4);bits.setColorAt(i,col.set(p.k).multiplyScalar(.7))});bits.count=BT.length;bits.visible=BT.length>0;if(BT.length){bits.instanceMatrix.needsUpdate=true;bits.instanceColor.needsUpdate=true}}};
 // reads the sheet at a place: [push x, push z, pressed, heat]
 const at=(x,z)=>{const k=cl(Math.floor((z-Z0)/CZ),0,NZ-1)*NX+mod(Math.floor((x+scr)/CX),NX);return[px[k],pz[k],cr[k],ht[k]]};
-return{add,wave,print,chip,spot,look,step,at,clear,U,bend,KIND,get k(){return K},W,Z0,ZL,get scr(){return scr}}})();
+const stir=(x,z)=>{const a=at(x,z);return Math.abs(a[0])+Math.abs(a[1])};
+return{stir,add,wave,print,chip,spot,look,step,at,clear,U,bend,KIND,get k(){return K},W,Z0,ZL,get scr(){return scr}}})();
 // every effect of every skill presses on the sheet by its shape and its colour, so nothing in the sky ever leaves the land untouched
 (()=>{const F=FX3,EL=new Map(Object.entries(F.PAL).map(([k,v])=>[v,k])),HT={fire:1,lava:1.1,gold:.25,light:.15,bolt:.35,ice:-1,water:-.06,blood:.1},G=(x,y)=>R3.g2w(x,y,v),v=new THREE.Vector3();let n=0;const ok=()=>n++<70,dt=1/60,wrap=(k,f)=>{const o=F[k];F[k]=(...a)=>{o(...a);f(...a)}};
  const RAD={ring:1.6,shock:1.8,nova:1.3,burst:1.3,splat:1,cross:1.2,grasp:.8,thorn:.7,boom:1.6,cream:1.2,pillar:1,claw:1};
