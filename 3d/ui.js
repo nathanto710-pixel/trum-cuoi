@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102161852',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102162247',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -748,7 +748,7 @@ const OWN={
   act(1.5,u=>F3.film('ghost',x+4,-14,42+u*26,36+u*10,.04+u*.94,{p:VN_,sm:1,heat:1,dz:10,al:.95}),.5);
   for(let w=0;w<3;w++){const dl=.36+w*.62;once(dl,()=>near_(x,0,90).forEach(f=>tone(f,'#7ae02a',.8,.5)));act(.6,u=>F3.mark(x,0,112,0,P3.poison,{u}),dl);for(let i=0;i<(lite?5:8);i++){const an=i/8*TAU+w*.5;act(1.25,u=>{const r=18+84*out_(u);F3.film('puff',x+Math.cos(an)*r,Math.sin(an)*r*.27,13+u*12,20+16*u,(.1+u*.62+i*.03)%1,{p:VN_,sm:1,heat:.12,al:.8*Math.min(1,u*8,(1-u)*2.6),flip:i%2})},dl)}}},
  // Holy Ray: three winged blades of light come down one after the other, each in its own pillar
- 49(v){const{A}=cen(v),B=A.slice().sort((a,b)=>a.x-b.x),T_=[B[0],B[B.length>>1],B[B.length-1]];pose3('power-up',.3,1.3);dusk(1.5,.55);T_.forEach((q,i)=>{const dl=.02+i*.24,x=Math.max(q.x,HX()+46+i*58),y=(q.y||0)*.5,LP=['#ffffff','#ffe9a0','#e0921a','#5a3408'],R=i===2?66:54;seal(x,y,42,'light',1.2,dl);act(1.15,u=>F3.film('blade',x,y,R*.97,R,.12+u*.86,{p:LP,sm:1,heat:1,dz:36}),dl);
+ 49(v){const{A}=cen(v),B=A.slice().sort((a,b)=>a.x-b.x),T_=[B[0],B[B.length>>1],B[B.length-1]];pose3('power-up',.3,1.3);dusk(1.5,.55);T_.forEach((q,i)=>{const dl=.02+i*.24,x=Math.max(q.x,HX()+46+i*58),y=(q.y||0)*.5,LP=['#ffffff','#ffe9a0','#e0921a','#5a3408'],R=i===2?66:54;seal(x,y,42,'light',1.2,dl);act(1.15,u=>F3.film('blade',x,y,R*.97,R,.12+u*.86,{p:['#fff4c8','#f0b440','#8c4a0c','#3a200c'],sm:1,heat:.8,dz:36}),dl);
    act(.8,(u,t)=>{const w=t<.24?t/.24:Math.max(0,1-(t-.24)*2.2);F3.tube(x,y,0,20*w+1,15*w+1,210,P3.light,{md:1,al:.35+w*.9})},dl);once(dl+.28,()=>{shake=Math.max(shake,.5);S3.light(x,30,'#ffe08a',3);S3.blast(x,y,56,'light',.8);sparks(x,y,8,11,'light',230);near_(x,y,34).forEach(f=>{toss(f,120);tone(f,'#ffe49a',.5)})});act(.45,u=>F3.mark(x,y,76,0,P3.light,{u}),dl+.28);ink('nova',x,y,14,46,'light',.42,dl+.28,{dz:44});act(1.5,u=>F3.mark(x,y,30,2,P3.gold,{u,sd:i}),dl+.3)})}};
 for(const k of['mind','mad','web','root','venom','beam']){const o=FXN[k];FXN[k]=v=>OWN[v.i]?OWN[v.i](v):o(v)}
 Object.assign(FX,FXN);FX.web=v=>FXN.web(v,v.i===30?'pink':'steel');
