@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=20270102184408">
+<link rel="stylesheet" href="../style.css?v=20270102184833">
 <style>/* big moments of the 3D edition: a boss shows its face, a new form is born */
 #vs{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;--c:#ff5a2a}
 #vs .bg{position:absolute;inset:0;background:#08050cb8;animation:vsf 1.35s both}
@@ -160,7 +160,7 @@ return{ready(){const p=document.getElementById('pop'),ok=document.getElementById
 const LANG=(()=>{try{return localStorage.getItem('trumcuoi.lang')||'en'}catch(e){return'en'}})();
 document.documentElement.lang=LANG;
 if(LANG==='en')document.querySelectorAll('[data-en]').forEach(e=>e.hasAttribute('aria-label')?e.setAttribute('aria-label',e.dataset.en):e.textContent=e.dataset.en);
-const PVER='?v=20270102184408';(new Image).src='../art/ui.webp'+PVER;window.PVER_=PVER;window.PF={};for(const f of['models.json','m/clips.bin','m/props.bin','m/land.bin','m/arms.bin'])PF[f]=fetch(f+PVER);for(const f of['three.min.js','vfx.js?v=20270102184408','r3.js?v=20270102184408','clay.js?v=20270102184408','ico.js?v=20270102184408','fx3.js?v=20270102184408','land.js','stage.js?v=20270102184408','snd3.js?v=20270102184408','../sprites.js?v=20270102184408',...(LANG==='en'?['data.en.js?v=20270102184408','core.en.js?v=20270102184408','ui.en.js?v=20270102184408']:['data.js?v=20270102184408','core.js?v=20270102184408','ui.js?v=20270102184408'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
+const PVER='?v=20270102184833';(new Image).src='../art/ui.webp'+PVER;window.PVER_=PVER;window.PF={};for(const f of['models.json','m/clips.bin','m/props.bin','m/land.bin','m/arms.bin'])PF[f]=fetch(f+PVER);for(const f of['three.min.js','vfx.js?v=20270102184833','r3.js?v=20270102184833','clay.js?v=20270102184833','ico.js?v=20270102184833','fx3.js?v=20270102184833','land.js','stage.js?v=20270102184833','snd3.js?v=20270102184833','../sprites.js?v=20270102184833',...(LANG==='en'?['data.en.js?v=20270102184833','core.en.js?v=20270102184833','ui.en.js?v=20270102184833']:['data.js?v=20270102184833','core.js?v=20270102184833','ui.js?v=20270102184833'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
 </script>
 </body>
 </html>
