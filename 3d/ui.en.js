@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102134522',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102134947',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -107,7 +107,7 @@ function draw(dt){
   if(f.mk&&SPR.ents['m_'+f.mk])spr('m_'+f.mk,'i',0,x+(f.boss?20:0),fy-ht-(f.boss?0:12),{sc:f.boss?1.2:.75});
   if(f.sd>0){const e_=R3.insts.get('f'+f.id),H_=e_?e_.q.hi[1]*e_.grp.scale.y:80,R_=Math.max(40,Math.min(88,Math.max(H_*.51,e_?e_.q.hi[2]*e_.grp.scale.y*.62:0)));FX3.ball((e_?e_.grp.position.x+145:x)+R_*.24,f.y,H_*.47,R_+Math.sin(T*9)*1.5,FX3.PAL.ice,{md:0,al:.9})}};
  // helpers stand behind the hero
- g.s.spOn.slice(0,g.spSlots()).forEach((n,i)=>{const a=T*1.5+i*2.1;spr('t'+n,'i',0,HX()-20-i*9+Math.cos(a)*7,GY-46-(i%2)*13+Math.sin(a*1.3)*5,{sc:.62})});
+ g.s.spOn.slice(0,g.spSlots()).forEach((n,i)=>{const a=T*1.5+i*2.1,x_=HX()-24-[0,20,2][i%3]+Math.cos(a)*6,y_=GY-44-[0,12,26][i%3]+Math.sin(a*1.3)*4;spG(n,i,x_,GY-y_);spr("t"+n,"i",0,x_,y_,{sc:.74})});
  g.s.genOn.slice(0,g.genSlots()).forEach((n,i)=>{const cd=Math.max(0,g.genT[i]);if(cd>0&&cd<.01)return;bossSheet(n);const x=12+i*20,y=GY-22-(i%2)*7;sh(x,y-GY,6);S3.ally('g'+i,n,x,y-GY,0,.3,T,-1)});
  g.s.team.slice(0,g.petSlots()).forEach((n,i)=>{hop[i]=Math.max(0,hop[i]-dt);const h=hop[i]>0?Math.sin(hop[i]/.35*3.14):0,px=HX()-(HX()>HERO_X?36:26)-i*17+h*26,py=GY+[-13,12,-2][i];if(!SPR.ents[n])return;sh(px,py,6);S3.ally('p'+i,n,px,py-GY,h*9,.7,T,hop[i]>0?.35-hop[i]:-1)});
  for(const f of crowd)if(f.y<0)foe(f);
@@ -776,6 +776,8 @@ on.boss=(f0=>v=>{f0(v);const f=g.boss();if(!f||v.chief)return;const c=(BKIT[f.k]
  act(1.5,(u,t)=>{if(f.hp<=0)return;const k=Math.min(1,t/.62);f.leap=k<1?(1-k*k)*5.6:0;if(k<1)F3.mark(X_(),f.y,20+34*k,6,P3.shadow,{al:.9*k});else if(!hit){hit=1;blast3(X_(),f.y,74,p,{toss:0,sh:.9,n:22,d:1.1,pw:1.3,cd:2.4});freeze=Math.max(freeze,.07);beep(52,.5,.12,'sawtooth',24)}if(t>.62&&t<1.5){const q=(t-.62)/.88;F3.mark(X_(),f.y,60+90*q,0,P3[p],{u:q,al:1-q})}},dl)})(on.boss);
 // a new land: the screen closes, opens on the new place, and its name comes up large
 const LAND_C=['#ff7a2a','#3affc0','#a86aff','#ffb04a','#ff6a4a','#8ad8ff','#ffe08a','#3ae0ff','#ff3a1a','#a8f05a','#ffb04a','#8a9aff','#ff4ab0','#8af05a','#ff9ad0'];
+// a spirit burns in the colour of its element and drags a tail of light behind it
+const spH=[];const spG=(n,i,x,h)=>{const q=SPIRITS[n],P=P3[q.e==='bolt'?'gold':q.e]||P3.gold,H=spH[i]||=[];if(!H.length||Math.hypot(H[0][0]-x,H[0][2]-h)>1.1)H.unshift([x,-2,h]);if(H.length>11)H.length=11;if(H.length>2)F3.rib([[x,-2,h],...H].reverse(),s=>.5+4.6*s*s,P,{ty:1,al:.9,fade:s=>s});F3.mark(x,-4,13+1.4*Math.sin(T*5+i*2),6,P,{rx:0,h,al:1})};
 const TN=[['Blood Eclipse','#ff5a30'],['Spirit Aurora','#5affd0'],['Broken Sky','#d08aff'],['Golden Judgement','#ffd060']];
 const showR=(r,t)=>{const tn=t?TN[(t-1)%4]:0;quiet_(3.2);const nm=`Region ${r+1}`;document.getElementById('rg')?.remove();const e=document.createElement('div');e.id='rg';e.style.setProperty('--c',LAND_C[r%15]);e.innerHTML=`<i class="ir"></i><div><small ${tn?`style="color:${tn[1]}"`:''}>${tn?'★'.repeat(Math.min(5,t))+' '+tn[0]:nm}</small><h3>${REGIONS[r].n}</h3><s></s><p>${t?(r?nm+', harder than before':'The whole world has changed'):REGIONS[r].s}</p></div>`;$('view').append(e);setTimeout(()=>e.remove(),3400);tune([196,294,392,587],.13)};
 // the old land stays until the fallen boss has had its moment; slo = seconds of slow motion left

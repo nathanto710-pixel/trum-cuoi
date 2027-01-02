@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102134522',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102134947',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -109,7 +109,7 @@ function draw(dt){
   if(f.mk&&SPR.ents['m_'+f.mk])spr('m_'+f.mk,'i',0,x+(f.boss?20:0),fy-ht-(f.boss?0:12),{sc:f.boss?1.2:.75});
   if(f.sd>0){const r=34+Math.sin(T*12)*2,cy=fy-Math.min(44,ht*.5);ring(x,cy,r+2,5,'#0c0d11');ring(x,cy,r+2,3,'#7fe9ff');ring(x,cy,r-3,1,'#ffffff')}};
  // helpers stand behind the hero
- g.s.spOn.slice(0,g.spSlots()).forEach((n,i)=>{const a=T*1.5+i*2.1;spr('t'+n,'i',0,HX()-20-i*9+Math.cos(a)*7,GY-46-(i%2)*13+Math.sin(a*1.3)*5,{sc:.62})});
+ g.s.spOn.slice(0,g.spSlots()).forEach((n,i)=>{const a=T*1.5+i*2.1,x_=HX()-24-[0,20,2][i%3]+Math.cos(a)*6,y_=GY-44-[0,12,26][i%3]+Math.sin(a*1.3)*4;spr("t"+n,"i",0,x_,y_,{sc:.62})});
  g.s.genOn.slice(0,g.genSlots()).forEach((n,i)=>{const cd=Math.max(0,g.genT[i]);if(cd>0&&cd<.01)return;bossSheet(n);const x=12+i*20,y=GY-22-(i%2)*7;sh(x,y-GY,6);spr(n,'idle',Math.floor((T+i*.7)*6)%6,x,y,{flip:1,sc:.29})});
  g.s.team.slice(0,g.petSlots()).forEach((n,i)=>{hop[i]=Math.max(0,hop[i]-dt);const h=hop[i]>0?Math.sin(hop[i]/.35*3.14):0,px=HX()-(HX()>HERO_X?36:26)-i*17+h*26,py=GY+[-13,12,-2][i];if(!SPR.ents[n])return;sh(px,py,6);spr(n,h>.2?'atk':'idle',h>.2?3:Math.floor((T+i)*7)%6,px,py-h*9,{flip:1,sc:.68})});
  for(const f of crowd)if(f.y<0)foe(f);
