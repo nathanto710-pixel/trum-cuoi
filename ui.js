@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102153139',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102154359',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -75,7 +75,7 @@ const stance=a=>{const dt=Math.min(.04,DT),o={x:0,y:0,rot:0,sx:1,sy:1};if(g.hurt
  else{const b=Math.sin(T*3)*.02;o.sy=1+b;o.sx=1-b*.6}
  o.x+=hm.k;o.rot+=hm.k*.015;return o};
 const rect=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(R(x*k),R((y+oy)*k),Math.ceil(w*k),Math.ceil(h*k))};
-const text=(s,x,y,z,col,al='center')=>{c.font=`900 ${R(z*k)}px Nunito,system-ui,sans-serif`;c.textAlign=al;c.lineJoin='round';c.lineWidth=Math.max(2,z*k*.22);c.strokeStyle='#0c0d11';c.strokeText(s,R(x*k),R((y+oy)*k));c.fillStyle=col;c.fillText(s,R(x*k),R((y+oy)*k))};
+const text=(s,x,y,z,col,al='center')=>{c.font=`900 ${R(1.12**R(Math.log(z*k)/.1133))}px Nunito,system-ui,sans-serif`;c.textAlign=al;c.lineJoin='round';c.lineWidth=Math.max(2,z*k*.22);c.strokeStyle='#0c0d11';c.strokeText(s,R(x*k),R((y+oy)*k));c.fillStyle=col;c.fillText(s,R(x*k),R((y+oy)*k))};
 const ring=(x,y,r,w,col)=>{c.lineWidth=R(w*k);c.strokeStyle=col;c.beginPath();c.arc(R(x*k),R((y+oy)*k),Math.max(.1,r*k),0,7);c.stroke()};
 const MS=.92,HX=()=>g.hx||HERO_X;let barN=0;
 const reg=()=>g.mode==='maze'&&g.mz?g.mz.reg:g.mode==='night'?g.nr:g.mode==='raid'||g.mode==='hunt'?REGIONS.findIndex(q=>Object.values(q.b).includes(g.waves[0][0])):g.mode==='dun'?DUNGEONS.find(d=>d.k===g.dk).r:g.mode==='tower'?(g.floor+1)%REGIONS.length:regionOf(g.s.st),theme=()=>{if(g.mode==='trial'||g.mode==='night'||g.mode==='hunt'||g.mode==='tower'||g.mode==='maze')return 2;const q=stepOf(g.s.st);return q<=4?0:q<=7?1:2};
