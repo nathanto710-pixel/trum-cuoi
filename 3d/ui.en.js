@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102194150',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102194436',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -288,7 +288,7 @@ const on={
  stampf(v){shake=.5;puff(v.s?V*.75:V*.25,GY,14,['#c98a4a','#ffe0a0'],90);beep(60,.25,.1,'sawtooth',30);if(v.hit)num('SQUASH!',V/2,GY-50,'#ff7a6a',18,.7)},dodge(){beep(700,.06,.03,'triangle',1000)},
  steal(v){pop(SKILLS[v.i].b?'Skill stolen!':'New skill learned!',`${SKILLS[v.i].n}: ${SKILLS[v.i].d.toLowerCase()}.`,icon('s'+v.i,3,60),2.6);skills()},
  recruit(v){pop('Minion recruited!',`${MOBS[v.k].n} now follows you and fights.`,icon(v.k,2.4,110),2.6);tune([523,659,784],.08)},star(v){num(`${MOBS[v.k].n} to ${v.z} stars`,V/2,GY-58,'#ffd23e',13,1.4)},
- gear(v){const it=v.it,G=GEAR.find(x=>x.k===it.k);num(`${G.n} ${RARE[it.r]}`,V/2,GY-50,['#fff','#8df07a','#7fd0ff','#e6a0ff','#ffc531','#ff8a80','#ffb0f4'][it.r],13,1.3);parts.push({coin:'chest',gy:GY,x:HX()+70,y:GY-20,vx:0,vy:-90,t:0,d:1.2,z:0,zz:.9});beep(980,.1,.03,'triangle',1400)},
+ gear(v){const it=v.it,G=GEAR.find(x=>x.k===it.k);num(LANG==='en'?`${RARE[it.r]} ${G.n}`:`${G.n} ${RARE[it.r]}`,V/2,GY-50,['#fff','#8df07a','#7fd0ff','#e6a0ff','#ffc531','#ff8a80','#ffb0f4'][it.r],13,1.3);parts.push({coin:'chest',gy:GY,x:HX()+70,y:GY-20,vx:0,vy:-90,t:0,d:1.2,z:0,zz:.9});beep(980,.1,.03,'triangle',1400)},
  omen(v){const t=v.k==='star'?['Falling star!','#bfe4ff']:v.k==='herd'?['Stampede!','#ffb45a']:[['Demon shrine: +40% attack','#ff8a6a'],['Demon shrine: 40% faster','#9af0ff'],['Demon shrine: heal 40% HP','#a6ff9a']][v.r];num(t[0],V/2,GY-58,t[1],16,1.7);tune(v.k==='herd'?[196,196,247]:[523,784,1047],.09);if(typeof OMEN_==='function')OMEN_(v)},starhit(v){num('+'+v.gem+' diamonds',HX()+112,GY-44,'#ffb0f0',13,1.3)},
  thief(){num('Gold thief!',V/2,GY-58,'#ffe45a',16,1.5);tune([988,784,988,784],.07)},fled(){num('It got away',V-50,GY-50,'#fff',12,1.2)},caught(v){num('Got it!',V/2,GY-62,'#ffe45a',18,1.3);for(let i=0;i<22;i++)parts.push({coin:'coin',gy:GY,x:v.x,y:GY-16,vx:(Math.random()-.5)*150,vy:-110-Math.random()*110,t:0,d:1.1+i*.02,z:i});tune([784,988,1175,1568],.06)},
  rune(v){parts.push({coin:'e_'+v.e,gy:GY+v.y,x:v.x,y:GY+v.y-18,vx:8,vy:-110,t:0,d:1.3,z:0,zz:1.1});beep(1100,.12,.03,'triangle',1600)},egg(v){num('x5 gold',v.x,GY+v.y-34,'#ffe45a',10,.7)},phoenix(){flashT=.4;num('REVIVED!',V/2,GY-66,'#ffb060',22,1.3);puff(HX(),GY-24,30,['#ffe45a','#ff7a2a','#fff'],110);tune([392,523,659,784],.08)},
