@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
-<link rel="stylesheet" href="../style.css?v=20270102122540">
+<link rel="stylesheet" href="../style.css?v=20270102122952">
 <style>/* big moments of the 3D edition: a boss shows its face, a new form is born */
 #vs{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;--c:#ff5a2a}
 #vs .bg{position:absolute;inset:0;background:#08050cb8;animation:vsf 1.35s both}
@@ -78,6 +78,19 @@ button.dot>.i3:only-child{transform:scale(1.5)}.row .ic>.i3{transform:scale(1.28
 .cell.b4>small.r4{font-size:8.5px;letter-spacing:-.01em}
 /* rare things shine: the glow grows with the tier */
 .b2:not(.far) .i3{filter:drop-shadow(0 0 3px var(--r))}.b3:not(.far) .i3{filter:drop-shadow(0 0 4px var(--r)) saturate(1.1)}.b4:not(.far) .i3{filter:drop-shadow(0 0 3px #fff8) drop-shadow(0 0 6px var(--r)) saturate(1.15)}.b5:not(.far) .i3,.b6:not(.far) .i3{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px var(--r)) saturate(1.25) brightness(1.08)}
+
+/* the map: a road through the land */
+.land.road{position:relative;display:block;height:auto;aspect-ratio:390/298;background-position:50% 100%;padding:0;overflow:hidden;isolation:isolate;box-shadow:inset 0 0 0 1px #ffffff22}
+.road>svg{position:absolute;inset:0;width:100%;height:100%}.road path{fill:none;stroke-linecap:round;stroke-linejoin:round}.road .a{stroke:#0b0810b0;stroke-width:13}.road .b{stroke:#ffb52e;stroke-width:8}.road .c{stroke:#fff3d0;stroke-width:2.5;stroke-dasharray:.1 9}
+.road .lh{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:8px;z-index:200;pointer-events:none;background:linear-gradient(#0b0810b8,#0b081000)}.road .lh b{align-self:start;padding:0}.road .lh button{pointer-events:auto}
+.land .nd{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;background:none;border-radius:50%;display:grid;place-items:center;transform:scale(var(--s));line-height:1}
+.nd i{grid-area:1/1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 16px/1 inherit;font-family:inherit;font-style:normal;color:#fff;background:#2a2230;box-shadow:inset 0 0 0 2.5px #ffffff3d,0 4px 0 #0b0810,0 6px 8px #0008}
+.nd.dn i{background:#2f8a4a;box-shadow:inset 0 0 0 2.5px #a8f0b4,0 4px 0 #123a20,0 6px 8px #0008}.nd.cu i,.nd.nw i{color:#2a1400;background:#ffc53a;box-shadow:inset 0 0 0 2.5px #fff3c4,0 4px 0 #8a5200,0 0 16px #ffc53a}
+.land .nd small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:-1px;white-space:nowrap;font-size:11px;font-weight:800;color:#ffe08a;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 4px #000}
+.land .nd:disabled{opacity:1}.road+.top{margin:8px 0}.nd.bs{z-index:60}.nd.bs>img:not(.me){position:absolute;left:50%;bottom:0;width:70px;height:70px;margin-left:-35px;object-fit:contain;filter:drop-shadow(0 0 1px #ff5a3a) drop-shadow(0 0 5px #ff3a2a) drop-shadow(0 4px 3px #000a)}.nd.bg>img:not(.me){width:102px;height:102px;margin-left:-51px;bottom:-4px}
+.nd.bs.lk>img{filter:brightness(.16) drop-shadow(0 0 1px #ff5a3a) drop-shadow(0 0 4px #ff3a2a)!important}.nd.bs.cu>img:not(.me){filter:drop-shadow(0 0 1px #ffd24a) drop-shadow(0 0 8px #ffb52e)}
+.nd .me{position:absolute;bottom:72%;left:50%;width:50px;height:50px;margin-left:-25px;object-fit:contain;filter:drop-shadow(0 2px 2px #000a);animation:ndb 1.1s ease-in-out infinite alternate}.nd.bs .me{left:-12px;bottom:6%;width:42px;height:42px}@keyframes ndb{to{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.nd .me{animation:none}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0810"><script>if('serviceWorker'in navigator&&(location.protocol==='https:'||/[?&]sw/.test(location.search)))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script><style>#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#view{position:relative}#gl{background:#140a18}#fx{display:none}#cv{pointer-events:none}#subs .i3{display:none}#subs button.sh .i3{display:inline-block}.i3{position:relative;display:inline-block;object-fit:contain;vertical-align:middle;image-rendering:auto}</style>
 </head>
@@ -130,7 +143,7 @@ return{ready(){const p=document.getElementById('pop'),ok=document.getElementById
 const LANG=(()=>{try{return localStorage.getItem('trumcuoi.lang')||'en'}catch(e){return'en'}})();
 document.documentElement.lang=LANG;
 if(LANG==='en')document.querySelectorAll('[data-en]').forEach(e=>e.hasAttribute('aria-label')?e.setAttribute('aria-label',e.dataset.en):e.textContent=e.dataset.en);
-const PVER='?v=20270102122540';window.PVER_=PVER;window.PF={};for(const f of['models.json','m/clips.bin','m/props.bin','m/land.bin','m/arms.bin'])PF[f]=fetch(f+PVER);for(const f of['three.min.js','vfx.js?v=20270102122540','r3.js?v=20270102122540','clay.js?v=20270102122540','ico.js?v=20270102122540','fx3.js?v=20270102122540','stage.js?v=20270102122540','snd3.js?v=20270102122540','../sprites.js?v=20270102122540',...(LANG==='en'?['data.en.js?v=20270102122540','core.en.js?v=20270102122540','ui.en.js?v=20270102122540']:['data.js?v=20270102122540','core.js?v=20270102122540','ui.js?v=20270102122540'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
+const PVER='?v=20270102122952';window.PVER_=PVER;window.PF={};for(const f of['models.json','m/clips.bin','m/props.bin','m/land.bin','m/arms.bin'])PF[f]=fetch(f+PVER);for(const f of['three.min.js','vfx.js?v=20270102122952','r3.js?v=20270102122952','clay.js?v=20270102122952','ico.js?v=20270102122952','fx3.js?v=20270102122952','stage.js?v=20270102122952','snd3.js?v=20270102122952','../sprites.js?v=20270102122952',...(LANG==='en'?['data.en.js?v=20270102122952','core.en.js?v=20270102122952','ui.en.js?v=20270102122952']:['data.js?v=20270102122952','core.js?v=20270102122952','ui.js?v=20270102122952'])]){const s=document.createElement('script');s.src=f;s.async=false;document.body.append(s)}
 </script>
 </body>
 </html>
