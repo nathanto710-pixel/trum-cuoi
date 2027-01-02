@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102131356',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102131649',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -42,7 +42,7 @@ const tinted=(s,k)=>{if(!s.t[k]){const c=document.createElement('canvas');c.widt
 const bossSheet=k=>k&&BOSSES[k]&&SPR.ents[k]&&sheet(SPR.ents[k].f);
 // ---------- canvas: GY is the line the hero stands on
 const GY=158,cv=$('cv'),c=cv.getContext('2d'),V=290,TZ=1.3;
-let k=1,vh=200,oy=0,lo=62,shake=0,T=0,corpses=[],parts=[],nums=[],fx=[],flashT=0,intro=null,lunge=0,hop=[0,0,0];
+let skN=0,k=1,vh=200,oy=0,lo=62,shake=0,T=0,corpses=[],parts=[],nums=[],fx=[],flashT=0,intro=null,lunge=0,hop=[0,0,0];
 let lite_=false;const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(lite_?1.5:3,devicePixelRatio||1);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);k=cv.width/V;vh=cv.height/k;lo=vh<230?64:Math.max(80,Math.min(122,vh*.28))+Math.min(110,Math.max(0,vh-400)*.4);oy=Math.round(vh-lo-GY);c.imageSmoothingEnabled=false;S3.size(r.width,r.height,Math.min(lite_?1.3:2,devicePixelRatio||1),lite_,lo)};
 // the browser reports a new size after the picture is drawn, and resizing wipes the canvas: draw again at once or the screen blinks
 const refit=()=>{size();if(T>0)draw(0)};const ro=new ResizeObserver(refit);ro.observe(cv);size();
@@ -118,7 +118,7 @@ function draw(dt){
   if(g.ward>0)FX3.ball(hx,2,22,29+Math.sin(T*6),FX3.PAL.gold,{md:0,al:.75});if(g.poison>0&&Math.random()<.15)parts.push({x:hx-8+Math.random()*16,y:GY-20-Math.random()*16,vx:0,vy:-26,t:0,d:.6,z:2,c:'#a0e85a'})}
  for(const f of crowd)if(f.y>=0)foe(f);
  for(const b of g.shots)if(!shot3(b))b.k==='fball'?spr('s9','i',0,b.x,GY+b.y-16,{sc:.6,rot:-1.4}):spr(b.k||'arrow','i',0,b.x,GY+b.y-19);
- for(const f of fx){f.t+=dt;f.draw(Math.min(1,f.t/f.d))}fx=fx.filter(f=>f.t<f.d);fly(dt);fxEnd();
+ for(const f of fx){f.t+=f.gen<skN&&f.d>.5&&f.t>.35?dt*2.4:dt;f.draw(Math.min(1,f.t/f.d))}fx=fx.filter(f=>f.t<f.d);fly(dt);fxEnd();
  for(const p of parts){p.t+=dt;if(p.coin){const u=p.t/p.d;if(u<.5){p.vy+=300*dt;p.x+=p.vx*dt;p.y=Math.min(p.gy-5,p.y+p.vy*dt)}else{const w=(u-.5)*2;p.x+=(HX()-p.x)*w*.35;p.y+=(GY-20-p.y)*w*.35}spr(p.coin,'i',p.coin==='coin'?Math.floor(T*14+p.z)%4:0,p.x,p.y,p.coin==='coin'?{}:{sc:p.zz||.8})}else if(p.feather){p.vy+=130*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;spr('feather','i',0,p.x,p.y)}else{p.vy+=160*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;c.fillStyle=p.c;c.globalAlpha=Math.min(1,(p.d-p.t)*5);c.beginPath();c.arc(p.x*k,(p.y+oy)*k,p.z*.7*k,0,7);c.fill();c.globalAlpha=1}}
  parts=parts.filter(p=>p.t<p.d);if(lite&&parts.length>45)parts.splice(0,parts.length-45);
  for(const q of nums){q.t+=dt;const u=q.t/q.d;text(q.s,q.x,q.y-18*(1-(1-u)**2),q.z*(u<.16?1.45-u*2.8:u>.8?1-(u-.8)*1.5:1),q.c)}nums=nums.filter(q=>q.t<q.d);lanes(dt);
@@ -693,7 +693,7 @@ const FXN={
 Object.assign(FX,FXN);FX.web=v=>FXN.web(v,v.i===30?'pink':'steel');
 // what the demon does before a skill: light gathers, a seal opens under the feet
 const cast3=(c,cd)=>{const p=P3[{fire:'fire',ice:'ice',bolt:'bolt',light:'light',poison:'poison',dark:'dark',blood:'blood',water:'water',dust:'dust',steel:'steel',heal:'heal'}[c]||'gold'];if(cd>=15&&!calm)dim=Math.max(dim,cd>=20?.9:.55);act(.62,u=>{const x=HX();F3.mark(x,0,26+(cd>=15?10:0),1,p,{u:Math.min(1.1,u*5),al:Math.min(1,(1-u)*4)});F3.tube(x,0,0,15,21,46+(cd>=15?24:0),p,{md:2,al:fade(u,.15,.5)*.42})});S3.light(HX(),20,p[1],1.8)};
-on.skill=v=>{const q=SKILLS[v.i],c=ELC[q.z||q.m]||(q.heal?'heal':'light');cast3(c,q.cd);SND.quiet(()=>FX[q.k](v));SND.skill(q.k);if(q.cd>=15)say(q.n+'!','#ffe9a0',16,1.1);else num(q.n,HX()+2,GY-58,'#ffe9a0',10,.9)};
+on.skill=v=>{const q=SKILLS[v.i],c=ELC[q.z||q.m]||(q.heal?'heal':'light');cast3(c,q.cd);const n0=fx.length;SND.quiet(()=>FX[q.k](v));/* a new skill takes the stage: what is left of the last one ends quickly */skN++;for(let i=n0;i<fx.length;i++)fx[i].gen=skN;SND.skill(q.k);if(q.cd>=15)say(q.n+'!','#ffe9a0',16,1.1);else num(q.n,HX()+2,GY-58,'#ffe9a0',10,.9)};
 // what the monsters throw: a burning dart with a tail, never a plain ball
 const SHOT={orb:P3.dark,bolt:P3.bolt,fball:P3.fire,snowball:P3.ice,page:P3.pink};
 const shot3=b=>{const p=SHOT[b.k],x=b.x,y=b.y,h=19+Math.sin(x*.11+y)*1.6;if(!p){F3.rib([[x+30,y,h],[x+4,y,h]],2.2,P3.steel,{ty:1,al:.8,fade:s=>s});return false}

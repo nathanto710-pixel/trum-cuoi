@@ -261,7 +261,7 @@ class Game{
  boss(){return this.foes.find(f=>f.boss&&f.hp>0)}
  // one skill: hit, leave a mark or set one off
  skill(slot){const S=this.s,i=S.slots[slot],k=SKILLS[i];if(slot>=this.slotsOpen()||!k||!this.owned(i)||this.cd[slot]>0||this.state!=='fight')return false;let t=this.live().filter(f=>f.x<EDGE-20&&!f.hide);if(!t.length)return false;t.sort((a,b)=>a.x-b.x);if(k.near)t=t.slice(0,k.near);const aw=awOf(S.slv[slot]);
-  this.cd[slot]=k.cd*(1-.04*this.rel(9))*(1-.03*this.sp('cd'))*(aw>0?.85:1)*this.mb.cd*(this.tw('slow')?2:1);S.n.sk++;this.autoT=.5;this.emit('skill',{i,at:t.map(f=>({...seen_(f),b:!!f.boss}))});
+  this.cd[slot]=k.cd*(1-.04*this.rel(9))*(1-.03*this.sp('cd'))*(aw>0?.85:1)*this.mb.cd*(this.tw('slow')?2:1);S.n.sk++;this.autoT=(k.cd>12?1.15:.6)*(S.fast?1.6:1);this.emit('skill',{i,at:t.map(f=>({...seen_(f),b:!!f.boss}))});
   const mh=this.maxhp();if(k.sac)this.hp=Math.max(mh*.05,this.hp-mh*k.sac);if(k.heal&&!(k.ticks>1))this.hp=Math.min(mh,this.hp+mh*k.heal*(this.mode==='maze'?.4:1));if(k.ward)this.ward=Math.max(this.ward,k.ward);if(k.buff){this.sbV=k.buff[0];this.sbT=k.buff[1]}if(k.haste){this.haV=k.haste[0];this.haT=k.haste[1]}if(k.loot)this.loT=k.loot[1];if(k.rage)this.addRage(k.rage);
   if(!k.mul)return true;const pow=this.skMul(i,slot);
   const strike=()=>{let n=0,T=k.near?t.filter(f=>f.hp>0&&!f.hide):this.live().filter(f=>f.x<EDGE-20&&!f.hide);if(k.near&&!T.length)T=this.live().filter(f=>f.x<EDGE-20&&!f.hide).slice(0,k.near);if(k.heal&&k.ticks>1)this.hp=Math.min(mh,this.hp+mh*k.heal);
