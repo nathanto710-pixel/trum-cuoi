@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102202056',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102202431',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -586,8 +586,9 @@ const tone=(f,c,d=.8,a=.5)=>{f.tn={c,a:Math.min(.42,f.boss?a*.4:a*.62),t:T+d,d}}
 const GRV=()=>[1,1,1,1,1,1,1,.34,1,1,1,.38,1,1,1][regionOf(g.lvl)%15];
 // now and then the land itself joins the fight under the thick of the crowd: geysers, whirlwinds, falling stone. Only a show of force, no damage
 const LACT=[['devil','dust','wind'],['devil','wind','heal'],['fall','dark','dust'],['devil','dust','dust'],['fall','fire','fire'],['devil','ice','ice'],['spout','light','light'],['spout','water','water'],['spout','lava','fire'],['gas','poison','poison'],['spout','steel','steel'],['fall','steel','dust'],['zap','bolt','bolt'],['devil','wind','heal'],['spout','pink','pink']];
-let laT=9;const landAct=dt=>{if((laT-=dt)>0)return;laT=1.5;if(lite||g.mode!=='stage'||g.state!=='fight'||g.boss()||intro||hold_||S3.perch||!$('ask').hidden)return;const L=g.live().filter(f=>!f.hide&&!(f.hh>0)&&f.x>HX()+40&&f.x<235);if(L.length<6)return;laT=11+Math.random()*7;
- const m=L[Math.floor(Math.random()*L.length)],x=m.x,y=m.y*.7,s0=g.scroll,X=()=>x-(g.scroll-s0),[k,c,t_]=LACT[regionOf(g.lvl)%15],P=P3[c],hit=(r,v)=>near_(X(),y,r).forEach(f=>{toss(f,v*(.8+Math.random()*.4));if(tint3[t_])tone(f,tint3[t_],.6,.5)}),thud=n=>SND.play(n,.24,.8);
+let laT=9;const landAct=dt=>{const B=g.boss(),wild=B&&B.mad&&B.hp>0&&!(B.leap>0);if(wild&&laT>3.2)laT=.5;if((laT-=dt)>0)return;laT=1.5;if(lite||g.mode!=='stage'||g.state!=='fight'||B&&!wild||intro||hold_||S3.perch||!$('ask').hidden)return;const L=g.live().filter(f=>!f.hide&&!(f.hh>0)&&f.x>HX()+40&&f.x<235);if(!wild&&L.length<6)return;laT=wild?2.4+Math.random()*.8:11+Math.random()*7;
+ // a boss gone mad drags the whole land into the fight: it erupts behind him again and again
+ const m=wild?{x:HX()+50+Math.random()*170,y:-30-Math.random()*14}:L[Math.floor(Math.random()*L.length)],x=m.x,y=m.y*.7,s0=g.scroll,X=()=>x-(g.scroll-s0),[k,c,t_]=LACT[regionOf(g.lvl)%15],P=P3[c],hit=(r,v)=>near_(X(),y,r).forEach(f=>{toss(f,v*(.8+Math.random()*.4));if(tint3[t_])tone(f,tint3[t_],.6,.5)}),thud=n=>SND.play(n,.24,.8);
  if(k==='spout'){act(.75,(u,t)=>{F3.mark(x,y,16+18*u,2,P,{u:u*.6,sd:x});F3.ball(x,y,2,3+5*u+Math.sin(t*40),P,{md:2,al:u})});
   once(.75,()=>{hit(34,250);S3.blast(X(),y,46,SP[c]||c,.8);sparks(X(),y,8,12,SP[c]||'light',230);shake=Math.max(shake,.22);thud('bang');S3.light(X(),40,P[1],2.2)});
   act(1.15,(u,t)=>{const a=fade(u,.06,.3),H=104*out_(Math.min(1,t*5))*(1-.35*u*u);for(let i=0;i<2;i++)F3.film('jet',x+(i?3:-2),y+i*3,H*.5-4,H*(i?.24:.3),t*1.3+i*.4,{p:P,sm:i?0:.4,rot:Math.PI/2,al:a,sw:i?.9:.72,dz:22+i*8});F3.film('pillar',x,y,0,62,Math.min(1,u*1.7),{p:P,sm:.6});F3.film('puff',x+4,y,H*.9,26+20*u,u,{p:P,sm:1,heat:0,al:a*.8})},.75)}
