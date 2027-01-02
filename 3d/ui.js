@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102183948',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102184408',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -788,7 +788,7 @@ on.form=(f0=>v=>{f0(v);if(!v.on)return;pose3('power-burst',.3,1.1);const x=HX();
  // for as long as the form lasts the demon's ghost stands behind him, breathes, and rakes the field with every blow
  const D_=['#ffd9a0','#f0361c','#7a0608','#1c0306'];dmS=-9;act(40,(u,t)=>{if(g.form<=0)return;const a=Math.min(1,t*1.4,g.form*1.2),X=HX(),k=T-dmS,lean=k<.34?Math.sin(Math.PI*k/.34):0;dim=Math.max(dim,.34*a);F3.film('ghost',X+2+26*lean,-36,60+5*lean,70+2.5*Math.sin(t*2.2)-6*lean,.36+.07*Math.sin(t*1.7)+.05*lean,{p:D_,sm:.8,heat:.98,dz:-34,al:.74*a});F3.mark(X,0,52+3*Math.sin(t*6),2,P3.fire,{al:.8*a});F3.film('flame',X-13,-9,0,40,t*1.4,{p:P3.fire,al:.85*a,sm:.2,dz:-14});F3.film('flame',X+12,-11,0,33,t*1.4+.45,{p:P3.fire,al:.8*a,sm:.2,dz:-16,flip:1})},1.25)})(on.form);let dmS=-9;
 on.swing=(f0=>v=>{f0(v);if(!(g.form>0)||T-dmS<.7)return;dmS=T;const x=HX()+74;act(.55,u=>F3.film('claw',x+20*u,4,34,62,.04+u*.94,{p:['#fff0c0','#ff5a22','#8a0a0a','#200406'],sm:.5,heat:1,dz:46,sw:1.25}),.1);once(.2,()=>{shake=Math.max(shake,.3);near_(x+10,0,60).forEach(f=>{tone(f,'#ff3a1a',.45,.6);toss(f,60)});S3.blast(x,0,46,'fire',.5)})})(on.swing);
-on.lvup=(f0=>v=>{if(hush>0&&!v.z){v.z=1;return once(hush,()=>on.lvup(v))}f0?.(v);act(.9,(u,t)=>{const a=fade(u,.1,.5);F3.tube(HX(),0,0,20,15,110,P3.gold,{md:1,al:a*.8});F3.mark(HX(),0,40,0,P3.gold,{u})})})(on.lvup);
+on.lvup=(f0=>v=>{if(hush>0&&!v.z){v.z=1;return once(hush,()=>on.lvup(v))}const soon=T-(on.lvT??-9)<5;if(!soon){on.lvT=T;f0?.(v)}act(.9,(u,t)=>{const a=fade(u,.1,.5);if(!soon)F3.tube(HX(),0,0,20,15,110,P3.gold,{md:1,al:a*.5});F3.mark(HX(),0,40,0,P3.gold,{u})})})(on.lvup);
 // turning a boss blow back: a wall of light catches it and the force flies home
 on.guard=v=>{backT=.35;shake=.22;freeze=.09;flashT=.06;const x=HX()+20;act(.4,u=>{F3.arc(x-14,8,24,44,1.5,-1.5,13,u*.8,P3.ice,{v:9});F3.arc(x-4,9,24,52,1.2,-1.2,9,u*.9,P3.steel,{v:9})});act(.4,u=>F3.film('burst',x+12,8,22,40,.06+u*.9,{p:P3.ice,sm:.3}));act(.4,u=>F3.mark(x-6,0,70,0,P3.ice,{u}));for(let i=0;i<5;i++)act(.3,u=>F3.rib([[x+10+u*90,(i-2)*6,22+(i-2)*7*(1+u)],[x+40+u*130,(i-2)*8,22+(i-2)*12*(1+u)]],2.4,P3.steel,{ty:1,al:1-u}),i*.015);S3.light(x+10,24,'#58c4ff',2.2);burst(x+4,GY-22,12,'ice',{sp:200,a0:-1.3,a1:1.3});num('PHẢN ĐÒN!',HX()+4,GY-62,'#7fe9ff',12,.8);tune([880,1320],.06)};
 // ---------- everything else that used to be flat
