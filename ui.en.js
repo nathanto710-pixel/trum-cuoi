@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102144627',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi.v1',VER='?v=20270102144922',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -433,7 +433,7 @@ let L_=null;
 const lead=(k,a,o={})=>{if(k&&!g.opened(k))return;L_={k,a,t:T,...o};hand()};
 function hand(){const H=$('hand');if(!L_||T-L_.t>45||!$('ask').hidden||popT>1e8){H.hidden=true;if(L_&&T-L_.t>45)L_=null;return}let e,m=L_.m||'Tap here';
  if(L_.el)e=document.querySelector(L_.el);else{const p=upOf(L_.k)||L_.k,[i,j_]=at_(p);if(tabI!==i||$('app').classList.contains('shut'))e=document.querySelector(i<NAV?`[data-act="tab:${i}"]`:'#todo');else if(sub[i]!==j_)e=document.querySelector(`[data-act="sub:${j_}"]`);else if(page()!==L_.k)e=document.querySelector(kid?'[data-act="back"]':`[data-act="in:${L_.k}"]`);else if(L_.a){{const q=`[data-act^="${L_.a}"]:not(:disabled)`;e=$('panel').querySelector(q+':not(.no)')||$('panel').querySelector(q)}if(!e){H.hidden=true;return}if(e.classList.contains('no')&&!L_.a.startsWith('wield')){H.hidden=true;return}if(!L_.sc){L_.sc=1;e.scrollIntoView({block:'nearest'})}}else{L_=null;H.hidden=true;return}}
- const r=e?.getBoundingClientRect();if(!r?.width){H.hidden=true;return}H.hidden=false;const lf=r.left>innerWidth*.55&&r.width<150&&!!e.closest('.row');H.className=lf?'lf':r.bottom>innerHeight-34?'up':'';H.style.cssText=`left:${r.left-2}px;top:${r.top-2}px;width:${r.width+4}px;height:${r.height+4}px`;if(H.textContent!==m)H.innerHTML=`<b>${m}</b>`;H.firstChild.style.visibility=/^(tab|sub):/.test(e.dataset.act||'')&&T-L_.t>5?'hidden':'';const b=H.firstChild,w=b.offsetWidth/2,cx=r.left+r.width/2;b.style.marginLeft=lf?0:Math.max(0,w+4-cx)-Math.max(0,cx+w+4-innerWidth)+'px'}
+ const r=e?.getBoundingClientRect();if(!r?.width){H.hidden=true;return}H.hidden=false;const lf=r.left>innerWidth*.55&&r.width<150&&!!e.closest('.row');H.className=lf?'lf':r.bottom>innerHeight-34?'up':'';H.style.cssText=`left:${r.left-2}px;top:${r.top-2}px;width:${r.width+4}px;height:${r.height+4}px`;if(H.textContent!==m)H.innerHTML=`<b>${m}</b>`;H.firstChild.style.visibility=/^(tab|sub):/.test(e.dataset.act||'')&&T-L_.t>3.5?'hidden':'';const b=H.firstChild,w=b.offsetWidth/2,cx=r.left+r.width/2;b.style.marginLeft=lf?0:Math.max(0,w+4-cx)-Math.max(0,cx+w+4-innerWidth)+'px'}
 const leadQ=()=>{const q=QUESTS[g.s.q];if(!q||q.top)return;if(q.el)lead(null,null,{el:q.el});else if(q.go)lead(q.go,q.a);else if(q.how==='guard')pop('Counter','Your demon counters boss attacks on its own. To counter more often, raise Reflex Soul and the Divine Eye talent.','',0,'Got it')};
 // the early quests start the hand by themselves; the first dozen ask again after a pause if nothing was done
 let handT=0;
