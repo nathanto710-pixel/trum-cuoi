@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102190915',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102191245',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -554,7 +554,7 @@ const PC_={fur:['#f2dcb8','#8c6244','#3c261a','#120a08'],hide:['#f6e0c0','#8a604
 const PHAN={gau:['paw','fur'],vuaga:['paw','gold'],yeti:['paw','ice'],quyvuong:['paw','red'],bo:['foot','hide'],mamut:['foot','fur'],trex:['paw','green'],saucat:['maw','sand'],mangxa:['maw','green'],echtinh:['maw','green'],phale:['grasp','rock'],anubis:['grasp','bone'],hoden:['grasp','dead'],cay:['grasp','wood'],hiepsi:['blade','steel'],vua:['blade','gold'],daithiensu:['blade','gold'],bong:['blade','night']},PR={paw:[62,.63],foot:[58,.68],maw:[50,.72],grasp:[56,.72],blade:[62,.72]};
 const phan_=(f,u)=>{const q=PHAN[f.k];if(!q)return;const[R,h]=PR[q[0]];F3.film(q[0],HX()+(q[0]==='paw'?10:4),q[0]==='maw'||q[0]==='grasp'?10:-3,R*h,R,u,{p:PC_[q[1]],sm:1,heat:q[0]==='maw'?.94:q[0]==='foot'?.84:q[0]==='blade'?1:.93,dz:q[0]==='maw'?30:20})};
 const phanEnd=f=>{if(!f||!PHAN[f.k])return;act(.95,u=>phan_(f,.5+u*.5));R3.lite||mist(HX(),8,0,30,'dust',.9,0,.9)};
-const ult0=on.ult;on.ult=v=>{ult0(v);const f=g.boss();if(!f)return;for(const k in UL)if(/^p\d/.test(k))delete UL[k];UL.f=f;const K=UL.k=kitOf(f);for(let i=0;i<3;i++)once(i*.13,()=>{if(g.boss()===f)S3.blast(Math.min(f.x,206),-20,80+i*34,'dust',.48)});S3.dim_=Math.max(S3.dim_||0,.4);SND.play('roar',.42,f.d.bw>30?.8:1.05);SND.play(USND[K[0]]||'drum',.4,1,f.w*.6);
+const ult0=on.ult;on.ult=v=>{ult0(v);const f=g.boss();if(!f)return;for(const k in UL)if(/^p\d/.test(k))delete UL[k];UL.f=f;const K=UL.k=kitOf(f);for(let i=0;i<3;i++)once(i*.13,()=>{if(g.boss()===f){S3.blast(Math.min(f.x,206),-20,80+i*34,'dust',.48);S3.ouch=.34+.08*i}});S3.dim_=Math.max(S3.dim_||0,.4);SND.play('roar',.42,f.d.bw>30?.8:1.05);SND.play(USND[K[0]]||'drum',.4,1,f.w*.6);
  fx.push({t:0,d:4,draw(){if(UL.f!==f||g.boss()!==f||f.hp<=0||f.anim!=='atk'||!f.ul){f.leap=0;this.t=9;return}const p=f.at/f.w,hx=HX();if(p<.6)DRAWU.gather(f,K[1],p/.6),warn_(hx,GY,K[0]==='stomp'?58:30,K[1],p*.9);else DRAWU[K[0]](f,K,Math.min(1,(p-.6)/.4),hx);if(p>.3)phan_(f,.02+.48*(p-.3)/.7)}})};
 // the hit itself: same for a blow that lands and one that is turned back, so the move is always seen to arrive
 // how each boss strikes up close
