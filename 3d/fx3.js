@@ -69,7 +69,7 @@ void main(){float f=clamp(1.-abs(dot(nn,vv)),.001,1.);vec3 c;float k;vec2 s=vec2
  else if(md<3.5){c=c1*pow(f,7.)*2.2+c2*pow(f,3.)*.9;k=1.;}
  else{float n=fb_(s*2.4+uT*1.6+sd);vec3 l=normalize(vec3(-.5,.8,.5));float sp=pow(max(0.,dot(reflect(-l,nn),vv)),26.);c=mix(c2,c1,smoothstep(.2,.9,n*.7+f*.6))*.75+c0*(sp*1.6+pow(f,4.)*.5);k=.88;}
  gl_FragColor=vec4(cap_(c,2.4)*al,min(1.,k)*al);}`}));m.renderOrder=6;return m});
- const k=paint(m,P,o.al??1,o.sd||0,o.md||0);k.q.value.set(o.u||0,0,0,0);m.position.copy(at(x,y,h));m.rotation.set(o.rx||0,o.ry??now*.4,o.rz||0);m.scale.set(R*(o.wx||1),R*(o.wy||1),R*(o.wx||1))};
+ const k=paint(m,P,o.al??1,o.sd||0,o.md||0);k.q.value.set(o.u||0,0,0,0);m.position.copy(o.raw?W.set(x,h,y):at(x,y,h));m.rotation.set(o.rx||0,o.ry??now*.4,o.rz||0);m.scale.set(R*(o.wx||1),R*(o.wy||1),R*(o.wx||1))};
 // a mark lying on the ground (or hanging in the air with rx): 0 running ring, 1 seal, 2 glowing cracks, 3 frost, 4 burn, 5 pool, 6 soft light, 7 long scar, 8 web, 9 whirl, 10 warning, 11 a staring eye (u = how far it is open)
 const mark=(x,y,R,md,P,o={})=>{if(!on||R<=0||(o.al??1)<=0)return;const m=get('mark',()=>{const m=new T3.Mesh(GP||=new T3.PlaneGeometry(2,2),new T3.ShaderMaterial({...BL,uniforms:U(),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4,vertexShader:'varying vec2 u;varying vec3 nn;varying vec3 vv;void main(){u=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);nn=vv=vec3(0.);}',fragmentShader:HEAD+`
 vec2 vor(vec2 x){vec2 i=floor(x),f=fract(x);float a=9.,b=9.;for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec2 g=vec2(float(z),float(y)),o=vec2(h_(i+g),h_(i+g+41.)),d=g+o-f;float l=dot(d,d);if(l<a){b=a;a=l;}else if(l<b)b=l;}return vec2(sqrt(a),sqrt(b));}
