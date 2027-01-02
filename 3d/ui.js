@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102142722',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102143012',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -54,7 +54,7 @@ const clay_=new Image();clay_.src='clay.webp'+VER;const ico_=new Image();ico_.sr
  if(o.leg){const L=Math.max(3,Math.round(m.oy*.27)),hp=m.oy-L,lo=m.h-hp,cx=Math.round(m.ox);c.drawImage(im,sx*Z,sy*Z,m.w*Z,hp*Z+1,-m.ox*z,top,m.w*z,hp*z+z/Z);for(const q of[0,1]){const x0=q?cx:0,w=q?m.w-cx:cx;if(w<1)continue;const t=q?o.leg:-o.leg;c.save();c.translate(0,top+hp*z);c.transform(1,0,-t,1-Math.max(0,t)*.3,0,0);c.drawImage(im,(sx+x0)*Z,(sy+hp)*Z,w*Z,lo*Z,(x0-m.ox)*z,0,w*z,lo*z);c.restore()}}
  else c.drawImage(im,sx*Z,sy*Z,m.w*Z,m.h*Z,-m.ox*z,top,m.w*z,m.h*z);c.restore()};
 // ---------- how things move. Only the picture moves, the rules never see it
-const set_=s=>new Set(s.split(' ')),FLY=set_('ong doi sachma yeubang thienthan may mat sua canoc camap daulau honma muoi maybay diabay thienthach boloi contro ptera quangcao mattroi hoden mengoai'),HOP=set_('slime ech nam bu xuongrong trung kem keomut gaudeo thungrac echtinh tuyet'),SLIDE=set_('ran oc nguoica phao banhrang mangxa bachtuoc vuabien cay');
+const set_=s=>new Set(s.split(' ')),FLY=set_('ong doi sachma yeubang thienthan may mat sua canoc camap daulau honma muoi maybay diabay thienthach boloi contro ptera quangcao hoden mengoai'),HOP=set_('slime ech nam bu xuongrong trung kem keomut gaudeo thungrac echtinh tuyet'),SLIDE=set_('ran oc nguoica phao banhrang mangxa bachtuoc vuabien cay');
 let lastS=0,dS=0,DT=.016;const ez=q=>1-(1-q)**2;
 const spring=(m,dt)=>{m.kv+=(-m.k*300-m.kv*19)*dt;m.k+=m.kv*dt};
 const pose=f=>{const dt=Math.min(.04,DT),m=f._||(f._={x:f.x,px:f.x,mv:0,ph:f.id*1.7,k:0,kv:0,fl:0}),B=f.boss,v=(f.x-m.px+dS)/Math.max(.001,DT);m.px=f.x;
