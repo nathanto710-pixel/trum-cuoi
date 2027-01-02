@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102123718',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102124320',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -309,9 +309,9 @@ const on={
  stage(v){sheet('bg'+(regionOf(v.n)+1));bossSheet(bossAt(v.n));bossSheet(bossAt(v.n+1));if(stepOf(v.n)===1&&v.n>g.s.best&&v.n>1)intro={t:0,d:2.2,n:`Region ${regionOf(v.n)+1}: ${REGIONS[regionOf(v.n)].n}`,s:tourOf(v.n)?'Much harder than last time':REGIONS[regionOf(v.n)].s};else if(g.mod)intro={t:0,d:2,n:g.mod.n,s:g.mod.d}}
 };
 function goneFor(sec){const r=g.away(sec);if(!r)return;if(r.sec<600)return pop('Your demon kept farming',`Away for ${time(r.sec)}: picked up ${fmt(r.g)} gold${r.so?`, ${fmt(r.so)} souls`:''}${r.lv?`, up ${r.lv} level`:''}.`,icon('i_gold',4,70),0,'Collect');
- const L=[['i_gold',r.g,'Gold'],[SPR.ents.star?'star':'c_book',r.x,'EXP'],...r.so?[['c_soul',r.so,'Souls']]:[]];
+ const L=[['i_gold',r.g,'Gold'],[SPR.ents.star?'star':'c_book',r.x,'EXP'],...r.so?[['c_soul',r.so,'Souls']]:[],...r.it?[['chest',r.it,'Equipment']]:[],...r.st?[['c_stone',r.st,'Upgrade stones']]:[]];
  const sh=()=>{if($('t0'))return setTimeout(sh,150);ask(`<div class="away"><div class="aw1">${typeof face==='function'?`<img src="${face('h'+g.s.form)}" alt="">`:icon('h'+g.s.form,3,104)}</div><h2>Your demon kept farming</h2><div class="bar aw2"><i style="width:${Math.min(100,r.sec/g.awayMax()*100)}%"></i><b>${time(r.sec)}</b></div>${r.full?'<p class="awf">Your bag is full, come back sooner!</p>':''}<div class="aw3">${L.map(([i,n,t],k)=>`<div class="cell" style="--d:${.25+k*.14}s">${icon(i,3,46)}<b data-n="${n}">+0</b><small>${t}</small></div>`).join('')}</div>${r.lv?`<div class="aw4"><span>Lv.${r.l0}</span><i></i><b>Lv.${r.l0+r.lv}</b></div>`:''}<button class="go" data-act="close">Collect</button></div>`);
- const B=[...$('ask').querySelectorAll('[data-n]')],t0=performance.now()+350,f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-u)**3;for(const b of B)b.textContent='+'+fmt(b.dataset.n*e);if(u<1&&B[0].isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)};sh()}
+ const B=[...$('ask').querySelectorAll('[data-n]')],t0=performance.now()+350,f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/900)),e=1-(1-u)**3;for(const b of B)b.textContent='+'+fmt(b.dataset.n*e);if(u<1&&B[0].isConnected)requestAnimationFrame(f)};requestAnimationFrame(f);if(r.it){const k=GEAR.find(q=>g.canMerge(q.k))?.k;if(k&&!L_)lead(['wp','arm','acc'].find(p=>PARTS[p]?.some(q=>q===k||q.k===k))||'wp','mergeall',{m:'Merge all'})}};sh()}
 // ---------- panel
 const ZC={smash:'#ffb84a',fire:'#ff6a2a',bolt:'#ffe14a',bite:'#ff4a6a',slash:'#a8c8ff',light:'#ffe9a0',ice:'#5ac8ff',poison:'#7fe04a',wet:'#3a9aff',bleed:'#ff3a4a',bind:'#c08aff',curse:'#d04af0'};
 const tile=(i,z=32)=>{const q=SKILLS[i];return`<span class="sg" style="--c:${ZC[q.z||q.m]||'#6af0b0'}">${icon('s'+i,2.4,z)}</span>`};
