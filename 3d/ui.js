@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102200737',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102201214',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -856,6 +856,10 @@ on.kill=(k0=>v=>{k0(v);const f=v.f;if(!f.boss||f.chief||f.k==='bong')return;cons
  if(B_?.boss){let k0=0;act(.5,u=>{const w=u*u*(3-2*u),n=Math.max(0,Math.min(150,B_.x0_-118));g.scroll+=n*(w-k0);k0=w},.45);B_.x0_=B_.x}
  once(1,()=>{if(g.state==='dead')return;const q=(g.s.n.boss||f.k.length)%3;S3.cast(['zombie-yell','victory-fist-pump','cheer-one-arms'][q],.26,rg_?.6:1.05)});once(1.24,()=>{const x=S3.perch?.b.x??HX();for(let i=0;i<3;i++)once(i*.12,()=>{S3.push(x+20+i*40,0,90+i*40,'dust',.55);S3.thud=Math.max(S3.thud||0,.16)});act(.8,u=>F3.mark(x,0,150,0,P3.dust,{u,al:.7}));act(.7,u=>F3.film('ring',x,2,2,70,u,{p:P3.dust,sm:.7,al:.8}));SND.play('roar',.28,.8)});
  for(let i=0;i<6;i++)act(1.1,u=>F3.film('flame',X_-20+i*9+Math.sin(u*8+i)*4,y+2,8+u*56,15,u*1.5+i*.3,{p:P3.dark,al:fade(u,.15,.5),sm:.3}),.9+i*.06)})(on.kill);
+// a fall is not the end: the pack jumps for joy, then the demon's soul bursts out, throws them all away, and he comes down again on his feet
+on.lose=(f0=>v=>{f0(v);let p1=0,p2=0,n0=-1;act(3.4,(u,t)=>{if(p2)return;if(g.state==='dead'){const x=HX(),c=g.deadT,n=Math.floor(t/.1);if(c>.5){if(n!==n0){n0=n;const L=g.live().filter(f=>!f.boss&&!f.hide&&!(f.hh>0));for(let i=0;i<Math.min(3,L.length);i++)toss(L[Math.floor(Math.random()*L.length)],85,.01)}const q=Math.min(1,t/1.0);F3.mark(x,0,20+34*q,8,P3.dark,{v:6,al:q*.9});F3.film('puff',x,0,4+10*q,18+16*q,t*.7%1,{p:P3.dark,sm:1,heat:0,al:.5*q});return}
+  if(!p1){p1=1;blast3(x,0,92,'dark',{toss:0,sh:.5,n:26,d:1,pw:1.4});act(.8,u=>{F3.film('pillar',x,0,0,96,u,{p:P3.dark,sm:.5});F3.mark(x,0,240,0,P3.dark,{u})});for(const f of g.live())if(!f.boss&&!f.hide)toss(f,230+Math.random()*120,6);g.live().filter(f=>!f.hide&&f.x<300).slice(0,14).forEach((f,i)=>mist(f.x,f.y,24,26,'dark',.9,.16+i*.012,.95));SND.play('bang',.4,.7)}
+  }else{p2=1;const x=HX();S3.cast('land-three-point',.22,.8);once(.2,()=>{S3.blast(x,0,60,'dark',.9);S3.push(x,0,110,'dust',.6);sparks(x,0,6,12,'dark',190);act(.6,u=>F3.mark(x,0,110,0,P3.dust,{u}));shake=Math.max(shake,.25);SND.play('hit0',.4,.7)})}})})(on.lose);
 // the new recruit is announced once the winner has had his roar, and after the next land has shown its name
 on.genup=(f0=>v=>once(0,()=>{const w=(S3.calm||0)-T;if(w>0)once(hold_?4.6:w+.1,()=>f0(v));else f0(v)}))(on.genup);
 on.stage=(f0=>v=>{const i0=intro;f0(v);if(intro&&intro!==i0&&!intro.k&&stepOf(v.n)===1&&v.n>1){intro=null;const r=regionOf(v.n),t=tourOf(v.n);if(lastR>=0&&lastR!==r){hold_={r:lastR,t:T+1.5};quiet_(1.3);once(1.1,()=>showR(r,t))}else showR(r,t)}for(const n of[bossAt(v.n),bossAt(v.n+1)])if(BOSSES[n])preF(n);if(g.canTrial?.())preF('h'+Math.min(14,g.s.form+1))})(on.stage);
