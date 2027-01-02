@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102141947',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102142311',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -97,7 +97,7 @@ function draw(dt){
  for(const b of corpses){b.t+=dt;if(b.boss){b.x-=dS;const r=Math.min(1,b.t/.45);if(b.t<2)S3.dead(b,r,b.t>1.4?Math.max(0,1-(b.t-1.4)/.5):1,GY)}else{const gy=GY+b.ly;b.x+=b.sp*dt-dS;b.vy+=520*dt;b.y+=b.vy*dt;if(b.y>=gy){b.y=gy;if(b.vy>60){b.vy*=-.34;b.sp*=.45;dust(b.x,gy,1)}else{b.vy=0;b.sp*=.8}}const e=Math.min(1,b.t/.3),a=b.t>.5?1-(b.t-.5)/.4:1;if(b.t>.5&&!b.z){b.z=1;burst(b.x,gy-5,lite?2:4,'dark',{k:'dot',sp:26,up:34,g:-30,d:.6,r:2})}S3.dead(b,e,a,GY)}}
  corpses=corpses.filter(b=>b.t<(b.boss?2:.9));
  barN=0;const foe=f=>{let fy=GY+f.y;const n=f.boss?bossEnt(f):f.k,o={};if(f.d.chief)o.sc=1.85;if(f.el)o.sc=1.45;else if(!f.boss)o.sc=(g.mod?.sc||1)*MS;if(f.thief){o.sc=1.15;if(f.left<=0)o.flip=1}if(f.k==='bong'){o.flip=1;o.tint='dark';o.sc=1}let a=f.anim,i;if(a==='atk'){i=atkFrame(f.at,f.boss?f.w:.42,f.boss?f.w+.7:.85);if(f.k==='cung'&&i>2)i=5}else i=Math.floor((T+f.id*.3)*6)%6;if(a==='idle'&&f.sd>0)i=2,a='atk';
-  let jit=!calm&&(f.stun>0||f.sd>0)?Math.sin(T*50)*(f.sd>0?1.6:1):0,q_=f.ps||pose(f),x=f.x+q_.x+jit;if(f.hide)return;o.rot=q_.rot;o.sx=q_.sx;o.sy=q_.sy;if(q_.leg&&!o.flip)o.leg=q_.leg;if(f.boss&&f.mad&&!o.tint&&Math.sin(T*9)>0)o.tint='mad';if(f.boss&&f.vul>0&&!calm)o.al=.72+.28*Math.sin(T*20);S3.foe(f,n,x,q_,o,T,SPR.ents[n]?.oy||40);x+=f.ox||0;fy+=f.oy_||0;
+  let jit=!calm&&(f.stun>0||f.sd>0)?Math.sin(T*50)*(f.sd>0?1.6:1):0,q_=f.ps||pose(f),x=f.x+q_.x+jit;if(f.hide||hold_&&T<hold_.t&&!f.boss)return;o.rot=q_.rot;o.sx=q_.sx;o.sy=q_.sy;if(q_.leg&&!o.flip)o.leg=q_.leg;if(f.boss&&f.mad&&!o.tint&&Math.sin(T*9)>0)o.tint='mad';if(f.boss&&f.vul>0&&!calm)o.al=.72+.28*Math.sin(T*20);S3.foe(f,n,x,q_,o,T,SPR.ents[n]?.oy||40);x+=f.ox||0;fy+=f.oy_||0;
   const ht=f.boss?(f.d.chief?SPR.ents[f.k].oy*1.85:f.k==='bong'?60:Math.min(96,SPR.ents[n].oy)):SPR.ents[f.k].oy*(o.sc||1);
   if(f.bz>T)S3.burn(f.x+(f.ox||0),f.y+(f.oy_||0),ht*(f.boss?.36:.42),ht*(f.boss?.5:.62),Math.min(1,(f.bz-T)*4));
   if(f.el){const q=Math.sin(T*6)*1.5;const ec=ELEM.find(e=>e.k===g.foeEl())?.c||'#ffe45a';glow(x,fy,22+q,ec,.75,.34);glow(x,fy-ht*.45,ht*.62,ec,.22);if(Math.random()<.2)P(x+(Math.random()-.5)*24,fy,{vy:-30,d:.7,r:1.8,c:'light',dr:0})}if(f.thief){spr('chest','i',0,x+(f.left>0?12:-12),fy-14,{sc:1});if(Math.random()<.3)parts.push({x:x+Math.random()*20-10,y:fy-20-Math.random()*16,vx:0,vy:-10,t:0,d:.5,z:2,c:'#ffe45a'})}
@@ -784,7 +784,7 @@ const TN=[['Nhật Thực Máu','#ff5a30'],['Cực Quang Linh Hồn','#5affd0'],
 const showR=(r,t)=>{const tn=t?TN[(t-1)%4]:0;quiet_(3.2);const nm=`Vùng ${r+1}`;document.getElementById('rg')?.remove();const e=document.createElement('div');e.id='rg';e.style.setProperty('--c',LAND_C[r%15]);e.innerHTML=`<i class="ir"></i><div><small ${tn?`style="color:${tn[1]}"`:''}>${tn?'★'.repeat(Math.min(5,t))+' '+tn[0]:nm}</small><h3>${REGIONS[r].n}</h3><s></s><p>${t?(r?nm+', khó hơn lần trước':'Cả thế giới đã đổi màu'):REGIONS[r].s}</p></div>`;$('view').append(e);setTimeout(()=>e.remove(),3400);tune([196,294,392,587],.13)};
 // the old land stays until the fallen boss has had its moment; slo = seconds of slow motion left
 var hold_=null,lastR=-1,slo=0,hush=0;function heldR(r){if(hold_){if(T<hold_.t)return hold_.r;hold_=null}return lastR=r}
-on.kill=(k0=>v=>{k0(v);const f=v.f;if(!f.boss||f.chief||f.k==='bong')return;const y=f.y,X_=f.x+(f.dx||0),h=Math.max(22,Math.min(62,(f.vh||70)*.5)),p=kitOf(f)[1],c=P3[p]?p:'light';slo=1;dim=Math.max(dim,1);hush=.62;S3.dark_=.4;
+on.kill=(k0=>v=>{k0(v);const f=v.f;if(!f.boss||f.chief||f.k==='bong')return;const y=f.y,X_=f.x+(f.dx||0),h=Math.max(22,Math.min(62,(f.vh||70)*.5)),p=kitOf(f)[1],c=P3[p]?p:'light';slo=1;dim=Math.max(dim,1);hush=.62;quiet_(1);S3.dark_=.4;
  // the last cut: two blades of light right through it, then the seams glow until it bursts
  const seam=(sg,dl)=>{const A=[X_-90-h,y+12,h-h*.95*sg],B=[X_+90+h,y+12,h+h*1.15*sg],L=(k)=>[A[0]+(B[0]-A[0])*k,A[1],A[2]+(B[2]-A[2])*k];
   act(.2,u=>{const z=out_(Math.min(1,u*2.6)),q=Math.max(0,u*1.5-.5),P=[];for(let i=0;i<=12;i++)P.push(L(q+(z-q)*i/12));F3.rib(P,k=>13*(1-u*.7)*Math.sin(Math.min(1,k*1.02+.01)*3.1416)**.8,P3.light,{ty:0});F3.rib(P,k=>26*(1-u)*Math.sin(Math.min(1,k*1.02+.01)*3.1416)**.8,P3[c],{ty:1,al:.9})},dl);
