@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102124636',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102124924',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -737,7 +737,9 @@ on.kill=(k0=>v=>{k0(v);const f=v.f;if(!f.boss||f.chief||f.k==='bong')return;cons
  act(.55,u=>F3.ball(X_,y+4,h,16+92*out_(u),P3.light,{md:1,u:u*.95,al:1-u}),.42);ink('nova',X_,y+8,h,92,c,.7,.42,{dz:70});act(.9,u=>F3.mark(X_,y,190,0,P3.light,{u}),.42);act(.9,u=>F3.film('ring',X_,y,2,96,u,{p:P3.dust,sm:.7}),.42);
  once(.42,()=>{shake=.9;flashT=.14;S3.blast(X_,y,80,c,1.2);SND.play('bang',.55,.8);sparks(X_,y,h,lite?14:34,'light',260)});for(let i=0;i<6;i++)act(1.1,u=>F3.film('flame',X_-20+i*9+Math.sin(u*8+i)*4,y+2,8+u*56,15,u*1.5+i*.3,{p:P3.dark,al:fade(u,.15,.5),sm:.3}),.9+i*.06)})(on.kill);
 on.stage=(f0=>v=>{const i0=intro;f0(v);if(intro&&intro!==i0&&!intro.k&&stepOf(v.n)===1&&v.n>1){intro=null;const r=regionOf(v.n),t=tourOf(v.n);if(lastR>=0&&lastR!==r){hold_={r:lastR,t:T+1.5};quiet_(1.3);once(1.1,()=>showR(r,t))}else showR(r,t)}for(const n of[bossAt(v.n),bossAt(v.n+1)])if(BOSSES[n])preF(n);if(g.canTrial?.())preF('h'+Math.min(14,g.s.form+1))})(on.stage);
-on.evo=v=>{flashT=.5;big(`Thành ${EVO[v.e][0]}!`,v,`Mới: ${FORMP[v.e]}`,`<div class="pt" style="--c:${EYES[v.e]}"><img src="${face('h'+v.e)}" alt=""></div>`);tune([392,494,587,784,988],.1)};
+// the evolution: the old body shakes and turns to light, bursts, and the new one steps out with embers around it
+on.evo=v=>{flashT=.35;const e=v.e;big(`Thành ${EVO[e][0]}!`,v,`Mới: ${FORMP[e]}`,`<div class="pt ev3" style="--c:${EYES[e]}"><u></u><u></u><img class="od" src="${face('h'+(e-1))}" alt=""><s></s><img class="nw" src="${face('h'+e)}" alt="">${Array.from({length:16},(_,i)=>`<i style="--x:${((i*61)%100)-50};--d:${((i*37)%22)/10}s;--z:${3+i%4}px"></i>`).join('')}</div>`);
+ [0,.18,.34,.48,.6,.7,.78].forEach((t,i)=>setTimeout(()=>beep(140+i*46,.12,.05,'sawtooth',200+i*70),t*1000));setTimeout(()=>{beep(60,.7,.12,'sawtooth',28);tune([392,494,587,784,988],.1)},900)};
 on.shield=()=>{say('KHIÊN QUỶ','#7fe9ff',12,.8);act(.6,u=>{F3.ball(HX(),3,22,30+8*out_(u),P3.ice,{md:0,al:fade(u,.1,.6)});F3.mark(HX(),0,60,0,P3.ice,{u})});S3.light(HX(),24,'#58c4ff',1.8)};
 on.ghost=v=>{act(.42,u=>{const at=u=>[v.x+(v.tx-v.x)*u,v.y+(v.ty-v.y)*u,16+Math.sin(u*3.14)*18],p=at(u);F3.ball(p[0],p[1],p[2],4,P3.dark,{md:2});F3.rib([.3,.2,.1,0].map(s=>at(Math.max(0,u-s))),4,P3.dark,{ty:1,al:.9,fade:s=>s})});hit3({x:v.tx,y:v.ty},'dark',.7,.4)};
 on.knife=v=>{act(.26,u=>{const x=HX()+16+u*215;F3.thing('spike',x,v.y,14,.34,{rz:-Math.PI/2,c:'#c8d8ff',gl:.6});F3.rib([[x-52,v.y,14],[x-20,v.y,14],[x,v.y,14]],3.2,P3.steel,{ty:0,fade:s=>s})})};
