@@ -1,6 +1,6 @@
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102181527',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102182517',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.',',');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -754,7 +754,10 @@ for(const k of['mind','mad','web','root','venom','beam']){const o=FXN[k];FXN[k]=
 Object.assign(FX,FXN);FX.web=v=>FXN.web(v,v.i===30?'pink':'steel');
 // what the demon does before a skill: light gathers, a seal opens under the feet
 const cast3=(c,cd)=>{const p=P3[{fire:'fire',ice:'ice',bolt:'bolt',light:'light',poison:'poison',dark:'dark',blood:'blood',water:'water',dust:'dust',steel:'steel',heal:'heal'}[c]||'gold'];if(cd>=15&&!calm)dim=Math.max(dim,cd>=20?.9:.55);act(.62,u=>{const x=HX();F3.mark(x,0,26+(cd>=15?10:0),1,p,{u:Math.min(1.1,u*5),al:Math.min(1,(1-u)*4)});F3.tube(x,0,0,15,21,46+(cd>=15?24:0),p,{md:2,al:fade(u,.15,.5)*.42})});S3.light(HX(),20,p[1],1.8)};
-on.skill=v=>{const q=SKILLS[v.i],c=ELC[q.z||q.m]||(q.heal?'heal':'light');cast3(c,q.cd);const n0=fx.length;SND.quiet(()=>FX[q.k](v));/* a new skill takes the stage: what is left of the last one ends quickly */skN++;for(let i=n0;i<fx.length;i++)fx[i].gen=skN;SND.skill(q.k,v.i);if(q.cd>=15)say(q.n+'!','#ffe9a0',16,1.1);else num(q.n,HX()+2,GY-58,'#ffe9a0',10,.9)};
+on.skill=v=>{const q=SKILLS[v.i],c=ELC[q.z||q.m]||(q.heal?'heal':'light');cast3(c,q.cd);const n0=fx.length;SND.quiet(()=>FX[q.k](v));/* a new skill takes the stage: what is left of the last one ends quickly */skN++;for(let i=n0;i<fx.length;i++)fx[i].gen=skN;SND.skill(q.k,v.i);rock_(q,v);if(q.cd>=15)say(q.n+'!','#ffe9a0',16,1.1);else num(q.n,HX()+2,GY-58,'#ffe9a0',10,.9)};
+// each skill also shakes the land behind the fight, at the moment it lands; the big ones fell trees and bring things down
+const ROCK={wave:[.3],dash:[.15,.35,.55],beam:[.35],claw:[.3],root:[.25],web:[],crystal:[.25],bite:[.45],judge:[.5],fire:[.4,.8,1.2,1.6,2],king:[.2,.45],snow:[.5,1,1.5],stomp:[.3,.6,.9],wings:[.35],sun:[.75],tent:[.35,.8],tide:[.3,.55,.8],triple:[.4,.8,1.2,1.6],reap:[.35],lick:[.4],venom:[.5,1.1],drill:[.3,.6],cogs:[.35,.7],mind:[],hole:[.5,1,1.5,2],pops:[.4],erase:[.75],roar:[.12,.35,.6],erupt:[.36],shur:[.3],ball:[.35],splash:[.4],zap:[.2],swords:[.35,.6],icy:[.3],mad:[.2],wind:[.1,.3,.5,.7],bone:[.2],eat:[],bats:[.3,.55],meteor:[.6],storm:[.35,.75,1.15],gold:[.45]};
+const rock_=(q,v)=>{if(q.k==='hole'){act(2.4,u=>S3.pull(HX()+112,-6,120,Math.min(1,u*5)*(u>.92?(1-u)*12:1),.7));return}if(q.k==='wind')act(.9,u=>S3.pull(HX()+40+u*150,-4,70,.8,2.4));const L=ROCK[q.k]||[.3],big=q.cd>=15,c=q.z==='smash'?'dust':SP[ELC[q.z]]?ELC[q.z]:'dust',x0=cen(v).x;L.forEach((t,i)=>once(t,()=>S3.push((L.length>1?HX()+50+i*(190/L.length):x0)+10,-46,big?84:62,c,i===(L.length>1?1:0)?(big?.95:.66):.58)))};
 // what the monsters throw: a burning dart with a tail, never a plain ball
 const SHOT={orb:P3.dark,bolt:P3.bolt,fball:P3.fire,snowball:P3.ice,page:P3.pink};
 const shot3=b=>{const p=SHOT[b.k],x=b.x,y=b.y,h=19+Math.sin(x*.11+y)*1.6;if(!p){F3.rib([[x+30,y,h],[x+4,y,h]],2.2,P3.steel,{ty:1,al:.8,fade:s=>s});return false}
