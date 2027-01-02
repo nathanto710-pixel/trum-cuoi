@@ -1,7 +1,7 @@
 // made by en.py from ui.js, do not edit
 // Trum Cuoi: drawing, touch, sound and saving. Content is in data.js, rules in core.js.
 {
-const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102195331',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id),BASE='trumcuoi3d.v1',VER='?v=20270102195829',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const comma=x=>String(x).replace('.','.');
 const pct_=n=>n<1e5?Math.floor(n).toString().replace(/\B(?=(\d{3})+$)/g,LANG==='en'?',':'.'):fmt(n);
 const fmt=n=>{n=Math.floor(n);if(!(n<1/0))return'∞';if(n<1000)return''+n;let i=-1;while(n>=1000){n/=1000;i++}const u=i<4?['K','M','B','T'][i]:String.fromCharCode(97+Math.floor((i-4)/26)%26)+String.fromCharCode(97+(i-4)%26);return(n<10?n.toFixed(2):n<100?n.toFixed(1):Math.floor(n))+u};
@@ -806,8 +806,18 @@ const EYES=['#ffd24a','#ffc83a','#ffb02a','#ffb02a','#ff8a2a','#6ad8ff','#8aff6a
 const KCOL=['#d8a04a','#ff6a2a','#4a7ad8','#a86aff','#e0343a','#ff5a4a','#5affb0','#ff4ab0','#7ae04a','#ffc88a','#8ab0ff','#3ae0e0','#5ac0ff','#ff4a2a','#3aff8a','#ffdc7a'];
 const face=n=>'f/p_'+n+'.webp'+VER,seenF={},preF=n=>{if(!seenF[n]){seenF[n]=new Image;seenF[n].src=face(n)}};
 const showF=(n,t,s)=>{document.getElementById('vs')?.remove();const e=document.createElement('div');e.id='vs';e.style.setProperty('--c',FACE[n]||'#d8481e');e.innerHTML=`<div class="bg"></div><div class="bd"></div><div class="im"><img src="${face(n)}" alt=""></div><div class="tx"><b>BOSS</b><h3>${t}</h3><p>${s}</p></div>`;$('view').append(e);setTimeout(()=>e.remove(),1400)};
+// every boss comes in its own way: some drop, diggers and things of the deep break out of the ground, winged ones swoop, beasts charge
+const COME={saucat:'rise',cay:'rise',nhenchua:'rise',phale:'rise',vuabien:'rise',bachtuoc:'rise',quyvuong:'rise',mangxa:'rise',nuilua:'rise',anubis:'rise',rong:'fly',daithiensu:'fly',mattroi:'fly',mengoai:'fly',hoden:'fly',bo:'run',gau:'run',mamut:'run',chobadau:'run',trex:'run',comay:'run',hiepsi:'run'};
 on.boss=(f0=>v=>{f0(v);const f=g.boss();if(!f||v.chief)return;const c=(BKIT[f.k]||['','dust'])[1],p=SP[c]?c:'dust',X_=()=>Math.min(f.x,206)+14,own=f.k!=='bong',dl=own?1.15:0;let hit=0;
- if(own){intro=null;freeze=Math.max(freeze,dl);showF(f.k,BOSSES[f.k].n,cardT_()||BOSSES[f.k].t||'')}f.leap=5.6;
+ if(own){intro=null;freeze=Math.max(freeze,dl);showF(f.k,BOSSES[f.k].n,cardT_()||BOSSES[f.k].t||'')}const kind=COME[f.k]||'drop';
+ if(kind!=='drop'){const D=kind==='rise'?.95:kind==='fly'?.9:.8,H=()=>(f.vh||70)/46*1.08;let n0=-1;f.leap=kind==='rise'?-9:kind==='fly'?4.2:0;f.enx=kind==='rise'?0:230;
+  act(D+.9,(u,t)=>{if(f.hp<=0){f.leap=f.enx=0;return}const k=Math.min(1,t/D),n=Math.floor(t/.09),x=X_()+(f.enx||0),tick=n!==n0;n0=n;
+   if(kind==='rise'){const w=k<.25?0:(k-.25)/.75,o=1+1.9*(w-1)**3+.9*(w-1)**2;f.leap=w>=1?0:-H()*(1-o);if(k<1){F3.mark(x,f.y,26+30*k,6,P3.shadow,{al:.9});shake=Math.max(shake,.12);if(tick){S3.push(x,f.y,50+30*k,p,.3);for(const s of[-1,1])puff(x+s*(14+Math.random()*22),GY+f.y-4,8,['#fff','#cbb391','#8a7050'],80);sparks(x-14+Math.random()*28,f.y,6,lite?2:5,p,190)}}}
+   else if(kind==='fly'){const w=1-(1-k)**2;f.enx=230*(1-w);f.leap=k<1?4.2*(1-w)**.8+.55*Math.sin(w*3.14):0;if(k<1&&tick){S3.push(x,f.y,64,p,.5);dust(x,GY+f.y,3,1)}if(k<1)F3.mark(x,f.y,16+26*w,6,P3.shadow,{al:.8*w})}
+   else{const w=k<.8?k/.8*.94:.94+.06*Math.sin((k-.8)/.2*1.571);f.enx=230*(1-w);f.leap=k<.8?.16*Math.abs(Math.sin(t*15)):0;if(k<1&&tick){shake=Math.max(shake,.16);S3.push(x,f.y,54,'dust',.45);puff(x+16,GY+f.y-4,6,['#fff','#cbb391','#8a7050'],60)}}
+   if(k>=1)f.leap=f.enx=0;if(k>=(kind==='rise'?.3:1)&&!hit){hit=1;blast3(X_(),f.y,kind==='rise'?66:56,p,{toss:0,sh:.7,n:16,d:.9,pw:1.1,cd:2});beep(52,.5,.12,'sawtooth',24)}
+   const D0=kind==='rise'?D*.3:D;if(t>D0&&t<D0+.88){const q=(t-D0)/.88;F3.mark(X_(),f.y,60+90*q,0,P3[p],{u:q,al:1-q})}},dl);return}
+ f.leap=5.6;
  act(1.5,(u,t)=>{if(f.hp<=0)return;const k=Math.min(1,t/.62);f.leap=k<1?(1-k*k)*5.6:0;if(k<1)F3.mark(X_(),f.y,20+34*k,6,P3.shadow,{al:.9*k});else if(!hit){hit=1;blast3(X_(),f.y,74,p,{toss:0,sh:.9,n:22,d:1.1,pw:1.3,cd:2.4});freeze=Math.max(freeze,.07);beep(52,.5,.12,'sawtooth',24)}if(t>.62&&t<1.5){const q=(t-.62)/.88;F3.mark(X_(),f.y,60+90*q,0,P3[p],{u:q,al:1-q})}},dl)})(on.boss);
 // a new land: the screen closes, opens on the new place, and its name comes up large
 const LAND_C=['#ff7a2a','#3affc0','#a86aff','#ffb04a','#ff6a4a','#8ad8ff','#ffe08a','#3ae0ff','#ff3a1a','#a8f05a','#ffb04a','#8a9aff','#ff4ab0','#8af05a','#ff9ad0'];
